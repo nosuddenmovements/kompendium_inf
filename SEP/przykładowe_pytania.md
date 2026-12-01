@@ -13,3 +13,12 @@
 >[!question]- Jakie są kategorie uprawnień SEP w grupie G1
 >Kategoria E (Eksploatacja) i Kategoria D (Dozór)
 
+# Organizacja pracy
+
+# Podstawy elektrotechniki
+
+# Ochrona PPOŻ
+
+# Instalacja i linie
+
+# Pierwsza pomoc
