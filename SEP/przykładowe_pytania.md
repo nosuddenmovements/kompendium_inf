@@ -24,6 +24,6 @@
 	</p>
 </details>
 
->lorem
-> - sdsdsa 
+> [!question ]- Jak nazywa się dokument regulujący politykę energetyczną państwa. 
+>  sdsdsa 
 
