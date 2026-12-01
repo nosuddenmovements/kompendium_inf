@@ -1,3 +1,5 @@
+# Przepisy i regulacje
+
 <details>
   <summary>
   Jak nazywa się dokument regulujący politykę energetyczną państwa. </summary>
@@ -9,7 +11,8 @@
 	Kto jest osoba uprawnioną do eksploatacji urządzeń energetycznych?
 	</summary>
 	<p>
-	Osoba posiadająca ważne świadectwo kwalifikacyjne wydane przez prezesa urzędu regulacji energetyki. Jakie są kategorie uprawnień SEP w grupie G1?</p>
+	> Osoba posiadająca ważne świadectwo kwalifikacyjne wydane przez prezesa urzędu regulacji energetyki. Jakie są kategorie uprawnień SEP w grupie G1
+	</p>
 </details>
 
 <details>
@@ -17,6 +20,6 @@
 	Jakie są kategorie uprawnień SEP w grupie G1 
 	</summary>
 	<p>
-	Kategoria E (Eksploatacja) i Kategoria D (Dozór)
+	> Kategoria E (Eksploatacja) i Kategoria D (Dozór)
 	</p>
 </details>
