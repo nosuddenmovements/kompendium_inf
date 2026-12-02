@@ -28,5 +28,3 @@ cd [OPCJA]... [ŚCIEŻKA/DO/KATALOGU]
 >	#dwa poziomy wyżej
 >```
 
----
-%%[[Katalogi i pliki]]%%
