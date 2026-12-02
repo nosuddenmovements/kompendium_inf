@@ -1,4 +1,0 @@
-
-
----
-%%[[Praca z tekstem]]%%
