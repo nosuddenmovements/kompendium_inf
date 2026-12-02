@@ -1,3 +1,9 @@
+---
+title: VLAN
+tags:
+  - todo
+draft: false
+---
 # VLAN
 ---
 VLAN (*Virtual Local Area Network*) to odizolowany logicznie segment sieci w ramach większej fizycznej sieci. Do utworzenia VLANa wystarczy zarządzalny/konfigurowalny przełącznik [[Modele odniesienia|warstwy drugiej]]. Domyślnie w switchu jest utworzony VLAN 1, do którego należą wszystkie porty.
@@ -9,15 +15,16 @@ Standard IEEE 802.1Q definiuje system tagowania ramek oraz procedury podczas prz
 ## Format tagu 802.1Q
 #todo obraz
 ### Tag Protocol Identifier (TPID)
-16-bajtowa wartość, która informuje użądzenie odbierające, że ramka jest oflagowana tagiem 802.1Q, przyjmuje wartość szesnastkową 0x8100.
+16-bitowa wartość, która informuje użądzenie odbierające, że ramka jest oflagowana tagiem 802.1Q, przyjmuje wartość szesnastkową 0x8100.
 ### Tag Control Information (TCI)
 16-bitowe pole z poniższymi parametrami:
 #### Priority Code Point (PCP)
 3-bitowa wartość określająca priorytet ramki (od 0 do 7) na potrzeby mechanizmów QoS 
-#### Canonical Format Indicator (CFI)
-1 bit, dawniej używany do określania formatu adresów MAC, nieużywany, obecnie ustawiony na 0
+#### DEI
+#todo
+%%usunięto informacje o CFI%%
 #### VLAN Identifier (VID)
-12-bitowe pole przyjmujące wartość od 0 do 4095 (0x000 do 0xFFF w zapisie szesnastkowym). Skrajne wartości (0 i 4095) są zarezerwowane i nie mogą zostać wykorzystane, pozostałe mogą zostać użyte do stworzenia 4054 VLANów. Często też zarezerwowany zostaje VID 1 (default VID) do zarządzania siecią. 
+12-bitowe pole przyjmujące wartość od 0 do 4094 (0x000 do 0xFFF w zapisie szesnastkowym). Skrajne wartości (0 i 4095) są zarezerwowane i nie mogą zostać wykorzystane, pozostałe mogą zostać użyte do stworzenia 4054 VLANów. Często też zarezerwowany zostaje VID 1 (default VID) do zarządzania siecią. 
 
 %%Standard tagowania ramek VLANów jest opisany w IEEE 801.1Q. Pozwala maksymalnie na 4094 (4096 wartości z 12-bitowego pola VID pomniejszonych o wartości zarezerwowane na obu końcach zakresu, 0 i 4095)
 %%

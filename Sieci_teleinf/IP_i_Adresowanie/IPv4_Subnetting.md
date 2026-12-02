@@ -1,2 +1,6 @@
-# Podział sieci na podsieci
- tteeeeteyye
+---
+title: IPv4 Subnetting
+tags:
+  - todo
+draft: "true"
+---

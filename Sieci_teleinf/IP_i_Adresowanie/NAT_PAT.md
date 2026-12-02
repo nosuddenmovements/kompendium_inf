@@ -1,6 +1,8 @@
 ---
+title: NAT_PAT
 tags:
   - todo
+  - ipv4
 ---
 srcNAT
 static/dynamic NAT
@@ -32,11 +34,11 @@ Polega na trwałym, jednorazowym przypisaniu jednego prywatnego adresu IP do jed
 Router posiada zdefiniowaną pulę adresów publicznych. Gdy host inicjuje połączenie na zewnątrz z serwerem jakiegoś serwisu, router zmienia adres prywatny na adres publiczny z puli na czas połączenia
 ### Translacja portów - PAT, NAPT
 
-Najpopularniejsze rozwiązanie, które umożliwia wielu hostom jednej sieci na korzystanie z jednego adresu publicznego. Wraz z adresem publicznym, host dodaje [[Porty_TCPIP|adres portu]] źródłowego przypisanego do konkretnego użytkownika. Często zmieniany jest przez router aby uniknąć konfliktu.
+Najpopularniejsze rozwiązanie, które umożliwia wielu hostom jednej sieci na korzystanie z jednego adresu publicznego. Wraz z adresem publicznym, router dodaje [[Porty TCP_IP|numer portu]] źródłowego przypisanego do konkretnego użytkownika. Często zmieniany jest przez router aby uniknąć konfliktu.
 
 # Terminologia
 ---
-**Wewnętrzny adres lokalny (*Inside Local*)** -  adres IP przypisany do hosta w sieci wewnętrznej. Jest to adres skonfigurowany jako parametr systemu operacyjnego komputera lub otrzymany za pośrednictwem protokołów dynamicznego przydzielania adresów, takich jak DHCP. Adres ten prawdopodobnie nie jest legalnym adresem IP przypisanym przez kartę sieciową (NIC) lub dostawcę usług.
+**Wewnętrzny adres lokalny (*Inside Local*)** -  adres IP przypisany do hosta w sieci wewnętrznej. Jest to adres skonfigurowany jako parametr systemu operacyjnego komputera lub otrzymany za pośrednictwem protokołów dynamicznego przydzielania adresów, takich jak DHCP. Adres ten prawdopodobnie nie jest legalnym adresem IP przypisanym przez kartę sieciową lub dostawcę usług.
 
 **Wewnętrzny adres globalny (*Inside Global*)** - legalny adres IP przypisany przez kartę sieciową lub dostawcę usług, który reprezentuje jeden lub więcej wewnętrznych lokalnych adresów IP na zewnątrz.
 
@@ -50,7 +52,7 @@ W przeciwieństwie do zwykłego NAT, który modyfikuje adres źródłowy lub doc
 
 Jest to istotne gdy w prywatnych i publicznych zachodzi kolizja adresów, czyli gdy dwie niezależne sieci lokalne używają tej samej przestrzeni adresowej (192.168.1.0/24). Aby takie sieci mogły się ze sobą komunikować adresy źródłowe jednej z sieci muszą zostać zamienione na unikalne adresy gdy dotrą do drugiej sieci, a adresy docelowe muszą zostać przetłumaczone na odpowiedniki drugiej sieci.
 
-Kolejnym zastosowaniem jest dostęp do serwerów za pomocą ukrytego IP, co pozwala na ukrycie wewnętrznego lokalnego adresu hosta. Gdy host inicjuje połączenie z serwerem, nagłówek sieciowy zawiera adres *źródłowy wewnętrzny lokalny* i *docelowy zewnętrzny lokalny*, jest on później modyfikowany przez Twice NAT, który mapuje adresy na *źródłowy wewnętrzny globalny* i *docelowy wewnętrzny globalny*. Podobnie gdy serwer odpowiada hostowi, serwer wysyła datagram z nagłówkiem sieciowym z adresem *źródłowym zewnętrznym globalnym* i *docelowym wewnętrznym globalnym*, a Twice NAT zamienia te adresy z powrotem na *źródłowy zewnętrzny lokalny* (czyli z perspektywy hosta adr docelowy, ale to serwer odpowiada) i *docelowy wewnętrzny lokalny* (czyli adres hosta w sieci lokalnej)
+Kolejnym zastosowaniem jest dostęp do serwerów za pomocą ukrytego IP, co pozwala na ukrycie wewnętrznego lokalnego adresu hosta. Gdy host inicjuje połączenie z serwerem, nagłówek sieciowy zawiera adres *źródłowy wewnętrzny lokalny* i *docelowy zewnętrzny lokalny*, jest on później modyfikowany przez Twice NAT, który mapuje adresy na *źródłowy wewnętrzny globalny* i *docelowy wewnętrzny globalny*. Podobnie gdy serwer odpowiada hostowi, serwer wysyła datagram z nagłówkiem sieciowym z adresem *źródłowym zewnętrznym globalnym* i *docelowym wewnętrznym globalnym*, a Twice NAT zamienia te adresy z powrotem na *źródłowy zewnętrzny lokalny* (czyli z perspektywy hosta adres docelowy, ale to serwer odpowiada) i *docelowy wewnętrzny lokalny* (czyli adres hosta w sieci lokalnej)
 
 
 >[!example] Przykład

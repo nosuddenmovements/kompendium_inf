@@ -1,9 +1,9 @@
 ---
+title: EIGRP
 tags:
   - "#todo"
----
-
-
+  - igp
+  - routing
 ---
 Komunikat *Hello*:
 wysyłany co 5 sekund dla dużych przepustowości połączeń lub 60 sekund dla małych przepustowości
@@ -49,11 +49,11 @@ Główne cechy:
 
 Ruter z EIGRP utrzymuje trzy niezależne bazy danych, których funkcje i struktury przedstawiono poniżej:
 
-| Nazwa                                       | Rola                                                                                                  | Zawartość i struktura danych                                                                                                                                          |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Tabela sąsiadów** <br>(*Neighbor Table*)  | Monitorowanie bezpośrednich <br>relacji sąsiedzkich w <br>obrębie wspólnego segmentu sieciowego.      | Adresy IP sąsiadów, <br>interfejsy fizyczne, <br>czasy podtrzymania (Hold Time), <br>wskaźniki SRTT (Smooth Round-Trip Time) <br>oraz parametry retransmisji RTP.     |
-| **Tabela topologii** <br>(*Topology Table*) | Agregacja wszystkich informacji<br>routingowych otrzymanych od<br>bezpośrednich sąsiadów.             | Wszystkie prefiksy sieciowe, <br>metryki wektorowe zgłaszane przez sąsiadów, status trasy (pasywny/aktywny) <br>oraz statusy sukcesora i <br>potencjalnego sukcesora. |
-| **Tabela routingu** <br>(*Routing Table*)   | Przechowywanie optymalnych<br>ścieżek przekazywania pakietów<br>instalowanych w systemowej bazie RIB. | Wyłącznie trasy wyznaczone jako <br>sukcesory o najniższym koszcie całkowitym dla każdego aktywnego celu.                                                             |
+| Nazwa                                       | Rola                                                                                                  | Zawartość i struktura danych                                                                                                                                                                    |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tabela sąsiadów** <br>(*Neighbor Table*)  | Monitorowanie bezpośrednich <br>relacji sąsiedzkich w <br>obrębie wspólnego segmentu sieciowego.      | Adresy IP sąsiadów, <br>interfejsy fizyczne, <br>czasy podtrzymania (Hold Time), <br>wskaźniki SRTT (Smooth Round-Trip Time) <br>oraz parametry retransmisji RTP (Reliable Transport Protocol). |
+| **Tabela topologii** <br>(*Topology Table*) | Agregacja wszystkich informacji<br>routingowych otrzymanych od<br>bezpośrednich sąsiadów.             | Wszystkie prefiksy sieciowe, <br>metryki wektorowe zgłaszane przez sąsiadów, status trasy (pasywny/aktywny) <br>oraz statusy sukcesora i <br>potencjalnego sukcesora.                           |
+| **Tabela routingu** <br>(*Routing Table*)   | Przechowywanie optymalnych<br>ścieżek przekazywania pakietów<br>instalowanych w systemowej bazie RIB. | Wyłącznie trasy wyznaczone jako <br>sukcesory o najniższym koszcie całkowitym dla każdego aktywnego celu.                                                                                       |
 ## Metryka
 ---
 Tradycyjna metryka EIGRP jest wartością 32-bitową, obliczaną na podstawie parametrów wejściowych łącza. Bazuje ona na algorytmie skalowania zapożyczonym z protokołu IGRP, gdzie wynik końcowy mnożony jest przez stałą 256 w celu przejścia z formatu 24-bitowego na 32-bitowy. Formuła matematyczna uwzględnia wektorowe właściwości fizyczne ścieżki oraz powiązane z nimi stałe wagowe $K$ ($K_1$ do $K_5$):
@@ -73,8 +73,8 @@ $$
 | MTU                              | Minimalny maksymalny rozmiar jednostki transmisyjnej (MTU) trasy, w bajtach. Może to być 0 lub dowolna dodatnia liczba całkowita.                                                                             |
 | Reliability                      | Prawdopodobieństwo udanej transmisji pakietów wyrażone jako liczba od 0 do 255, gdzie 255 oznacza 100-procentową niezawodność, a 0 oznacza brak niezawodności.                                                |
 Standardowo współczynniki $K$ przyjmują następujące wartości:
-- $K_1$,$K_3$ = 1
-- $K_2$,$K_4$,$K_5$ = 0
+- $K_1$=$K_3$ = 1
+- $K_2$=$K_4$=$K_5$ = 0
 
 Ważnym wyjątkiem jest fakt, że gdy $K_5$ i $K_4$ = 0 to $\frac{K_5}{K_4 + \text{Reliability}}$ przyjmuje wartość 1
 
@@ -144,7 +144,7 @@ DUAL realizuje kryterium bezpętlowości poprzez bezwzględne egzekwowanie **War
 $$\large \text{RD} < \text{FD}_\text{następca} $$
 Odległość zgłoszona przez sąsiada (RD) musi być mniejsza niż bieżąca odległość do celu (FD), wtedy ta trasa jest wolna od pętli. Jeżeli taki warunek zostaje spełniony to router ten zostaje oznaczony jako Potencjalny Sukcesor (Feasible Succesor, FS), stając się ścieżką zapasową w razie awarii głównego sukcesora.
 
-W przypadku awarii głównego sukcesora, DUAL automatycznie, w czasie poniżej 50 ms, promuje FS do Sukcesora i 
+W przypadku awarii głównego sukcesora, DUAL automatycznie, w czasie poniżej 50 ms, promuje FS do Sukcesora i ... #todo
 ## Proces nawiązywania sąsiedztwa i utrzymanie
 ---
 # Sources EIGRP

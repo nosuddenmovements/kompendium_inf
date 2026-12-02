@@ -1,6 +1,9 @@
 ---
+title: RIP
 tags:
   - todo
+  - routing
+  - igp
 ---
 
 # Wstęp do RIP
@@ -23,7 +26,7 @@ Podstawowe cechy:
 **RIPv1** to oryginalna wersja protokołu RIP zdefiniowana w **RFC 1058**. 
 
 Jego podstawowe cechy to:
-- **Routing bezklasowy** (classful routing) - nie przesyła maski podsieci.
+- **Routing klasowy** (classful routing) - nie przesyła maski podsieci.
 - Nie rozróżnia tras zewnętrznych.
 - Aktualizacje poprzez broadcast (255.255.255.255)
 - Brak autoryzacji
@@ -35,7 +38,7 @@ Jego podstawowe cechy to:
 **RIPv2** został opisany w **RFC 2453** i jest rozszerzoną wersją RIPv1. 
 
 Główne ulepszenia to:
-- **Routing z klasą i bez klasy** (*classless routing*) – obsługa CIDR i VLSM
+- **Routing bezklasowy** (*classless routing*) – obsługa CIDR i VLSM
 - Aktualizacje poprzez multicast (224.0.0.9) - mniejsze obciążenie urządzeń nieuczestniczących.
 - Obsługa autoryzacji (proste hasło tekstowe, MD5 w niektórych implementacjach).
 - Pole Next Hop - możliwość wskazania lepszego routera następnego skoku.

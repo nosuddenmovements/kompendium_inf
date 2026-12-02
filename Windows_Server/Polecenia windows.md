@@ -1,3 +1,9 @@
+---
+title: Polecenia Windows
+tags:
+  - todo
+draft: false
+---
 Podstawowe polecenia w terminalu Windows związane z komunikacją sieciową.
 
 ---

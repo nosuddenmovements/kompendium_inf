@@ -1,3 +1,9 @@
+---
+title: backbone plan
+tags:
+  - todo
+draft: true
+---
 1. Architektura i topologia
 
 Hierarchia sieci (Access → Aggregation/Metro → Core → Interconnect)

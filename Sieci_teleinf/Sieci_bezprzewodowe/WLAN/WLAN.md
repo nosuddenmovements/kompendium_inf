@@ -1,3 +1,10 @@
+---
+title: WLAN
+tags:
+  - todo
+draft: "true"
+---
+
 absorbiton, reflection, diffraction, scattering
 parametry fal EM
 pasma częstotliwości w WiFi

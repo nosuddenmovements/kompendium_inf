@@ -1,3 +1,10 @@
+---
+title: DNS
+tags:
+  - todo
+draft: true
+---
 # DNS
 ---
-DNS (*Domain Name Server*) 
+DNS (*Domain Name System*) 
+#todo

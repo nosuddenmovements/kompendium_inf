@@ -1,3 +1,9 @@
+---
+title: Routing
+tags:
+  - routing
+  - todo
+---
 
 Trasowanie (*routing*) to proces wyznaczania optymalnej ścieżki dla pakietów danych w sieci komputerowej oraz ich przekazywania od nadawcy do odbiorcy. Routery - urządzenia (lub oprogramowanie) działające głównie na warstwie 3 modelu OSI (warstwa sieciowa) - podejmują decyzje o przekazywaniu pakietów na podstawie adresów IP w nagłówkach.
 

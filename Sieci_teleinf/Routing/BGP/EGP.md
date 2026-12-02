@@ -1,3 +1,10 @@
+---
+title: EGP
+tags:
+  - routing
+  - bgp
+---
+
 **EGP** (*Exterior Gateway Protocol*) – zewnętrzny protokół bramy (lub protokół routingu zewnętrznego). Jest to grupa protokołów routingu dynamicznego służących do wymiany informacji o trasach **pomiędzy różnymi systemami autonomicznymi (AS)**.
 
 Głównym zadaniem EGP jest umożliwienie komunikacji i trasowania ruchu między niezależnymi sieciami należącymi do różnych organizacji lub dostawców.

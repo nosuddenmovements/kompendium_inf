@@ -1,3 +1,10 @@
+---
+title: OSPF
+tags:
+  - routing
+  - igp
+---
+
 # OSPF
 ---
 OSPF (*Open Shortest Path First*) jest jednym z popularniejszych protokołów IGP typu [[IGP#Typy algorytmów stosowanych w IGP|link-state]]. Nazwa w tłumaczeniu oznacza - "pierwszeństwo ma najkrótsza ścieżka". 
@@ -48,6 +55,7 @@ Służy do znajdowania najkrótszych ścieżek z wybranego węzła do pozostały
 
 **Wynik działania** - po zakończeniu obliczeń najlepsze trasy (zawierające numer podsieci, maskę, interfejs wyjściowy i adres następnego skoku) są dodawane do tablicy routingu IP
 
+#todo
 Obliczenia SPF wymagają znacznej mocy procesora, która rośnie wykładniczo wraz z rozmiarem bazy danych topologii. Z tego powodu duże sieci dzieli się na obszary, oraz ogranicza się ilość aktualizacji LSDB, aby zmniejszyć jej rozmiar i częstotliwość przeliczeń algorytmu
 # Router ID w OSPF
 ---
@@ -164,6 +172,7 @@ Jest połączony z obszarem 0. Każdy router w Standard Area posiada pełną wie
 
 #### Stub Area
 
+#todo
 Obszar, w którym nie akceptuje się informacji o podsieciach pochodzących z redystrybucji - routery ABR blokują informacje o trasach zewnętrznych LSA 5. Zamiast tysięcy tras zewnętrznych, routery wewnątrz strefy Stub dostają od ABR jedną trasę domyślną (0.0.0.0/0), czyli sam router ABR. **W obszarze stub nie powinien występować ASBR.**
 
 #### Totally Stubby Area
@@ -171,6 +180,7 @@ Obszar, w którym nie akceptuje się informacji o podsieciach pochodzących z re
 Obszar, który nie akceptuje żadnych pakietów LSA zawierających zsumaryzowane informacje o innych podsieciach (pakietów LSA 3, 4, 5) spoza obszaru TSA. Pakiety kierowane do podsieci spoza obszaru OSPF są przesyłane za pomocą trasy domyślnej.
 #### Not-So-Stubby Area (NSSA)
 
+#todo
 Obszar blokuje informacje z redystrybucji (blokada LSA 4, 5). Dozwolone są jednak informacje zsumaryzowane (LSA Type 7). Informacje o trasach z obszaru NSSA do innych obszarów są przesyłane tylko przez routery ABR po konwersji na typ 5 LSA. **W przeciwieństwie do obszaru stub, w NSSA może występować ASBR**.
 
 Obecnie stosowanie obszarów typu STUB i NSSA wynika częściej z chęci uproszczenia tablicy routingu niż z technicznych ograniczeń. Jeśli obszar ma tylko jeden punkt wyjścia, administratorzy wolą widzieć jedną trasę domyślną (0.0.0.0/0) zamiast setek szczegółowych wpisów, mimo że współczesne routery bez problemu radzą sobie z dużymi bazami danych LSDB, które dawniej wymuszały stosowanie tych typów obszarów
@@ -193,7 +203,7 @@ OSPF obsługuje 11 głównych typów LSA, ale w praktyce najczęściej używane 
 
 | LSA                     | Nazwa                      | Opis                                                                                                                                                                                                                                                                                                                                      |
 | ----------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Type 1                  | Router LSA                 | Podstawowy typ ogłoszenia generowany przez każdy router w obrębie jednego obszaru. Opisuje stan interfejsów (up/down) routera oraz listę wszystkich sąsiadów (adresację IPv4 oraz maski podsieci). Te LSA są przesyłane wyłącznie na granicach obszaru w którym powstały                                                                  |
+| Type 1                  | Router LSA                 | Podstawowy typ ogłoszenia generowany przez każdy router w obrębie jednego obszaru. Opisuje stan interfejsów (up/down) routera oraz listę wszystkich sąsiadów (adresację IPv4 oraz maski podsieci). Te LSA są przesyłane wyłącznie w granicach obszaru w którym powstały                                                                   |
 | Type 2                  | Network LSA                | Generowany wyłącznie przez router DR w sieciach typu multi-access, takich jak Ethernet. Zawiera listę wszystkich routerów w danym obszarze, dla których działa jako DR i z którymi nawiązał sąsiedztwo. Podobnie jak Typ 1, nie opuszcza swojego obszaru                                                                                  |
 | Type 3                  | Summary LSA<br>Default LSA | Generowane przez ABR. Służą do ogłaszania informacji o podsieciach między obszarami. Nie zawierają szczegółowej topologii (tylko podsieć, maska i koszt). ABR wysyła osobne informacje o jednej podsieci w LSA typu 3.<br><br>Default LSA informuje, że jeśli router nie posiada trasy docelowej w LSDB to ma przesłać ja do routera ABR. |
 | Type 4                  | ASBR Summary LSA           | Generowane przez ABR, informują inne obszary jak dotrzeć do routera ASBR. Jest to niezbędne, gdy ASBR znajduje się w innym obszarze niż pozostałe routery.                                                                                                                                                                                |
