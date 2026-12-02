@@ -99,7 +99,7 @@ Stany kolejności chronologicznej:
 | Stan     | Opis                                                                                                                                                                                                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Down     | Stan początkowy, w którym router nie wykrył żadnych sąsiadów na danym łączu.                                                                                                                                                                                              |
-| Attempt  | Występuje tylko w sieci [[OSPF#Sieci typu non-broadcast multiaccess (NBMA)\|\|NBMA]] gdy router wysłał pakiet *Hello* do sąsiada, a od niego nie otrzymał.                                                                                                                |
+| Attempt  | Występuje tylko w sieci [[OSPF#Sieci typu non-broadcast multiaccess (NBMA)\|NBMA]] gdy router wysłał pakiet *Hello* do sąsiada, a od niego nie otrzymał.                                                                                                                  |
 | Init     | Router otrzymał pakiet *Hello* od sąsiada, w którym na liście widzianych sąsiadów nie znalazł swojego RID                                                                                                                                                                 |
 | 2-Way    | Router otrzymał pakiet *Hello* od sąsiada, w którym jego RID. Komunikacja jest dwukierunkowa. Na tym etapie wybierani są DR i BDR, pozostałe routery zostają DROTHER i wchodzą w relację sąsiedztwa.                                                                      |
 | ExStart  | Routery ustalają relację nadrzędny/podrzędny (Master/Slave) i określają początkowy numer sekwencyjny dla pakietów [[OSPF#Rodzaje pakietów OSPF\|DBD]]                                                                                                                     |
@@ -266,7 +266,6 @@ https://www.youtube.com/watch?v=PIMnj2oqYIo
 https://pl.wikipedia.org/wiki/Open_Shortest_Path_First
 http://maciej.sobieraj.pracownik.put.poznan.pl/PWSZ/W11_2018.pdf
 https://netbe.pl/protokol-ospf-serce-ruterow-w-sieciach-autonomicznych/
-JK_OSPF.pdf Jakub Kozioł
 https://www.networkacademy.io/ccna/ospf/multi-area-ospf-design-terms
 https://www.youtube.com/watch?v=b6RIqXo_qvA
 https://innasiec.pl/podstawy-ospf-teoria

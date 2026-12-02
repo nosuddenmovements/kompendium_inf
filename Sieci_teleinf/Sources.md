@@ -10,7 +10,6 @@ Routing:
 	https://pl.wikipedia.org/wiki/Open_Shortest_Path_First
 	http://maciej.sobieraj.pracownik.put.poznan.pl/PWSZ/W11_2018.pdf
 	https://netbe.pl/protokol-ospf-serce-ruterow-w-sieciach-autonomicznych/
-	JK_OSPF.pdf Jakub Kozioł
 	
 	EIGRP:
 	https://www.youtube.com/watch?v=QyymlFWDEgM
