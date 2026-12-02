@@ -1,1 +1,0 @@
-# kompendium_inf

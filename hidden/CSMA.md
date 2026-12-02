@@ -1,3 +1,0 @@
-**CSMA (Carrier Sense Multiple Access)** – metoda dostępu do medium transmisyjnego stosowana w sieciach współdzielonych (np. klasyczny Ethernet). 
-
-Jej podstawową ideą jest nasłuchiwanie medium przed rozpoczęciem transmisji. Stacja sprawdza, czy kanał jest zajęty; jeśli jest wolny – rozpoczyna nadawanie. Jeśli medium jest zajęte, stacja odczekuje losowy czas i ponawia próbę. CSMA zmniejsza prawdopodobieństwo kolizji, ale ich nie eliminuje, ponieważ dwie stacje mogą rozpocząć transmisję niemal jednocześnie (opóźnienia propagacji).
