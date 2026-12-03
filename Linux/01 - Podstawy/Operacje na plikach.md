@@ -16,13 +16,13 @@ Ta notatka opisuje polecenia do poruszania się po systemie plików oraz tworzen
 
 Symbole specjalne w ścieżkach:
 
-|Symbol|Znaczenie|
-|---|---|
-|`/`|katalog główny (_root_) systemu plików|
-|`.`|bieżący katalog|
-|`..`|katalog nadrzędny (jeden poziom wyżej)|
-|`~`|katalog domowy użytkownika (np. `/home/user`)|
-|`-`|poprzedni katalog (tylko w `cd -`)|
+| Symbol | Znaczenie                                     |
+| ------ | --------------------------------------------- |
+| `/`    | katalog główny (_root_) systemu plików        |
+| `.`    | bieżący katalog                               |
+| `..`   | katalog nadrzędny (jeden poziom wyżej)        |
+| `~`    | katalog domowy użytkownika (np. `/home/user`) |
+| `-`    | poprzedni katalog (tylko w `cd -`)            |
 
 **Pliki ukryte** - nazwy zaczynające się od kropki, np. `.bashrc`, `.ssh/`. Nie są wyświetlane przez `ls` bez opcji `-a`.
 
