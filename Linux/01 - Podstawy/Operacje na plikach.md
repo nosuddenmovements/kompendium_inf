@@ -66,7 +66,7 @@ ls -lah /etc
 
 ```bash
 cd /etc/ssh     # ścieżka bezwzględna
-cd projekty     # ścieżka względna — podkatalog bieżącego katalogu
+cd projekty     # ścieżka względna - podkatalog bieżącego katalogu
 cd ..           # jeden poziom wyżej
 cd ../..        # dwa poziomy wyżej
 cd              # katalog domowy (to samo co cd ~)
@@ -100,7 +100,8 @@ mkdir -p /srv/samba/{public,private}   # kilka katalogów jednym poleceniem
 touch index.html style.css      # dwa puste pliki
 ```
 
-> [!info]- Nawiasy klamrowe `{}` Zapis `{a,b,c}` rozwija powłoka (bash) jeszcze przed wykonaniem polecenia. `mkdir /srv/{a,b}` to dla systemu to samo co `mkdir /srv/a /srv/b`.
+> [!info]- Nawiasy klamrowe {}
+> Nawiasy klamrowe pozwalają podać kilka nazw w jednym poleceniu. Powłoka (bash) rozwija zapis {a,b,c}, zanim polecenie zostanie uruchomione. Dlatego wpisanie mkdir /srv/{a,b} daje dokładnie ten sam efekt, co wpisanie mkdir /srv/a /srv/b.
 
 ## Kopiowanie i przenoszenie - `cp`, `mv`
 ---
@@ -164,7 +165,7 @@ rm -r stary_projekt     # usuwa katalog z zawartością
 rmdir pusty_katalog     # usuwa pusty katalog
 ```
 
-> [!warning] W terminalu nie ma kosza. Usunięte pliki znikają od razu i zwykle nie da się ich odzyskać. Szczególnie ostrożnie z `rm -rf` - zwłaszcza z `sudo`, ze zmiennymi w ścieżce i ze spacją w złym miejscu (`rm -rf / tmp/x` usuwa `/` oraz `tmp/x`).
+> [!warning] Usunięte pliki znikają od razu i zwykle nie da się ich odzyskać. Szczególnie ostrożnie z `rm -rf` - zwłaszcza z `sudo`, ze zmiennymi w ścieżce i ze spacją w złym miejscu (`rm -rf / tmp/x` usuwa `/` oraz `tmp/x`).
 
 ## Dowiązania - `ln`
 
@@ -179,9 +180,6 @@ Dowiązanie (_link_) to wskaźnik na inny plik, coś jak skrót w Windowsie.
 ln -s /etc/apache2/sites-available/strona.conf /etc/apache2/sites-enabled/strona.conf
 ls -l /etc/apache2/sites-enabled/   # strzałka -> pokazuje, dokąd prowadzi dowiązanie
 ```
-
-W praktyce administracyjnej najczęściej używa się dowiązań symbolicznych np. Apache i Nginx włączają strony właśnie przez symlinki.
-
 ## Symbole wieloznaczne
 ---
 Powłoka rozwija poniższe wzorce na pasujące nazwy plików (_globbing_). Działają z każdym poleceniem z tej notatki.
