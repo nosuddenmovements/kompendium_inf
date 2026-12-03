@@ -5,63 +5,78 @@ tags:
   - todo
 draft:
 ---
+Routing (trasowanie) to proces wyznaczania ścieżki dla pakietów i przekazywania ich z sieci nadawcy do sieci odbiorcy. Zajmują się tym routery - urządzenia warstwy 3 [[Modele odniesienia|modelu OSI]], które podejmują decyzje na podstawie docelowego adresu IP w nagłówku pakietu.
 
-Trasowanie (*routing*) to proces wyznaczania optymalnej ścieżki dla pakietów danych w sieci komputerowej oraz ich przekazywania od nadawcy do odbiorcy. Routery - urządzenia (lub oprogramowanie) działające głównie na warstwie 3 modelu OSI (warstwa sieciowa) - podejmują decyzje o przekazywaniu pakietów na podstawie adresów IP w nagłówkach.
+## Pojęcia 
+---
+**Tablica routingu** (*routing table*) - lista sieci znanych routerowi wraz z informacją, którędy do nich wysyłać pakiety (interfejs wyjściowy lub adres następnego skoku - next hop).
 
-Kluczowe elementy:
+**Trasa domyślna** (*default route*) - trasa `0.0.0.0/0`, używana, gdy żaden inny wpis nie pasuje do adresu docelowego. Zwykle prowadzi w stronę Internetu.
 
-- **Tablica routingu** (*routing table*) - zawiera informacje o znanych sieciach i najlepszej drodze do nich.
-- **Metryka** - wartość liczbowa określająca „koszt” trasy (np. liczba przeskoków, opóźnienie, obciążenie łącza, szerokość pasma).
-- **TTL (*Time To Live*)** - licznik w pakiecie IP, zmniejszany o 1 na każdym routerze; zapobiega zapętleniom (gdy osiągnie 0, pakiet jest odrzucany).
-- **Dystans administracyjny** (*Administrative Distance*) - wartość 0-255 określająca wiarygodność źródła informacji o trasie. Używany, gdy router otrzymuje informacje o tej samej sieci z różnych protokołów (niższy = bardziej wiarygodny).
+**Metryka** - „koszt” trasy wyznaczany przez protokół routingu, np. liczba przeskoków ([[RIP]]) lub przepustowość łączy ([[OSPF]], [[EIGRP]]). Niższa metryka oznacza lepszą trasę.
+
+**Dystans administracyjny** (*Administrative Distance, AD*) - wiarygodność źródła informacji o trasie. Ma znaczenie, gdy router zna tę samą sieć z kilku źródeł. Niższy AD oznacza bardziej wiarygodne źródło.
+
+**TTL** (*Time To Live*) - licznik w nagłówku pakietu IP, zmniejszany o 1 przez każdy router. Gdy osiągnie 0, pakiet jest odrzucany. Chroni to sieć przed pakietami krążącymi w pętli.
+
+**Konwergencja** - stan, w którym wszystkie routery mają spójny obraz sieci. Czas konwergencji to czas potrzebny na ponowne uzgodnienie tras po zmianie, np. awarii łącza.
   
-Routing może być:
-
-- **Statyczny** - administrator ręcznie wpisuje trasy (prosty, ale nie skaluje się dobrze).
-- **Dynamiczny** -  routery automatycznie wymieniają informacje o dostępności sieci za pomocą protokołów routingu. 
-
+## Wybór trasy
 ---
-## System Autonomiczny (AS - Autonomous System)
+Router wybiera trasę do adresu docelowego w trzech krokach:
 
-System autonomiczny to zbiór sieci IP pod wspólną kontrolą administracyjną, stosujący spójną politykę routingu. Każdy AS identyfikowany jest unikalnym numerem ASN (pierwotnie 16-bitowy, od 2007 r. także 32-bitowy).
+1. **Najdłuższe dopasowanie prefiksu** (*longest prefix match*) - wygrywa wpis z najdłuższą maską pasującą do adresu docelowego.
+2. **Dystans administracyjny** - jeśli tę samą sieć (z tą samą maską) podaje kilka źródeł, do tablicy trafia trasa z najniższym AD.
+3. **Metryka** - jeśli jeden protokół zna kilka tras do tej samej sieci, wybiera tę z najniższą metryką. Przy równych metrykach ruch może być rozkładany na kilka tras (*load balancing*).
 
-AS-y są podstawą routingu w Internecie - protokoły IGP działają wewnątrz AS, a protokoły EGP (głównie BGP) między nimi.
+>[!example] Przykład najdłuższego dopasowania
+>Tablica routingu zawiera trasy 10.0.0.0/8, 10.1.0.0/16 oraz 0.0.0.0/0. Pakiet do 10.1.2.3 pasuje do wszystkich trzech, ale zostanie wysłany trasą 10.1.0.0/16, bo ma najdłuższą maskę. Pakiet do 8.8.8.8 pasuje tylko do trasy domyślnej.
 
+## Routing statyczny i dynamiczny
 ---
-## Protokoły routingu - podział
 
-**[[IGP]]** (*Interior Gateway Protocol*) - wewnętrzne protokoły bramy.
-Używane wewnątrz jednego systemu autonomicznego do wymiany informacji o trasach między routerami organizacji. Zapewniają szybką konwergencję (proces uzgadniania spójnego widoku topologii sieci).
+| Rodzaj     | Działanie                                                                                                    | Zastosowanie                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Statyczny  | Administrator ręcznie wpisuje trasy. Trasy nie zmieniają się same po awarii łącza.                           | Małe sieci, trasa domyślna do dostawcy Internetu, trasy zapasowe. |
+| Dynamiczny | Routery same wymieniają informacje o sieciach za pomocą protokołów routingu i przeliczają trasy po zmianach. | Średnie i duże sieci, sieci z łączami zapasowymi.                 |
 
-**[[EGP]]** (*Exterior Gateway Protocol*) - zewnętrzne protokoły bramy Używane pomiędzy różnymi systemami autonomicznymi. Główny aktualny protokół: [[BGP]].
-
-Protokoły multicastowe - np. DVMRP (do routingu ruchu grupowego).
-
+## System autonomiczny
 ---
-## Dystans administracyjny
+**System autonomiczny** (*Autonomous System*) to zbiór sieci pod wspólną kontrolą administracyjną, stosujący jedną politykę routingu, np. sieć jednego operatora lub dużej firmy. Każdy AS w Internecie ma unikalny numer ASN - pierwotnie 16-bitowy, od 2007 r. również 32-bitowy. Zakres 64512-65534 to numery prywatne, do użytku wewnętrznego.
 
-Wskaźnik wiarygodności źródła informacji o trasie.
-Jest używany, gdy router dowiaduje się o drodze do celu z różnych
-protokołów jednocześnie. Każdy protokół domyślnie posiada inny dystans
-administracyjny. Przyjmuje wartość 0 - 255
+## Podział protokołów routingu
+---
+### Ze względu na zasięg:
+- [[IGP]] (*Interior Gateway Protocol*) - działają wewnątrz jednego AS. Priorytetem jest szybka konwergencja i optymalne trasy. Przykłady: [[RIP]], [[OSPF]], [[IS-IS]], [[EIGRP]].
+- **[[EGP]]** (*Exterior Gateway Protocol*) - działają między systemami autonomicznymi. Priorytetem jest skalowalność i sterowanie ruchem według polityki operatora. Obecnie praktycznie jedynym protokołem EGP jest [[BGP]].
+### Ze względu na algorytm:
 
+| Typ                                    | Zasada działania                                                         | Przykład            |
+| -------------------------------------- | ------------------------------------------------------------------------ | ------------------- |
+| Wektor odległości (*distance vector*)  | Router zna tylko odległość i kierunek do sieci, otrzymane od sąsiadów.   | [[RIP]]             |
+| Stan łącza (*link state*)              | Każdy router zna pełną mapę topologii i sam oblicza najkrótsze ścieżki.  | [[OSPF]], [[IS-IS]] |
+| Hybrydowy (*advanced distance vector*) | Wektor odległości z mechanizmami zapożyczonymi z protokołów stanu łącza. | [[EIGRP]]           |
+| Wektor ścieżki (*path vector*)         | Trasa zawiera listę systemów autonomicznych, przez które prowadzi.       | [[BGP]]             |
 
-| Protokół                                             | DA (ang. *AD*) |
-| ---------------------------------------------------- | -------------- |
-| Bezpośrednio połączone                               | 0              |
-| Trasa statyczna                                      | 1              |
-| DMNR (Dynamic Mobile Network Routing)                | 3              |
-| [[EIGRP]] (trasa podsumowana)                        | 5              |
-| eBGP (zewnętrzna trasa)                              | 20             |
-| EIGRP (wewnętrzna trasa)                             | 90             |
-| [[IGRP]]                                             | 100            |
-| [[OSPF]]                                             | 110            |
-| [[IS-IS]]                                            | 115            |
-| [[RIP]]                                              | 120            |
-| [[EGP]]                                              | 140            |
-| ODR (On-Demand Routing)                              | 160            |
-| EIGRP (zewnętrzna trasa)                             | 170            |
-| iBGP (wewnętrzna trasa)                              | 200            |
-| NHRP                                                 | 250            |
-| Niezaufane, nie ma ich wpisów <br>w tablicy routingu | 255            |
+## Domyślns wartości dystansu administracyjnego 
+---
+
+Wartości domyślne w urządzeniach Cisco. Dystans można zmienić ręcznie, np. aby trasa statyczna służyła jako zapasowa dla protokołu dynamicznego (floating static route).
+
+| Źródło trasy                                             | AD  |
+| -------------------------------------------------------- | --- |
+| Bezpośrednio połączone                                   | 0   |
+| Trasa statyczna                                          | 1   |
+| [[EIGRP]] (trasa podsumowana)                            | 5   |
+| eBGP                                                     | 20  |
+| EIGRP (wewnętrzna trasa)                                 | 90  |
+| [[IGRP]]                                                 | 100 |
+| [[OSPF]]                                                 | 110 |
+| [[IS-IS]]                                                | 115 |
+| [[RIP]]                                                  | 120 |
+| [[EGP]]                                                  | 140 |
+| ODR (*On-Demand Routing*)                                | 160 |
+| EIGRP (zewnętrzna trasa)                                 | 170 |
+| iBGP (wewnętrzna trasa)                                  | 200 |
+| Źródło niezaufane - trasa nie trafia do tablicy routingu | 255 |
 

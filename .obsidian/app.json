@@ -16,6 +16,7 @@
     "editor:toggle-strikethrough",
     "editor:toggle-highlight",
     "editor:toggle-code",
+    "editor:insert-table",
     "editor:toggle-blockquote",
     "editor:toggle-comments",
     "editor:insert-link",
@@ -24,7 +25,7 @@
     "editor:toggle-checklist-status",
     "editor:indent-list",
     "editor:unindent-list",
-    "editor:configure-toolbar",
-    "markdown:add-metadata-property"
+    "markdown:add-metadata-property",
+    "editor:configure-toolbar"
   ]
 }
