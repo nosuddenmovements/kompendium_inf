@@ -1,3 +1,12 @@
+---
+title: bind9
+tags:
+  - dns
+  - linux
+  - todo
+draft:
+---
+
 # Wprowadzenie
 ---
 

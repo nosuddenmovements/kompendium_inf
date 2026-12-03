@@ -1,3 +1,11 @@
+---
+title: openssh-server
+tags:
+  - linux
+  - todo
+draft:
+---
+
 # 1 - Teoria
 
 `SSH (Secure Shell)` to protokół sieciowy umożliwiający bezpieczną komunikację między komputerami. W przeciwieństwie do starszych protokołów, jak `Telnet` czy `FTP`, `SSH` zapewnia szyfrowaną komunikację.
@@ -61,7 +69,7 @@ exit
 
 ---
 %%
-[[00 - SSH - Wprowadzenie]]
+[[openssh-server]]
 [[01 - SSH - Konfiguracja debian]]
 [[02 - SSH - Konfiguracja windows]]
 %%

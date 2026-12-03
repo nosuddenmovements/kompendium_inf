@@ -1,3 +1,13 @@
+---
+title: Konfiguracja karty sieciowej
+tags:
+  - dhcp
+  - ipv4
+  - linux
+  - todo
+draft:
+---
+
 Ustawienia kart sieciowych w systemie linux ubuntu server znajdują się w pliku: `/etc/netplan/50-cloud-init.yaml`. Konfiguracja IP z pliku `.yaml` może się okazać kłopotliwa. 
 
 Plik jest bardzo wrażliwy na składnię i każdy niepotrzebny znak, tabulator czy brak odpowiedniego odstępu może spowodować, że zmiany nie zostaną zapisane i wyświetlone zostaną komunikaty błędów przy próbie wykonania polecenia `netplan apply`.

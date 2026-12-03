@@ -1,3 +1,11 @@
+---
+title: isc-dhcp-server
+tags:
+  - linux
+  - dhcp
+draft:
+---
+
 Warto wspomnieć iż konfiguracja serwera dhcp jest ułatwiona przez istniejące przykładowe konfiguracje w pliku `dhcpd.conf` przez co wystarczy "odhashować" (usunąć znak *#*) każdej linii konfiguracji która jest nam potrzebna i ją zmienić wedle wymagań.
 
 Znak # przed każdą linią oznacza komentarz, czyli ta linia kodu nie będzie wykonywana.

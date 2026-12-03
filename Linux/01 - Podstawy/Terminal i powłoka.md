@@ -8,7 +8,7 @@ Serwer Linux zarządzany jest w trybie tekstowym, przez wpisywanie poleceń. Ta 
 
 ## Pojęcia
 ---
-**Terminal** - program (lub konsola fizyczna), w którym wpisuje się polecenia i odczytuje ich wynik. Przy pracy zdalnej terminalem jest okno klienta [[00 - SSH - Wprowadzenie|SSH]], np. PuTTY.
+**Terminal** - program (lub konsola fizyczna), w którym wpisuje się polecenia i odczytuje ich wynik. Przy pracy zdalnej terminalem jest okno klienta [[openssh-server|SSH]], np. PuTTY.
 
 **Powłoka** (_shell_) - program, który interpretuje wpisane polecenia i je uruchamia. Domyślną powłoką w Ubuntu i Debianie jest **bash**.
 
