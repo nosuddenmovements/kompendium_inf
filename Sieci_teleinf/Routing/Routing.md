@@ -5,7 +5,7 @@ tags:
   - todo
 draft:
 ---
-Routing (trasowanie) to proces wyznaczania ścieżki dla pakietów i przekazywania ich z sieci nadawcy do sieci odbiorcy. Zajmują się tym routery - urządzenia warstwy 3 [[Modele odniesienia|modelu OSI]], które podejmują decyzje na podstawie docelowego adresu IP w nagłówku pakietu.
+**Routing** (trasowanie) to proces wyznaczania optymalnej ścieżki dla pakietów danych w sieci i przekazywania ich z sieci nadawcy do sieci odbiorcy. Zajmują się tym routery (lub oprogramowanie) - urządzenia warstwy 3 [[Modele odniesienia|modelu OSI]], które podejmują decyzje o przekazywaniu pakietów na podstawie informacji zawartych w nagłówkach pakietów IP.
 
 ## Pojęcia 
 ---
@@ -58,7 +58,7 @@ Router wybiera trasę do adresu docelowego w trzech krokach:
 | Hybrydowy (*advanced distance vector*) | Wektor odległości z mechanizmami zapożyczonymi z protokołów stanu łącza. | [[EIGRP]]           |
 | Wektor ścieżki (*path vector*)         | Trasa zawiera listę systemów autonomicznych, przez które prowadzi.       | [[BGP]]             |
 
-## Domyślns wartości dystansu administracyjnego 
+## Domyślna wartości dystansu administracyjnego 
 ---
 
 Wartości domyślne w urządzeniach Cisco. Dystans można zmienić ręcznie, np. aby trasa statyczna służyła jako zapasowa dla protokołu dynamicznego (floating static route).

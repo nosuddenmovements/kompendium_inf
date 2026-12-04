@@ -204,4 +204,4 @@ Powłoka rozwija poniższe wzorce na pasujące nazwy plików (_globbing_). Dzia�
 
 ---
 
-← [[Terminal i powłoka]] | [[Praca z tekstem]] →
+← [[System plików]] | [[Praca z tekstem]] →
