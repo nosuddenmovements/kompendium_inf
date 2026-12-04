@@ -1,6 +1,6 @@
 ---
 tags:
   - linux
-draft: true
+draft: false
 ---
 cat, less, head, tail, nano (+ skróty nano)

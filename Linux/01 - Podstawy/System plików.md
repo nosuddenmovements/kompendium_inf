@@ -2,7 +2,7 @@
 title: System plików
 tags:
   - linux
-draft: true
+draft: false
 ---
 W Linuksie wszystkie pliki i katalogi tworzą jedno drzewo, zaczynające się od katalogu głównego `/`. Nie ma liter dysków jak w Windowsie (`C:`, `D:`) - kolejne dyski i partycje są dołączane jako katalogi w tym drzewie (zobacz [[Montowanie]]). Urządzenia, procesy i ustawienia jądra również są widoczne jako pliki.
 
@@ -28,7 +28,6 @@ Układ katalogów jest ustandaryzowany (FHS - _Filesystem Hierarchy Standard_), 
 | `/tmp`           | pliki tymczasowe, zwykle czyszczone przy restarcie                                                        |
 | `/proc`, `/sys`  | wirtualne pliki z informacjami o procesach, sprzęcie i jądrze (nie zajmują miejsca na dysku)              |
 | `/run`           | dane tymczasowe działających usług (np. pliki PID), czyszczone przy restarcie                             |
-|                  |                                                                                                           |
 
 >[!tip] `/sbin` i zwykły użytkownik 
 >W katalogach `sbin` znajdują się polecenia administracyjne (np. `adduser`, `fdisk`). Zwykły użytkownik może ich nie mieć w ścieżce wyszukiwania i dostanie komunikat `command not found`, mimo że program jest zainstalowany. Takie polecenia uruchamia się przez `sudo`.
