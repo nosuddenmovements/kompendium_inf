@@ -2,5 +2,5 @@
 title: BPSK
 tags:
   - todo
-draft: "true"
+draft: true
 ---

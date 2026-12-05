@@ -1,7 +1,10 @@
 ---
 title: DHCP
+aliases: dhcpv4
 tags:
-  - todo
+  - ipv4
+  - level/beginner
+  - networking
 draft: false
 ---
 # DHCP

@@ -2,8 +2,8 @@
 title: RIP
 tags:
   - todo
+  - level/beginner
   - routing
-  - igp
 ---
 
 # Wstęp do RIP

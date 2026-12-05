@@ -2,7 +2,6 @@
 title: EIGRP
 tags:
   - "#todo"
-  - igp
   - routing
 ---
 Komunikat *Hello*:
@@ -147,7 +146,7 @@ Odległość zgłoszona przez sąsiada (RD) musi być mniejsza niż bieżąca od
 W przypadku awarii głównego sukcesora, DUAL automatycznie, w czasie poniżej 50 ms, promuje FS do Sukcesora i ... #todo
 ## Proces nawiązywania sąsiedztwa i utrzymanie
 ---
-# Sources EIGRP
+## Źródła
 ---
 https://www.youtube.com/watch?v=QyymlFWDEgM
 https://pl.wikipedia.org/wiki/Enhanced_Interior_Gateway_Routing_Protocol

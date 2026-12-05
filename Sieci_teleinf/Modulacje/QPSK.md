@@ -2,5 +2,5 @@
 title: QPSK
 tags:
   - todo
-draft: "true"
+draft: true
 ---

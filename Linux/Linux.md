@@ -24,14 +24,14 @@ draft:
 5. [[Logi i harmonogram]]
 ## 04 - Sieć i usługi
 1. [[Konfiguracja sieci]]
-2. [[Firewall_ufw]]
-3. ssh #todo 
+2. [[Linux/04 - Sieć i usługi/Firewall|Firewall UFW]]
+3. [[Serwer SSH]]
 4. [[Serwer DHCP]]
 5. [[Serwer DNS]]
-6. samba #todo 
+6. [[Serwer FTP]]
 7. [[Serwer NFS]]
-8. apache #todo 
-9. [[vsftpd]]
+8. [[Serwer Samba]]
+9. [[Serwer WWW]] 
 
 ## Źródła
 ---

@@ -1,7 +1,10 @@
 ---
 title: IPv4
+aliases:
 tags:
-  - todo
+  - level/beginner
+  - ipv4
+draft:
 ---
 
 # Wstęp do IPv4

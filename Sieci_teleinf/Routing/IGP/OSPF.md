@@ -2,7 +2,7 @@
 title: OSPF
 tags:
   - routing
-  - igp
+  - level/advanced
 draft:
 ---
 OSPF (_Open Shortest Path First_) to otwarty, standardowy protokół routingu wewnętrznego ([[IGP]]) typu [[Routing#Podział protokołów routingu|stanu łącza]] (_link-state_). Każdy router zna pełną mapę topologii swojego obszaru i sam oblicza na jej podstawie najkrótsze ścieżki algorytmem Dijkstry (SPF). Aktualizacje wysyła po wykryciu zmian topologii oraz okresowo odświeża ich zawartość. Dzięki temu szybko reaguje na awarie łączy.

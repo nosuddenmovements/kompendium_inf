@@ -4,7 +4,6 @@ aliases:
   - samba
 tags:
   - linux
-  - samb
   - level/intermediate
 draft: false
 ---

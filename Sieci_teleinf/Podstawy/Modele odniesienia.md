@@ -2,5 +2,6 @@
 title: Modele odniesienia
 tags:
   - todo
-draft: "true"
+  - level/beginner
+draft: true
 ---

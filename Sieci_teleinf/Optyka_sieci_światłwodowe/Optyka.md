@@ -2,7 +2,7 @@
 title: Optyka
 tags:
   - todo
-draft: "true"
+draft: true
 ---
 
 hollow core:

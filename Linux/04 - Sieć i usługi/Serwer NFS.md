@@ -1,151 +1,157 @@
-# Wstęp
 ---
-**Network File System (NFS)** to protokół pozwalający udostępniać katalogi i pliki przez sieć tak, jakby były lokalne. Działa tylko na systemach uniksowych (linuxy).
-# Instalacja 
+title: Serwer NFS
+aliases:
+  - nfs-kernel-server
+tags:
+  - linux
+  - level/beginner
+draft: false
 ---
-Ubuntu oraz Debian korzystają z pakietu `nfs-kernel-server` dla serwera NFS.
+NFS (*Network File System*) to protokół udostępniania katalogów przez sieć. Udostępniony katalog montuje się na kliencie jak lokalny dysk i pracuje się na nim zwykłymi poleceniami. NFS jest standardem w systemach Linux i Unix (do udostępniania plików komputerom z Windowsem służy [[Serwer Samba|Samba]]). Serwer w Ubuntu i Debianie to pakiet `nfs-kernel-server`, który nasłuchuje na porcie **2049/TCP**.
+ 
+| Serwer    | Adres IP       | Rola                                      |
+| --------- | -------------- | ----------------------------------------- |
+| alpha     | 192.168.100.1  | serwer NFS - udostępnia `/srv/nfs/share`  |
+| beta      | 192.168.100.10 | klient - montuje udział w `/mnt/nfs`      |
+ 
+## Jak NFS rozpoznaje użytkowników
+---
+>[!attention] Użytkownicy są rozpoznawani po numerach UID
+>NFS nie przesyła nazw użytkowników ani haseł - serwer ufa numerowi UID (i GID), który podaje klient. Użytkownik z UID 1000 na kliencie ma na serwerze uprawnienia użytkownika z UID 1000, nawet jeśli to zupełnie inne konto. Numer UID wyświetla polecenie `id`.
+>
+>Wyjątkiem jest root: domyślnie (`root_squash`) root z klienta jest na serwerze zamieniany na użytkownika `nobody`, aby nie mógł zarządzać plikami serwera.
+ 
+Dlatego dostęp do udziału ogranicza się do zaufanych adresów IP, a uprawnienia katalogu ustawia z myślą o tym, jako kto klient będzie zapisywał pliki.
+ 
+## Serwer
+---
+### 1. Instalacja
+ 
 ```bash
 sudo apt update
-sudo apt install nfs-kernel-server -y
+sudo apt install nfs-kernel-server
+systemctl status nfs-kernel-server
 ```
-Po instalacji uruchom i włącz usługę serwera NFS, aby działała podczas uruchamiania systemu:
+ 
+Stan `active (exited)` jest prawidłowy - serwer NFS działa w jądrze systemu, a usługa systemd tylko go uruchamia i kończy pracę.
+ 
+### 2. Katalog do udostępnienia
+ 
 ```bash
-sudo systemctl start nfs-kernel-server
-sudo systemctl enable nfs-kernel-server
+sudo mkdir -p /srv/nfs/share
+sudo chown nobody:nogroup /srv/nfs/share
+sudo chmod 777 /srv/nfs/share
 ```
-Sprawdź czy usługa działa poprawnie:
+ 
+Właściciel `nobody:nogroup` i uprawnienia `777` pozwalają zapisywać każdemu klientowi, także rootowi zamienionemu na `nobody`. To ustawienie wygodne na lab - w praktyce uprawnienia ustawia się dla konkretnych użytkowników (o tych samych UID na serwerze i kliencie). Katalog `/srv` jest przeznaczony na dane udostępniane przez usługi (zobacz [[System plików]]).
+ 
+### 3. Plik `/etc/exports`
+ 
+Każda linia opisuje jeden udostępniany katalog i klientów, którzy mają do niego dostęp:
+ 
+```
+/ścieżka/katalogu   klient(opcje)   [kolejny_klient(opcje)]
+```
+ 
 ```bash
-sudo systemctl status nfs-kernel-server
+sudo nano /etc/exports
 ```
-Powinno się wyświetlić `active (exited)` lub `active (running)` jako stan usługi.
-# Kluczowe pliki konfiguracyjne
+ 
+```
+/srv/nfs/share   192.168.100.0/24(rw,sync,no_subtree_check)
+```
+ 
+Klientem może być pojedynczy adres (`192.168.100.10`), sieć (`192.168.100.0/24`) lub nazwa hosta. Między adresem a nawiasem z opcjami **nie może być spacji** - zapis `192.168.100.10 (rw)` oznacza dostęp tylko do odczytu dla tego adresu i dostęp do zapisu dla wszystkich pozostałych.
+ 
+| Opcja              | Znaczenie                                                                     |
+| ------------------ | ----------------------------------------------------------------------------- |
+| `rw` / `ro`        | odczyt i zapis / tylko odczyt (domyślnie `ro`)                                |
+| `sync`             | serwer potwierdza zapis dopiero po zapisaniu danych na dysk (domyślne, bezpieczne) |
+| `async`            | serwer potwierdza zapis od razu - szybciej, ale przy awarii serwera dane mogą zostać utracone |
+| `no_subtree_check` | wyłącza sprawdzanie, czy plik leży w udostępnianym podkatalogu - zalecane, zapobiega części błędów |
+| `root_squash`      | root z klienta jest zamieniany na `nobody` (domyślne)                         |
+| `no_root_squash`   | root z klienta ma prawa roota na serwerze - niebezpieczne                     |
+| `all_squash`       | wszyscy użytkownicy klienta są zamieniani na `nobody`                         |
+ 
+### 4. Zastosowanie zmian
+ 
+```bash
+sudo exportfs -ra       # ponownie wczytuje /etc/exports
+sudo exportfs -v        # aktualnie udostępniane katalogi z opcjami
+```
+ 
+`exportfs -ra` wykonuje się po każdej zmianie w `/etc/exports` - restart usługi nie jest potrzebny.
+ 
+## Klient
 ---
-
-| Plik                             | Przeznaczenie                              |
-| -------------------------------- | ------------------------------------------ |
-| `/etc/exports`                   | Udostępniane katalogi i klienci            |
-| `/etc/nfs.conf`                  | Ustawienia globalne (porty, wersje, wątki) |
-| `/etc/nfs.conf.d/*.conf`         | Lokalne nadpisania                         |
-| `/etc/idmapd.conf`               | Mapowanie nazw                             |
-| `/etc/default/nfs-kernel-server` | Starsze ustawienia (legacy)                |
-# Konfiguracja serwera
----
-## Utworzenie katalogu
-Najpierw stwórz katalog na serwerze, który chcesz udostępnić innym klientom:
-```bash
-sudo mkdir -p /mnt/nfs_share
-```
-Ustaw uprawnienia (w zależności od potrzeb) tak aby użytkownik klientami miał prawa do odczytu i zapisu (`read/write`):
-```bash
-sudo chown -R nobody:nogroup /mnt/nfs_share
-	# To polecenie gwarantuje, że klienci będą mogli zapisywać katalog współdzielony NFS.
-sudo chmod 777 /mnt/nfs_share
-	# Read/write/execute for all 
-```
-W pliku `/etc/exports` są przechowywane informacje o udostępnianych katalogach przez serwer NFS.
-
-Składnia:
-```bash
-/eksportowany/katalog  [ipv4]/[maska jeśli sieć]([opcje])
-```
-## Ustawienia udostępniania
-### Główne opcje
-- `fsid=[numer]`: definiuje unikalny identyfikator systemu plików (filesystem ID) dla eksportu NFS.
-- `rw`: dostęp do odczytu/zapisu (domyślnie tylko do odczytu).
-- `ro`: dostęp tylko do odczytu .
-- `no_root_squash`: zezwól użytkownikowi root na kliencie na działanie jako root na serwerze (niezabezpieczone).
-- `no_subtree_check`: wyłącz sprawdzanie poddrzew (przyspiesza dostęp; używaj, jeśli udostępniasz cały system plików).
-- `root_squash`: przypisz katalog główny na kliencie do `nobody`/`nogroup` na serwerze (ustawienie domyślne, bezpieczne).
-- `async`: potwierdź zapis przed synchronizacją z dyskiem (szybsze, ale istnieje ryzyko utraty danych w przypadku awarii).
-- `sync`: zapisz zmiany na dysku przed potwierdzeniem (wolniejsze, ale bezpieczniejsze).
-
->[!example]- Przykład
->```bash
->/mnt/nfs_share  192.168.1.20(rw,sync,no_subtree_check,fsid=0)
->```
->	Wyjdź i zapisz (Ctrl+O, Enter, Ctrl+X w nano)
-
-## Eksportowanie udostępnianego katalogu
-
-Zastosuj zmiany w `/etc/exports` przy użyciu `exportfs`:
-
-```bash
-sudo exportfs -a
-	# Eksportuje wszystkie katalogi w /etc/exports
-```
-
-Zweryfikuj eksportowanie:
-
-```bash
-sudo exportfs -v # Wyświetla szczegółowe dane wyjściowe
-```
-
-Wyświetl listę współdzielonych katalogów na serwerze Ubuntu.
-
-```bash
-sudo showmount -e localhost
-```
-
-# Konfiguracja klienta
----
-## Instalacja
-
-Na komputerze klienta zainstaluj pakiety umożliwiające montowanie udziałów NFS:
+### 1. Instalacja
+ 
 ```bash
 sudo apt update
-sudo apt install nfs-common -y
+sudo apt install nfs-common
+showmount -e 192.168.100.1      # lista udziałów udostępnianych przez serwer
 ```
-
-## Podłączanie udziałów NFS
-
-Stwórz lokalnie katalog który będzie miejscem do którego zostaną zamontowane udostępnione zasoby.
+ 
+### 2. Montowanie ręczne
+ 
 ```bash
-sudo mkdir -p /mnt/nfs_client
+sudo mkdir -p /mnt/nfs
+sudo mount -t nfs 192.168.100.1:/srv/nfs/share /mnt/nfs
 ```
-Zamontuj udział z prawem do odczytu i zapisu `rw` z opcją montowania `soft`:
+ 
+Sprawdzenie:
+ 
 ```bash
-sudo mount -o rw,soft 192.168.1.10:/mnt/nfs_share /mnt/nfs_client
+df -h | grep nfs                 # zamontowany udział i wolne miejsce
+touch /mnt/nfs/test.txt          # próba zapisu
 ```
->[!info] 
->`soft` - montowanie standardowe, gdy montowanie kończy się gdy serwer nie odpowiada
->`hard` - montowanie "na siłę", proces wykonywany do skutku nawet jeśli system nie odpowiada
-
-Sprawdź, czy udział jest zamontowany:
-```bash
-mount | grep nfs
-	# Powinien wyświetlać montowanie NFS
-df -h
-	# Sprawdź wykorzystanie dysku (w tym udział NFS)
-```
-Utworzyć plik w udostępnianych zasobach z perspektywy klienta, aby sprawdzić czy masz dostęp:
-```bash
-sudo touch /mnt/nfs_client/test_file.txt
-```
-Z perspektywy serwera sprawdź czy plik został utworzony:
-```bash
-ls /mnt/nfs_share
-	# Powinno pokazać test_file.txt
-```
-## Utrwalenie podłączonych udziałów 
-
-Ręcznie podłączone udziały są chwilowe (mogą zostać utracone po ponownym uruchomieniu). Aby to utrwalić edytuj plik `/etc/fstab` na kliencie.
+ 
+Po stronie serwera plik pojawi się w `/srv/nfs/share`. Odmontowanie: `sudo umount /mnt/nfs` (nie może się udać, gdy bieżący katalog terminala jest wewnątrz udziału - błąd `target is busy`).
+ 
+Montowanie ręczne znika po restarcie klienta.
+ 
+### 3. Montowanie przy starcie - `/etc/fstab`
+ 
 ```bash
 sudo nano /etc/fstab
 ```
-Dodaj linie dla montowania NFS.
-
-Składnia:
-```bash
-[ip_serwera]:/[eksportowany_katalog] [lokalny_punkt_montarzu] nfs  defaults  0  0
+ 
 ```
-
->[! example] Przykład 
->```bash
->192.168.1.100:/mnt/nfs_share  /mnt/nfs_client  nfs  defaults  0  0
->```
-
-Sprawdź utworzony wpis w Fstab. Zastosuj zmiany bez ponownego uruchomienia:
-```bash
-sudo mount -a
+192.168.100.1:/srv/nfs/share   /mnt/nfs   nfs   defaults,_netdev,nofail   0   0
 ```
-Jeśli nie pojawią się żadne błędy, montowanie będzie trwało po ponownym uruchomieniu komputera.
+ 
+| Pole / opcja      | Znaczenie                                                                  |
+| ----------------- | -------------------------------------------------------------------------- |
+| pierwsze pole     | serwer i udostępniany katalog                                              |
+| drugie pole       | lokalny punkt montowania                                                   |
+| `nfs`             | typ systemu plików                                                         |
+| `_netdev`         | montowanie dopiero po uruchomieniu sieci                                   |
+| `nofail`          | system uruchomi się normalnie, nawet gdy serwer NFS jest niedostępny       |
+ 
+```bash
+sudo mount -a       # montuje wszystko z /etc/fstab - test wpisu bez restartu
+```
+ 
+>[!warning] Sprawdzaj `fstab` przed restartem
+>Błąd w `/etc/fstab` może zatrzymać uruchamianie systemu. Po każdej zmianie wykonaj `sudo mount -a` - jeśli nie wyświetli błędów, wpis jest poprawny. Więcej w [[Montowanie]].
+ 
+>[!info] Opcje `hard` i `soft`
+>Domyślnie udział jest montowany jako `hard`: gdy serwer przestanie odpowiadać, operacje na plikach czekają, aż wróci. Opcja `soft` przerywa je po kilku próbach i zwraca błąd - terminal się nie zawiesza, ale przerwany zapis może uszkodzić plik. Przy udziałach z zapisem zalecane jest domyślne `hard`.
+ 
+## Typowe błędy
+---
+ 
+| Komunikat / sytuacja                                     | Przyczyna i rozwiązanie                                                     |
+| -------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `bad option; ... you might need a /sbin/mount.<type> helper program` | Na kliencie brak pakietu `nfs-common`.                          |
+| `access denied by server while mounting`                 | Adres klienta nie jest wpisany w `/etc/exports` albo nie wykonano `exportfs -ra`. |
+| `Permission denied` przy zapisie                         | Udział jest `ro`, root został zamieniony na `nobody` albo użytkownik o danym UID nie ma prawa zapisu do katalogu na serwerze. |
+| `mount` lub `ls` zawiesza się                            | Serwer nieosiągalny (sieć, zapora - port 2049). Przy montowaniu `hard` operacja czeka na serwer. |
+| `Stale file handle`                                      | Udostępniany katalog na serwerze został zmieniony lub usunięty po zamontowaniu. Odmontuj i zamontuj ponownie. |
+| system nie uruchamia się po zmianie `fstab`              | Błędny wpis lub niedostępny serwer bez opcji `nofail`. Popraw `/etc/fstab` w trybie awaryjnym. |
+ 
+## Zobacz też
+---
+- [[Montowanie]] - `mount`, `umount` i `/etc/fstab`
+- [[Użytkownicy i grupy]] - numery UID i GID
+- [[Serwer Samba]] - udostępnianie plików dla Windows

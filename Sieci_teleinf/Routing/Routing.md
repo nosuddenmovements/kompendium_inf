@@ -1,8 +1,10 @@
 ---
 title: Routing
+aliases:
+  - Trasowanie
 tags:
+  - level/beginner
   - routing
-  - todo
 draft:
 ---
 **Routing** (trasowanie) to proces wyznaczania optymalnej ścieżki dla pakietów danych w sieci i przekazywania ich z sieci nadawcy do sieci odbiorcy. Zajmują się tym routery (lub oprogramowanie) - urządzenia warstwy 3 [[Modele odniesienia|modelu OSI]], które podejmują decyzje o przekazywaniu pakietów na podstawie informacji zawartych w nagłówkach pakietów IP.

@@ -181,15 +181,15 @@ Więcej w [[Polecenia Windows]].
 ## Typowe błędy
 ---
  
-| Komunikat / sytuacja                                  | Przyczyna i rozwiązanie                                                     |
-| ----------------------------------------------------- | --------------------------------------------------------------------------- |
-| netplan: `Invalid YAML: tabs are not allowed`         | Tabulatory zamiast spacji. Zamień wcięcia na spacje.                        |
-| netplan: `` `gateway4` has been deprecated ``         | Przestarzały zapis bramy. Użyj `routes: - to: default via: ...`.            |
-| netplan: `Permissions for ... are too open`           | `sudo chmod 600` na pliku konfiguracyjnym.                                  |
-| interfejs w stanie `DOWN`, bez adresu                 | Brak interfejsu w konfiguracji (Debian: brak `auto`) lub odłączona karta w ustawieniach maszyny wirtualnej. |
-| ustawienia znikają po restarcie                       | Konfiguracja wykonana poleceniem `ip` albo nadpisana przez `cloud-init`.    |
-| `ping` po adresie IP działa, po nazwie - nie          | Problem z DNS. Sprawdź serwery DNS (`resolvectl status`, `/etc/resolv.conf`). |
-| `Destination Host Unreachable`                        | Brak trasy lub host w sieci lokalnej nie odpowiada na ARP - zła podsieć, wyłączony host, inna sieć w VirtualBox. |
+| Komunikat / sytuacja                          | Przyczyna i rozwiązanie                                                                                          |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| netplan: `Invalid YAML: tabs are not allowed` | Tabulatory zamiast spacji. Zamień wcięcia na spacje.                                                             |
+| netplan: `` `gateway4` has been deprecated `` | Przestarzały zapis bramy. Użyj `routes: - to: default via: ...`.                                                 |
+| netplan: `Permissions for ... are too open`   | `sudo chmod 600` na pliku konfiguracyjnym.                                                                       |
+| interfejs w stanie `DOWN`, bez adresu         | Brak interfejsu w konfiguracji (Debian: brak `auto`) lub odłączona karta w ustawieniach maszyny wirtualnej.      |
+| ustawienia znikają po restarcie               | Konfiguracja wykonana poleceniem `ip` albo nadpisana przez `cloud-init`.                                         |
+| `ping` po adresie IP działa, po nazwie - nie  | Problem z DNS. Sprawdź serwery DNS (`resolvectl status`, `/etc/resolv.conf`).                                    |
+| `Destination Host Unreachable`                | Brak trasy lub host w sieci lokalnej nie odpowiada na ARP - zła podsieć, wyłączony host, inna sieć w VirtualBox. |
  
 ## Zobacz też
 ---

@@ -2,5 +2,5 @@
 title: OFDM
 tags:
   - todo
-draft: "true"
+draft: true
 ---

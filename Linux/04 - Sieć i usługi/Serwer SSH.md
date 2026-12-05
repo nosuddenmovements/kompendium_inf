@@ -5,7 +5,7 @@ aliases:
 tags:
   - linux
   - ssh
-  - level/intermediate
+  - level/beginner
 draft: false
 ---
 SSH (*Secure Shell*) to protokół do zdalnej pracy w terminalu innego komputera przez szyfrowane połączenie. Zastąpił nieszyfrowane protokoły, takie jak Telnet. Serwer SSH w Linuksie to pakiet openssh-server, który domyślnie nasłuchuje na porcie 22/TCP.
@@ -124,7 +124,7 @@ sudo systemctl restart ssh
 >sudo systemctl daemon-reload
 >sudo systemctl restart ssh.socket
 >```
->Przy włączonej zaporze trzeba też otworzyć nowy port (zobacz [[Firewall]]). Z klientem łączy się wtedy z opcją `-p`: `ssh -p 2222 user@192.168.100.1`.
+>Przy włączonej zaporze trzeba też otworzyć nowy port (zobacz [[Sieci_teleinf/Bezpieczeństwo/Firewall]]). Z klientem łączy się wtedy z opcją `-p`: `ssh -p 2222 user@192.168.100.1`.
  
 ## Przesyłanie plików - `scp`
 ---
@@ -151,4 +151,4 @@ scp -r katalog user@192.168.100.1:~/              # cały katalog
 ---
 - [[Konfiguracja sieci]] - adresacja serwera i klienta
 - [[sudo i root]] - dlaczego nie logować się zdalnie na konto root
-- [[Firewall]] - otwieranie portu SSH w zaporze
+- [[Sieci_teleinf/Bezpieczeństwo/Firewall]] - otwieranie portu SSH w zaporze

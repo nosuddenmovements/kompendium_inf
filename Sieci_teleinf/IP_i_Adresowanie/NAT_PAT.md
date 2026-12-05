@@ -1,8 +1,10 @@
 ---
 title: NAT_PAT
+aliases:
 tags:
   - todo
-  - ipv4
+  - level/intermediate
+draft: false
 ---
 srcNAT
 static/dynamic NAT

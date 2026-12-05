@@ -2,5 +2,6 @@
 title: Pojęcia bazowe
 tags:
   - todo
-draft: "true"
+  - level/beginner
+draft: true
 ---

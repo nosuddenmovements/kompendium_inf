@@ -246,4 +246,4 @@ Szczegóły błędów są w `/var/log/apache2/error.log` (`sudo tail /var/log/ap
 ---
 - [[Serwer DNS]] - nazwy domen dla stron
 - [[Uprawnienia plików]] - Apache musi mieć prawo odczytu plików strony
-- [[Firewall]] - otwarcie portów 80 i 8080
+- [[Sieci_teleinf/Bezpieczeństwo/Firewall]] - otwarcie portów 80 i 8080
