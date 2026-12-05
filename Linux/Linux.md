@@ -2,7 +2,6 @@
 title: Linux
 tags:
   - "#linux"
-  - todo
 draft:
 ---
 ## 01 - Podstawy
@@ -33,3 +32,9 @@ draft:
 7. [[nfs-kernel-server]]
 8. apache #todo 
 9. [[vsftpd]]
+
+## Źródła
+---
+https://linuxize.com/
+https://zse.rzeszow.pl/
+https://ubuntu.com/server/docs/

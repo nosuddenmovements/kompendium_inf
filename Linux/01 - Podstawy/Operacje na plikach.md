@@ -2,7 +2,7 @@
 title: Operacje na plikach
 tags:
   - linux
-  - beginner
+  - level/beginner
 draft: false
 ---
 Ta notatka opisuje polecenia do poruszania się po systemie plików oraz tworzenia, kopiowania, przenoszenia i usuwania plików. To fundament, bez którego nie da się skonfigurować żadnej usługi.

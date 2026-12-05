@@ -2,7 +2,7 @@
 title: System plików
 tags:
   - linux
-  - beginner
+  - level/beginner
 draft: false
 ---
 W Linuksie wszystkie pliki i katalogi tworzą jedno drzewo, zaczynające się od katalogu głównego `/`. Nie ma liter dysków jak w Windowsie (`C:`, `D:`) - kolejne dyski i partycje są dołączane jako katalogi w tym drzewie (zobacz [[Montowanie]]). Urządzenia, procesy i ustawienia jądra również są widoczne jako pliki.

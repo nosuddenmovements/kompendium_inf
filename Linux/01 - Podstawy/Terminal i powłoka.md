@@ -2,7 +2,7 @@
 title: Terminal i powłoka
 tags:
   - linux
-  - beginner
+  - level/beginner
 draft: false
 ---
 Serwer Linux zarządzany jest w trybie tekstowym, przez wpisywanie poleceń. Ta notatka opisuje, jak zbudowane jest polecenie, gdzie szukać pomocy i jak sprawnie pracować w terminalu.

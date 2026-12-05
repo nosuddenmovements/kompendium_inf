@@ -2,7 +2,7 @@
 title: Praca z tekstem
 tags:
   - linux
-  - beginner
+  - level/beginner
 draft: false
 ---
 Konfiguracja systemu i usług to pliki tekstowe, dlatego większość pracy administracyjnej sprowadza się do ich przeglądania i edycji. Ta notatka opisuje polecenia do odczytu plików oraz edytor `nano`.
@@ -84,7 +84,7 @@ Na dolnym pasku `nano` wyświetla najważniejsze skróty. Znak `^` oznacza `Ctrl
 | `Alt + U`  | cofa ostatnią zmianę                                            |
 | `Alt + E`  | przywraca cofniętą zmianę                                       |
  
-**Wyszukiwanie**
+#### Wyszukiwanie
  
 | Skrót      | Działanie                          |
 | ---------- | ---------------------------------- |
