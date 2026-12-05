@@ -26,10 +26,10 @@ draft:
 1. [[Konfiguracja sieci]]
 2. [[Firewall_ufw]]
 3. ssh #todo 
-4. [[isc-dhcp-server]]
-5. [[bind9]]
+4. [[Serwer DHCP]]
+5. [[Serwer DNS]]
 6. samba #todo 
-7. [[nfs-kernel-server]]
+7. [[Serwer NFS]]
 8. apache #todo 
 9. [[vsftpd]]
 

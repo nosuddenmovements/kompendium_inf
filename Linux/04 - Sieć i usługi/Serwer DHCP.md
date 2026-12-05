@@ -1,5 +1,7 @@
 ---
-title: isc-dhcp-server
+title: Serwer DHCP
+aliases:
+  - isc-dhcp-server
 tags:
   - linux
   - dhcp
@@ -24,7 +26,7 @@ Zaraz po instalacji usługa zgłasza błąd (`failed`) - to normalne, bo nie ma 
 ---
 ### 1. Adres statyczny serwera
 
-Serwer DHCP musi mieć **statyczny adres IP** w podsieci, którą obsługuje, np. `192.168.100.1/24` na interfejsie `enp0s8` (zobacz [[Konfiguracja karty sieciowej]]). Bez tego usługa nie wystartuje.
+Serwer DHCP musi mieć **statyczny adres IP** w podsieci, którą obsługuje, np. `192.168.100.1/24` na interfejsie `enp0s8` (zobacz [[Konfiguracja sieci]]). Bez tego usługa nie wystartuje.
 
 ### 2. Wybór interfejsu
 
@@ -140,5 +142,5 @@ W logach widać kolejne etapy przydzielania adresu: `DHCPDISCOVER`, `DHCPOFFER`,
 ## Zobacz też
 ---
 - [[DHCP]] - działanie protokołu, komunikaty i zagrożenia
-- [[Konfiguracja karty sieciowej]] - adres statyczny serwera i DHCP na kliencie
+- [[Konfiguracja sieci]] - adres statyczny serwera i DHCP na kliencie
 - [[Usługi i systemd]] - zarządzanie usługą (`systemctl`, `journalctl`)

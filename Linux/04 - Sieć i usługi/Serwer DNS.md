@@ -1,5 +1,7 @@
 ---
-title: bind9
+title: Serwer DNS
+aliases:
+  - bind9
 tags:
   - dns
   - linux
@@ -54,7 +56,7 @@ W `/etc/hosts` każdego serwera dodaje się wpis wiążący jego adres z pełną
 192.168.100.10  beta-dns.example.com    beta-dns       # na Debianie
 ```
  
-Oba serwery muszą mieć statyczne adresy IP (zobacz [[Konfiguracja karty sieciowej]]).
+Oba serwery muszą mieć statyczne adresy IP (zobacz [[Konfiguracja sieci]]).
 
 ## Serwer primary (Ubuntu)
 ---
@@ -232,7 +234,7 @@ Klient musi używać serwerów DNS z sieci 192.168.100.0/24:
 | Debian  | `/etc/resolv.conf`: linie `nameserver 192.168.100.1`, `nameserver 192.168.100.10`, `search example.com` |
 | Windows | właściwości karty → IPv4 → preferowany i alternatywny serwer DNS                    |
  
-Opcja `search` pozwala wpisywać krótkie nazwy - `ping www` zostanie uzupełnione do `www.example.com`. Jeśli adresy przydziela serwer DHCP, serwery DNS można rozesłać opcją `option domain-name-servers` (zobacz [[isc-dhcp-server]]).
+Opcja `search` pozwala wpisywać krótkie nazwy - `ping www` zostanie uzupełnione do `www.example.com`. Jeśli adresy przydziela serwer DHCP, serwery DNS można rozesłać opcją `option domain-name-servers` (zobacz [[Serwer DHCP]]).
  
 ## Testowanie
 ---

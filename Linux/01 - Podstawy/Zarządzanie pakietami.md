@@ -69,7 +69,7 @@ dpkg -S /usr/sbin/sshd                 # z jakiego pakietu jest sshd (openssh-se
 W Ubuntu i Debianie usługa serwerowa (np. `ssh`, `apache2`, `samba`) zwykle **uruchamia się sama** zaraz po instalacji i włącza się przy starcie systemu. Stan sprawdza się poleceniem `systemctl status usługa` (zobacz [[Usługi i systemd]]).
 
 >[!info] isc-dhcp-server po instalacji 
->Serwer DHCP od razu po instalacji zgłasza błąd (`failed`). To normalne - nie ma jeszcze wskazanego interfejsu ani skonfigurowanej podsieci. Usługa zacznie działać po konfiguracji (zobacz [[isc-dhcp-server]]).
+>Serwer DHCP od razu po instalacji zgłasza błąd (`failed`). To normalne - nie ma jeszcze wskazanego interfejsu ani skonfigurowanej podsieci. Usługa zacznie działać po konfiguracji (zobacz [[Serwer DHCP]]).
 
 ## Repozyteria
 ---
