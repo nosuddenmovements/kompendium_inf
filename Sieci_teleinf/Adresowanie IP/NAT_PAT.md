@@ -4,6 +4,7 @@ aliases:
 tags:
   - todo
   - level/intermediate
+  - ipv4
 draft: false
 ---
 srcNAT

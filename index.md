@@ -1,8 +1,6 @@
 Wiele tematów jest niedokończone i/lub ukryte.
 
-Priorytetem obecnie jest [[Linux]]: podstawy, użytkownicy i uprawnienia
-
-Usługi serwera Linux są gotowe.
+Wszystkie zagadnienia z linuxa są gotowe.
 
 Sieci_telekom będą aktualizowane **sporadycznie**.
 

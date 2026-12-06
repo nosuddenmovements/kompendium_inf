@@ -82,3 +82,8 @@ Wartości domyślne w urządzeniach Cisco. Dystans można zmienić ręcznie, np.
 | iBGP (wewnętrzna trasa)                                  | 200 |
 | Źródło niezaufane - trasa nie trafia do tablicy routingu | 255 |
 
+## Zobacz też
+---
+- [[IGP]] i [[EGP]] - przegląd protokołów w obu grupach
+- [[IPv4]] - adresy i maski, na których opiera się dopasowanie prefiksu
+- [[NAT_PAT]] - translacja adresów na routerze brzegowym

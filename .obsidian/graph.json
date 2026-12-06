@@ -1,5 +1,5 @@
 {
-  "collapse-filter": true,
+  "collapse-filter": false,
   "search": "",
   "showTags": true,
   "showAttachments": false,
@@ -12,11 +12,11 @@
   "textFadeMultiplier": 0,
   "nodeSizeMultiplier": 1,
   "lineSizeMultiplier": 1,
-  "collapse-forces": true,
+  "collapse-forces": false,
   "centerStrength": 0.503609756097561,
-  "repelStrength": 12.0987654320988,
+  "repelStrength": 15.102540557086,
   "linkStrength": 1,
   "linkDistance": 251,
-  "scale": 0.06699744995282343,
+  "scale": 0.030182895067324154,
   "close": true
 }

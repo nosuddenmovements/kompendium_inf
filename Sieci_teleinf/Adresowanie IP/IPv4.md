@@ -4,7 +4,7 @@ aliases:
 tags:
   - level/beginner
   - ipv4
-draft:
+draft: false
 ---
 
 # Wstęp do IPv4
