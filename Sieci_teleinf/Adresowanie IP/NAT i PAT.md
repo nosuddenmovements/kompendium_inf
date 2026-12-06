@@ -1,5 +1,5 @@
 ---
-title: NAT_PAT
+title: NAT i PAT
 aliases:
 tags:
   - todo
@@ -37,7 +37,7 @@ Polega na trwałym, jednorazowym przypisaniu jednego prywatnego adresu IP do jed
 Router posiada zdefiniowaną pulę adresów publicznych. Gdy host inicjuje połączenie na zewnątrz z serwerem jakiegoś serwisu, router zmienia adres prywatny na adres publiczny z puli na czas połączenia
 ### Translacja portów - PAT, NAPT
 
-Najpopularniejsze rozwiązanie, które umożliwia wielu hostom jednej sieci na korzystanie z jednego adresu publicznego. Wraz z adresem publicznym, router dodaje [[Porty TCP_IP|numer portu]] źródłowego przypisanego do konkretnego użytkownika. Często zmieniany jest przez router aby uniknąć konfliktu.
+Najpopularniejsze rozwiązanie, które umożliwia wielu hostom jednej sieci na korzystanie z jednego adresu publicznego. Wraz z adresem publicznym, router dodaje [[Porty TCP i UDP|numer portu]] źródłowego przypisanego do konkretnego użytkownika. Często zmieniany jest przez router aby uniknąć konfliktu.
 
 # Terminologia
 ---
@@ -80,7 +80,7 @@ Kolejnym zastosowaniem jest dostęp do serwerów za pomocą ukrytego IP, co pozw
 Carrier-grade NAT (CGNAT) to technika wykorzystywana przez operatorów internetowych ([[ISP]]), która jeszcze bardziej optymalizuje użycie adresów publicznych. Jest to kolejna warstwa translacji adresów która umożliwia przypisanie wielu klientom jednocześnie przypisanie jednego adresu publicznego.
 
 ---
-## Sources NAT_PAT:
+## Źródła
 
 	https://www.youtube.com/watch?v=2TZCfTgopeg
 CCNA (200-301) Topics: NAT, NTP, & DHCP - Kevin Wallace Training, LLC

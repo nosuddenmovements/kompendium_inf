@@ -1,3 +1,10 @@
+---
+title: Home
+aliases:
+  - strona główna
+tags:
+draft: false
+---
 Wiele tematów jest niedokończone i/lub ukryte.
 
 Wszystkie zagadnienia z linuxa są gotowe.

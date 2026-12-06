@@ -86,4 +86,4 @@ Wartości domyślne w urządzeniach Cisco. Dystans można zmienić ręcznie, np.
 ---
 - [[IGP]] i [[EGP]] - przegląd protokołów w obu grupach
 - [[IPv4]] - adresy i maski, na których opiera się dopasowanie prefiksu
-- [[NAT_PAT]] - translacja adresów na routerze brzegowym
+- [[NAT i PAT]] - translacja adresów na routerze brzegowym

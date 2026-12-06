@@ -2,6 +2,7 @@
 title: VLAN
 tags:
   - todo
+  - level/intermediate
 draft: false
 ---
 VLAN (*Virtual Local Area Network*) to odizolowany logicznie segment sieci w ramach większej fizycznej sieci. Do utworzenia VLANa wystarczy zarządzalny/konfigurowalny przełącznik [[Modele odniesienia|warstwy drugiej]]. Domyślnie w switchu jest utworzony VLAN 1, do którego należą wszystkie porty.

@@ -76,17 +76,17 @@ Wynik `status` jest wyświetlany w przeglądarce stron - wyjście klawiszem `q`.
 ---
 Nazwa usługi nie zawsze jest taka sama jak nazwa pakietu:
 
-| Pakiet / notatka                   | Usługa                                     |
-| ---------------------------------- | ------------------------------------------ |
-| `openssh-server` - [[Serwer SSH]]  | `ssh`                                      |
-| `isc-dhcp-server` - [[Serwer DHCP]] | `isc-dhcp-server`                         |
-| `bind9` - [[Serwer DNS]]           | `named` (alias: `bind9`)                   |
-| `samba` - [[Serwer Samba]]         | `smbd` (oraz `nmbd` - wyszukiwanie w sieci) |
-| `nfs-kernel-server` - [[Serwer NFS]] | `nfs-kernel-server` (alias: `nfs-server`) |
-| `apache2` - [[Serwer WWW]]         | `apache2`                                  |
-| `vsftpd` - [[Serwer FTP]]          | `vsftpd`                                   |
-| `ufw` - [[Firewall]]               | `ufw`                                      |
-| sieć w Debianie - [[Konfiguracja sieci]] | `networking`                          |
+| Pakiet / notatka                         | Usługa                                      |
+| ---------------------------------------- | ------------------------------------------- |
+| `openssh-server` - [[Serwer SSH]]        | `ssh`                                       |
+| `isc-dhcp-server` - [[Serwer DHCP]]      | `isc-dhcp-server`                           |
+| `bind9` - [[Serwer DNS]]                 | `named` (alias: `bind9`)                    |
+| `samba` - [[Serwer Samba]]               | `smbd` (oraz `nmbd` - wyszukiwanie w sieci) |
+| `nfs-kernel-server` - [[Serwer NFS]]     | `nfs-kernel-server` (alias: `nfs-server`)   |
+| `apache2` - [[Serwer WWW]]               | `apache2`                                   |
+| `vsftpd` - [[Serwer FTP]]                | `vsftpd`                                    |
+| `ufw` - [[Firewall UFW]]                 | `ufw`                                       |
+| sieć w Debianie - [[Konfiguracja sieci]] | `networking`                                |
 
 Nazwę usługi należącej do pakietu można znaleźć poleceniem `dpkg -L pakiet | grep '\.service'`.
 

@@ -2,5 +2,5 @@
 title: CSMA
 tags:
   - todo
-draft: "true"
+draft: true
 ---

@@ -2,5 +2,5 @@
 title: MAC
 tags:
   - todo
-draft: "true"
+draft: true
 ---

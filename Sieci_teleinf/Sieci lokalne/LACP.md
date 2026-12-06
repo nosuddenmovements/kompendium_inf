@@ -2,5 +2,5 @@
 title: LACP
 tags:
   - todo
-draft: "true"
+draft: true
 ---
