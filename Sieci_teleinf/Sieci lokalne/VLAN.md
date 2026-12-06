@@ -37,10 +37,10 @@ PC1 komunikuje się bezpośrednio z PC3 (ten sam VLAN 10, choć inne przełączn
 ## Rodzaje portów
 ---
 
-| Port         | Liczba VLAN-ów | Ramki         | Zastosowanie                                                         |
-| ------------ | -------------- | ------------- | -------------------------------------------------------------------- |
-| **dostępowy** (*access*) | jeden | bez tagu | urządzenia końcowe: komputery, drukarki, kamery                     |
-| **trunk**    | wiele          | z tagiem 802.1Q | połączenia między przełącznikami, do routera, do serwera z maszynami wirtualnymi |
+| Port                     | Liczba VLAN-ów | Ramki           | Zastosowanie                                                                     |
+| ------------------------ | -------------- | --------------- | -------------------------------------------------------------------------------- |
+| **dostępowy** (*access*) | jeden          | bez tagu        | urządzenia końcowe: komputery, drukarki, kamery                                  |
+| **trunk**                | wiele          | z tagiem 802.1Q | połączenia między przełącznikami, do routera, do serwera z maszynami wirtualnymi |
 
 Urządzenie końcowe nie wie, że jest w VLAN-ie - wysyła zwykłe ramki, a przełącznik przypisuje je do VLAN-u portu dostępowego. Gdy ramka ma przejść łączem trunk do innego przełącznika, przełącznik dodaje do niej **tag** z numerem VLAN-u, a przełącznik po drugiej stronie na tej podstawie wie, do którego VLAN-u ją skierować. Przed wysłaniem ramki do urządzenia końcowego tag jest usuwany.
 
