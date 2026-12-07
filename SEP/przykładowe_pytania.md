@@ -1,3 +1,7 @@
+---
+draft: true
+---
+
 # Przepisy i regulacje
 
 > [!question]- Jak nazywa się dokument regulujący politykę energetyczną państwa. 
