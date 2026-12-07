@@ -1,5 +1,5 @@
 ---
-title: Firewall
+title: Firewall UFW
 aliases:
   - ufw
 tags:
