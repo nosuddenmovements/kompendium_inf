@@ -112,14 +112,15 @@ zone "100.168.192.in-addr.arpa" {
 Nazwa strefy odwrotnej to oktety sieci zapisane **od tyłu** z dopiskiem `.in-addr.arpa` - dla sieci 192.168.100.0/24 jest to `100.168.192.in-addr.arpa`.
  
 ### 3. Plik strefy prostej
- 
-Najprościej skopiować szablon i go zmienić:
- 
-```bash
+
+>[!attention] Na Ubuntu 26.04 pakiet bind9 już nie zawiera przykładowych plików `db.*`
+>Według dokumentacji Ubuntu do wersji 25.04 włącznie plik strefy można było skopiować z szablonu, np. /etc/bind/db.local. Wcześniej w /etc/bind były m.in. db.0, db.127, db.255, db.empty, db.local, named.conf.default-zones i zones.rfc1918. Te pliki usunięto, więc plik strefy trzeba teraz napisać samemu.
+>```bash
 sudo cp /etc/bind/db.local /etc/bind/db.example.com
 sudo nano /etc/bind/db.example.com
-```
- 
+>```
+
+
 ```
 $TTL    86400
 @       IN      SOA     alpha-dns.example.com. admin.example.com. (
