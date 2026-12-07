@@ -2,7 +2,7 @@
 title: VLAN
 tags:
   - level/intermediate
-draft: true
+draft: false
 ---
 VLAN (*Virtual Local Area Network*) to wirtualna sieć lokalna - logicznie wydzielona część sieci, działająca tak, jakby była osobną siecią fizyczną. Jeden zarządzalny [[switch|przełącznik]] z VLAN-ami zachowuje się jak kilka niezależnych przełączników: urządzenia z różnych VLAN-ów nie widzą się nawzajem, choć są podłączone do tego samego urządzenia. VLAN-y działają w [[Modele odniesienia|warstwie 2]].
 
