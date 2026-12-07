@@ -92,40 +92,6 @@ Ponieważ każdy VLAN jest osobną siecią, ruch między nimi wymaga [[Routing|r
 
 Adresy dla hostów w wielu VLAN-ach może wydawać jeden serwer DHCP - router przekazuje do niego zapytania przez [[DHCP#DHCP Relay|DHCP relay]].
 
-## Konfiguracja (Cisco)
----
-```
-vlan 10
- name KSIEGOWOSC
-vlan 20
- name IT
-!
-interface FastEthernet0/1
- switchport mode access
- switchport access vlan 10           ! port dostępowy w VLAN 10
-!
-interface GigabitEthernet0/1
- switchport mode trunk
- switchport trunk allowed vlan 10,20 ! przez trunk przechodzą tylko VLAN-y 10 i 20
- switchport trunk native vlan 99
-```
-
-Router-on-a-stick - podinterfejsy routera:
-
-```
-interface GigabitEthernet0/0.10
- encapsulation dot1Q 10              ! podinterfejs obsługuje ramki z tagiem VLAN 10
- ip address 192.168.10.1 255.255.255.0
-interface GigabitEthernet0/0.20
- encapsulation dot1Q 20
- ip address 192.168.20.1 255.255.255.0
-```
-
-| Polecenie                  | Co pokazuje                                         |
-| -------------------------- | --------------------------------------------------- |
-| `show vlan brief`          | VLAN-y i przypisane do nich porty dostępowe          |
-| `show interfaces trunk`    | łącza trunk, natywny VLAN i przepuszczane VLAN-y     |
-
 ## VTP - VLAN Trunking Protocol
 ---
 VTP to protokół firmy Cisco, który rozsyła listę VLAN-ów między przełącznikami w jednej **domenie VTP** - VLAN utworzony na jednym przełączniku pojawia się na pozostałych. Przypisania portów do VLAN-ów VTP nie przenosi.
@@ -152,7 +118,7 @@ Ochrona: porty dostępowe ustawione na stałe jako `access` z wyłączoną negoc
 ---
 - **Oczekiwanie komunikacji między VLAN-ami bez routera** - VLAN-y są odizolowane z założenia; do komunikacji potrzebny jest router lub przełącznik warstwy 3.
 - **Ten sam adres podsieci w dwóch VLAN-ach** - każdy VLAN to osobna sieć IP.
-- **Różny natywny VLAN na końcach trunku** - ruch bez tagu trafia do różnych VLAN-ów po obu stronach (Cisco zgłasza `native VLAN mismatch`).
+- **Różny natywny VLAN na końcach trunku** - ruch bez tagu trafia do różnych VLAN-ów po obu stronach.
 - **VLAN nieprzepuszczany przez trunk** - przy ograniczonej liście `allowed vlan` nowy VLAN trzeba do niej dopisać.
 - **Liczba VLAN-ów** - 4094, nie 4096: wartości 0 i 4095 są zarezerwowane.
 

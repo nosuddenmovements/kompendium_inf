@@ -94,12 +94,7 @@ Oprócz adresu serwer przekazuje klientowi **opcje** - ponumerowane ustawienia (
 Komunikaty `DHCPDISCOVER` są rozgłoszeniami, a [[Routing|routery]] nie przekazują rozgłoszeń do innych sieci. Bez dodatkowej konfiguracji serwer DHCP obsługuje więc tylko sieć, w której sam się znajduje.
  
 Gdy jeden serwer ma obsługiwać kilka sieci (np. kilka VLAN-ów), na routerze każdej z nich włącza się **agenta przekazującego** (*DHCP relay agent*). Router odbiera rozgłoszenie klienta i przesyła je jako zwykły pakiet (unicast) do serwera DHCP, dopisując adres swojego interfejsu w sieci klienta. Na tej podstawie serwer wybiera pulę adresów właściwą dla tej sieci.
- 
-```
-interface GigabitEthernet0/1
- ip helper-address 192.168.100.1     ! Cisco: przekazywanie zapytań DHCP do serwera 192.168.100.1
-```
- 
+
 ## APIPA
 ---
 **APIPA** (*Automatic Private IP Addressing*) to mechanizm, dzięki któremu host ustawiony na automatyczne uzyskiwanie adresu nadaje go sobie sam, gdy nie otrzyma odpowiedzi od serwera DHCP. Adres jest losowany z zakresu **169.254.1.0 - 169.254.254.255** z maską 255.255.0.0 (/16), a host sprawdza przez ARP, czy nikt go nie używa.
@@ -137,6 +132,7 @@ Ochrona na przełącznikach:
 - https://pl.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol
 - https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol
 - https://pl.wikipedia.org/wiki/Automatic_Private_IP_Addressing
+- https://www.geeksforgeeks.org/computer-networks/dhcp-relay-agent-in-computer-network/
 - RFC 2131 - Dynamic Host Configuration Protocol: https://www.rfc-editor.org/rfc/rfc2131
 - RFC 2132 - DHCP Options: https://www.rfc-editor.org/rfc/rfc2132
 - RFC 3927 - Dynamic Configuration of IPv4 Link-Local Addresses (APIPA): https://www.rfc-editor.org/rfc/rfc3927
