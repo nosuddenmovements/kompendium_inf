@@ -13,3 +13,5 @@ Z konfiguracji raczej bedzie rozwijany tylko Mikrotik, ale też po uzupełnieniu
 
 Windows_Server, Sieci_telekom oraz SEP nie będą na razie rozwijane.
 
+Diagramy, schematy oraz topologie są tworzone przy pomocy https://www.drawio.com/.
+

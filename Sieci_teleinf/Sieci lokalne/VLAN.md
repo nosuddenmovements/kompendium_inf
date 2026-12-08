@@ -15,19 +15,7 @@ Wszystkie urządzenia podłączone do zwykłego przełącznika tworzą jedną **
 - **organizację niezależną od położenia** - komputer księgowości jest w VLAN-ie księgowości niezależnie od tego, na którym piętrze i do którego przełącznika jest podłączony;
 - **logiczny podział sieci** - komputery, które powinny znajdować się w logicznych sieciach mogą być podłączone do różnych przełączników
 
-```mermaid
-graph LR
-    subgraph SW1 [Przełącznik 1]
-    PC1[PC1 - VLAN 10]
-    PC2[PC2 - VLAN 20]
-    end
-    subgraph SW2 [Przełącznik 2]
-    PC3[PC3 - VLAN 10]
-    PC4[PC4 - VLAN 20]
-    end
-    SW1 ===|trunk: VLAN 10, 20| SW2
-    SW2 ---|trunk| R[Router]
-```
+![[vlan_example.png]]
 
 PC1 komunikuje się bezpośrednio z PC3 (ten sam VLAN 10, choć inne przełączniki), ale nie z PC2. Ruch między VLAN-ami 10 i 20 musi przejść przez router.
 
@@ -47,7 +35,7 @@ Urządzenie końcowe nie wie, że jest w VLAN-ie - wysyła zwykłe ramki, a prze
 **Natywny VLAN** (*native VLAN*) - VLAN, którego ramki przechodzą przez trunk **bez tagu**. Domyślnie jest to VLAN 1. Natywny VLAN musi być taki sam na obu końcach łącza trunk.
 
 >[!attention] Host nie podłączony do portu *access*
->Ze względu na 4 bajtowy tag w nagłówku ramki karta sieciowa nie jest wstanie jej odczytać. Host w takim wypadku nie będzie w stanie połączyć się z siecią. 
+>Standardowy host wysyła ramki Ethernet bez tagu 802.1Q. Przełącznik odbierający taką ramkę na porcie trunk przypisuje ją do natywnego VLAN-u (domyślnie VLAN 1). W rezultacie host może uzyskać dostęp do sieci, ale będzie funkcjonował w niewłaściwym VLAN-ie. Z tego powodu porty przeznaczone dla urządzeń końcowych konfiguruje się zazwyczaj jako `access`.
 ## Tag IEEE 802.1Q
 ---
 Standard IEEE 802.1Q określa sposób tagowania ramek. Tag ma 4 bajty (32 bity) i jest wstawiany do ramki Ethernet między źródłowy [[adres_MAC|adres MAC]] a pole typu:
@@ -79,10 +67,6 @@ Ostatnie trzy pola razem (16 bitów) nazywa się **TCI** (*Tag Control Informati
 | 1002-1005 | w przełącznikach Cisco zarezerwowane dla dawnych technologii (FDDI, Token Ring) |
 | 1006-4094 | zakres rozszerzony                                                           |
 | 4095      | zarezerwowany                                                                |
-
->[!tip] Nie używaj VLAN-u 1
->VLAN 1 jest domyślnie przypisany do wszystkich portów i jest natywnym VLAN-em trunków - nowe lub zapomniane porty trafiają do niego automatycznie. Dobra praktyka: urządzenia użytkowników umieszczać w innych VLAN-ach, zarządzanie przełącznikami w osobnym VLAN-ie (np. 99), a nieużywane porty wyłączyć i przypisać do pustego VLAN-u.
-
 ## Routing między VLAN-ami
 ---
 Ponieważ każdy VLAN jest osobną siecią, ruch między nimi wymaga [[Routing|routingu]]:
@@ -116,14 +100,13 @@ VTP to protokół firmy Cisco, który rozsyła listę VLAN-ów między przełąc
 Ochrona: porty dostępowe ustawione na stałe jako `access` z wyłączoną negocjacją (`switchport nonegotiate`), natywny VLAN zmieniony na nieużywany i nieprzypisany do żadnego portu dostępowego, nieużywane porty wyłączone.
 
 ### Black hole VLAN
-#todo
-
+To technika dodawania nieużywanych i nieaktywnych portów do fałszywych VLAN-ów, na których nie pracują żadne maszyny. Dzięki temu nawet jakby ktoś się włamał, nie będzie mógł wiele zmienić
 ## Częste pomyłki
 ---
 - **Oczekiwanie komunikacji między VLAN-ami bez routera** - VLAN-y są odizolowane z założenia; do komunikacji potrzebny jest router lub przełącznik warstwy 3.
 - **Ten sam adres podsieci w dwóch VLAN-ach** - każdy VLAN to osobna sieć IP.
 - **Różny natywny VLAN na końcach trunku** - ruch bez tagu trafia do różnych VLAN-ów po obu stronach.
-- **Port hosta nie ustawiony jako access** - pakiet będzie odrzucany przez kartę sieciową komputera.
+- **Port hosta nie ustawiony jako access** - host trafia do natywnego VLAN-u zamiast do właściwego.
 ## Zobacz też
 ---
 - [[switch]] - przełączniki
@@ -138,3 +121,4 @@ Ochrona: porty dostępowe ustawione na stałe jako `access` z wyłączoną negoc
 - https://pasja-informatyki.pl/sieci-komputerowe/vlan-wprowadzenie/
 - https://www.youtube.com/watch?v=i2EDnuoNC1I
 - https://www.youtube.com/watch?v=cjFzOnm6u1g&t=278s
+- https://learn.pivitglobal.com/vlan-recommendations
