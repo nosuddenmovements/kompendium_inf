@@ -57,7 +57,7 @@ Zajmuje się samym przesyłaniem bitów: jakim kablem, jakim złączem, jakim na
 - **Urządzenia:** koncentrator (*hub*), regenerator/wzmacniacz (*repeater*), konwerter mediów (np. światłowód ↔ skrętka), okablowanie i gniazda.
 ### Warstwa 2 - łącza danych
  
-Dostarcza dane do konkretnego urządzenia w **tej samej sieci lokalnej** na podstawie [[adres_MAC|adresu MAC]]. Grupuje bity w **ramki** i sprawdza, czy ramka nie została uszkodzona po drodze.
+Dostarcza dane do konkretnego urządzenia w **tej samej sieci lokalnej** na podstawie [[adres MAC|adresu MAC]]. Grupuje bity w **ramki** i sprawdza, czy ramka nie została uszkodzona po drodze.
  
 - **Przykłady:** Ethernet, Wi-Fi (IEEE 802.11), [[VLAN]] (IEEE 802.1Q), STP, PPP.
 - **Urządzenia:** przełącznik (*switch*), most (*bridge*), punkt dostępowy Wi-Fi, karta sieciowa.
@@ -128,7 +128,7 @@ FCS (*Frame Check Sequence*) na końcu ramki to suma kontrolna, dzięki której 
 >1. **Aplikacji** - przeglądarka przygotowuje żądanie HTTP „pokaż stronę główną”. Wcześniej, przez DNS, ustala adres IP serwera.
 >2. **Transportowa** - TCP dodaje nagłówek z portem docelowym serwera WWW (80 dla HTTP lub 443 dla HTTPS) i losowym portem źródłowym przeglądarki - po nim odpowiedź wróci do właściwej karty przeglądarki.
 >3. **Sieciowa** - IP dodaje adres IP komputera (nadawca) i adres IP serwera (odbiorca). Adresy źródłowy i docelowy IP zazwyczaj pozostają niezmienione podczas routingu. Routery zmniejszają jednak wartość TTL i przeliczają sumę kontrolną nagłówka. W przypadku [[NAT i PAT|NAT]] mogą zostać zmienione również adresy IP.
->4. **Łącza danych** - Ethernet dodaje [[adres_MAC|adres MAC]] komputera i adres MAC **bramy domyślnej** - ramka trafia tylko do najbliższego routera, który na każdym etapie drogi tworzy nową ramkę z nowymi adresami MAC.
+>4. **Łącza danych** - Ethernet dodaje [[adres MAC|adres MAC]] komputera i adres MAC **bramy domyślnej** - ramka trafia tylko do najbliższego routera, który na każdym etapie drogi tworzy nową ramkę z nowymi adresami MAC.
 >5. **Fizyczna** - karta sieciowa zamienia ramkę na sygnał w kablu.
 >
 >Serwer odbiera sygnał i dekapsuluje dane w odwrotnej kolejności, aż żądanie trafi do programu serwera WWW nasłuchującego na porcie 80.
@@ -158,7 +158,7 @@ Jeśli działa `ping` po adresie IP, warstwy 1-3 są w porządku i problemu trze
 ## Zobacz też
 ---
 - [[Pojęcia bazowe]] - podstawowe pojęcia sieciowe
-- [[adres_MAC]] - adresacja w warstwie 2
+- [[adres MAC]] - adresacja w warstwie 2
 - [[IPv4]] - adresacja w warstwie 3
 - [[Porty TCP i UDP]] - warstwa transportowa
 - [[Routing]] - trasowanie w warstwie 3

@@ -1,12 +1,11 @@
 ---
 title: IPv4
-aliases:
 tags:
   - level/beginner
   - ipv4
 draft: false
 ---
-Aby komunikacja w protokole IP była możliwa, każdy host lub interfejs (fizyczny lub logiczny) musi mieć unikalny identyfikator w obrębie danej sieci - **adres IP**. Na jego podstawie pakiety są kierowane przez sieć do właściwego odbiorcy. Adres IP należy do warstwy sieciowej (zobacz [[Modele odniesienia]]), w odróżnieniu od [[adres_MAC|adresu MAC]], który działa tylko w obrębie sieci lokalnej.
+Aby komunikacja w protokole IP była możliwa, każdy host lub interfejs (fizyczny lub logiczny) musi mieć unikalny identyfikator w obrębie danej sieci - **adres IP**. Na jego podstawie pakiety są kierowane przez sieć do właściwego odbiorcy. Adres IP należy do warstwy sieciowej (zobacz [[Modele odniesienia]]), w odróżnieniu od [[adres MAC|adresu MAC]], który działa tylko w obrębie sieci lokalnej.
  
 Adres IPv4 to liczba 32-bitowa, zapisywana jako cztery liczby dziesiętne oddzielone kropkami. Każda z nich odpowiada 8 bitom - **oktetowi** - i może mieć wartość od 0 do 255. Zapis dziesiętny służy ludziom; urządzenia operują na zapisie binarnym.
 

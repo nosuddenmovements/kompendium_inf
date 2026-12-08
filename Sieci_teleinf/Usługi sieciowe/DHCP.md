@@ -31,7 +31,7 @@ Klient wysyła wiadomości z portu 68 na port 67 serwera, a serwer odpowiada z p
 | --------------- | ------------------------------------------------------------------------------- |
 | **dynamiczny**  | adres z puli jest wypożyczany na określony czas (**dzierżawa**, *lease*), po którym może trafić do innego hosta - sposób najczęściej stosowany |
 | **automatyczny** | adres z puli jest przydzielany na stałe                                        |
-| **ręczny** (rezerwacja) | administrator przypisuje konkretny adres do [[adres_MAC\|adresu MAC]] hosta, a serwer zawsze wydaje mu ten adres - stosowany dla drukarek i serwerów |
+| **ręczny** (rezerwacja) | administrator przypisuje konkretny adres do [[adres MAC\|adresu MAC]] hosta, a serwer zawsze wydaje mu ten adres - stosowany dla drukarek i serwerów |
  
 ## Komunikaty DHCP
 ---

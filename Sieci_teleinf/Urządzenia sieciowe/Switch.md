@@ -1,5 +1,7 @@
 ---
-title: Router
+title: Switch
+aliases:
+  - Przełącznik
 tags:
   - todo
   - level/beginner

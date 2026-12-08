@@ -18,3 +18,5 @@ opt:
 https://www.youtube.com/watch?v=15Ch810TvEM
 
 tłumienie, okna transmisyjne, typy włókien, złącza, OTDR, GPON/XGS-PON
+
+https://szkoleniaswiatlowodowe.com.pl/poradnik/jak-czytac-reflektogram/

@@ -4,7 +4,7 @@ tags:
   - level/intermediate
 draft: false
 ---
-VLAN (*Virtual Local Area Network*) to wirtualna sieć lokalna - logicznie odseparowana część sieci, działająca tak, jakby była osobną siecią fizyczną, opisana w standardzie 802.1Q. Jeden zarządzalny [[switch|przełącznik]] z VLAN-ami zachowuje się jak kilka niezależnych przełączników: urządzenia z różnych VLAN-ów nie widzą się nawzajem, choć są podłączone do tego samego urządzenia. VLAN-y działają w [[Modele odniesienia|warstwie 2]].
+VLAN (*Virtual Local Area Network*) to wirtualna sieć lokalna - logicznie odseparowana część sieci, działająca tak, jakby była osobną siecią fizyczną, opisana w standardzie 802.1Q. Jeden zarządzalny [[Switch|przełącznik]] z VLAN-ami zachowuje się jak kilka niezależnych przełączników: urządzenia z różnych VLAN-ów nie widzą się nawzajem, choć są podłączone do tego samego urządzenia. VLAN-y działają w [[Modele odniesienia|warstwie 2]].
 
 ## Po co są VLAN-y
 ---
@@ -17,7 +17,7 @@ Wszystkie urządzenia podłączone do zwykłego przełącznika tworzą jedną **
 
 ![[vlan_example.png]]
 
-PC1 komunikuje się bezpośrednio z PC3 (ten sam VLAN 10, choć inne przełączniki), ale nie z PC2. Ruch między VLAN-ami 10 i 20 musi przejść przez router.
+Host z VLAN-u 20 nie może się komunikować z hostem w VLAN-ie 10, ale z hostem w tym samym VLAN-ie już tak.
 
 >[!info] Jeden VLAN = jedna podsieć IP
 >Każdy VLAN to osobna sieć - hosty w nim mają adresy z jednej [[IPv4|podsieci]], np. VLAN 10: `192.168.10.0/24`, VLAN 20: `192.168.20.0/24`. Komunikacja między VLAN-ami wymaga urządzenia warstwy 3 (zobacz [[#Routing między VLAN-ami]]).
@@ -38,7 +38,7 @@ Urządzenie końcowe nie wie, że jest w VLAN-ie - wysyła zwykłe ramki, a prze
 >Standardowy host wysyła ramki Ethernet bez tagu 802.1Q. Przełącznik odbierający taką ramkę na porcie trunk przypisuje ją do natywnego VLAN-u (domyślnie VLAN 1). W rezultacie host może uzyskać dostęp do sieci, ale będzie funkcjonował w niewłaściwym VLAN-ie. Z tego powodu porty przeznaczone dla urządzeń końcowych konfiguruje się zazwyczaj jako `access`.
 ## Tag IEEE 802.1Q
 ---
-Standard IEEE 802.1Q określa sposób tagowania ramek. Tag ma 4 bajty (32 bity) i jest wstawiany do ramki Ethernet między źródłowy [[adres_MAC|adres MAC]] a pole typu:
+Standard IEEE 802.1Q określa sposób tagowania ramek. Tag ma 4 bajty (32 bity) i jest wstawiany do ramki Ethernet między źródłowy [[adres MAC|adres MAC]] a pole typu:
 
 ```
 Ramka bez tagu:  [ MAC docelowy | MAC źródłowy |              | Typ | Dane | FCS ]
@@ -109,8 +109,8 @@ To technika dodawania nieużywanych i nieaktywnych portów do fałszywych VLAN-�
 - **Port hosta nie ustawiony jako access** - host trafia do natywnego VLAN-u zamiast do właściwego.
 ## Zobacz też
 ---
-- [[switch]] - przełączniki
-- [[STP_RSTP]] - zapobieganie pętlom w sieciach z wieloma przełącznikami
+- [[Switch]] - przełączniki
+- [[STP]] - zapobieganie pętlom w sieciach z wieloma przełącznikami
 - [[Routing]] - trasowanie między sieciami
 - [[DHCP]] - przydzielanie adresów w wielu VLAN-ach
 

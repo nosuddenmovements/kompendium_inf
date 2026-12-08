@@ -90,7 +90,7 @@ Opcje wpisane poza blokiem `subnet` obowiązują dla wszystkich podsieci, a te w
 >Każda opcja kończy się średnikiem `;`, a każdy blok `{` musi zostać zamknięty `}`. Wcięcia i liczba spacji nie mają znaczenia - służą tylko czytelności. W domyślnym pliku na górze są aktywne opcje `option domain-name "example.org"` i `option domain-name-servers ns1.example.org ...` - trzeba je zmienić lub zakomentować.
 
 ### 4. Rezerwacja adresu
-Aby urządzenie zawsze otrzymywało ten sam adres, przypisuje się adres IP do jego [[adres_MAC|adresu MAC]]:
+Aby urządzenie zawsze otrzymywało ten sam adres, przypisuje się adres IP do jego [[adres MAC|adresu MAC]]:
 ```
 host debian {
     hardware ethernet 08:00:27:af:57:f7;
