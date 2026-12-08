@@ -5,11 +5,11 @@ aliases:
 tags:
 draft: false
 ---
-Wiele tematów jest niedokończone i/lub ukryte.
+Wszystkie zagadnienia z działu [[Linux]] są gotowe. Sieci_teleinf będą aktualizowane **sporadycznie**. A treści do uzupełnienia i ewentualne dziury w notatka mają tag \#todo. 
 
-Wszystkie zagadnienia z linuxa są gotowe.
+Z konfiguracji raczej bedzie rozwijany tylko Mikrotik, ale też po uzupełnieniu priorytetowych tematów.
 
-Sieci_telekom będą aktualizowane **sporadycznie**.
+"Poziom zaawansowania" \#level jest orientacyjny.
 
-Windows_Server oraz SEP nie będą na razie rozwijane.
+Windows_Server, Sieci_telekom oraz SEP nie będą na razie rozwijane.
 
