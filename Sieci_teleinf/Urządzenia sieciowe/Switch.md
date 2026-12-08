@@ -7,3 +7,4 @@ tags:
   - level/beginner
 draft: true
 ---
+![Switch|150](switch.png)
