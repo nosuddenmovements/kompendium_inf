@@ -119,6 +119,10 @@ Nazwa strefy odwrotnej to oktety sieci zapisane **od tyłu** z dopiskiem `.in-ad
 sudo cp /etc/bind/db.local /etc/bind/db.example.com
 sudo nano /etc/bind/db.example.com
 >```
+> ```bash
+sudo cp /etc/bind/db.127 /etc/bind/db.192.168.100
+sudo nano /etc/bind/db.192.168.100
+>```
 
 
 ```
@@ -159,12 +163,7 @@ mail        IN  A       192.168.100.30
 >Po **każdej** zmianie pliku strefy trzeba zwiększyć `Serial`. Serwer secondary pobiera nową wersję strefy tylko wtedy, gdy numer jest wyższy niż w jego kopii. Popularny format to data i numer zmiany: `RRRRMMDDNN`, np. `2026120502`.
  
 ### 4. Plik strefy odwrotnej
- 
-```bash
-sudo cp /etc/bind/db.127 /etc/bind/db.192.168.100
-sudo nano /etc/bind/db.192.168.100
-```
- 
+
 ```
 $TTL    86400
 @       IN      SOA     alpha-dns.example.com. admin.example.com. (
@@ -266,3 +265,4 @@ W wyniku `dig` najważniejsze są: `status: NOERROR` (odpowiedź poprawna; `NXDO
 ---
 - https://www.baeldung.com/linux/bind9-dns-server-configuration
 - https://bind9.readthedocs.io/
+- https://zse.rzeszow.pl/ubuntu/24-04/lekcja-11-serwer-dns
