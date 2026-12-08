@@ -32,14 +32,14 @@ systemctl status named
 
 ### Pliki konfiguracyjne
  
-| Plik / katalog                   | Zawartość                                                       |
-| -------------------------------- | --------------------------------------------------------------- |
-| `/etc/bind/named.conf`           | plik główny - tylko dołącza trzy poniższe                       |
-| `/etc/bind/named.conf.options`   | ustawienia globalne serwera (przekazywanie zapytań, dostęp)     |
-| `/etc/bind/named.conf.local`     | **deklaracje własnych stref** - tu dodaje się swoje domeny      |
+| Plik / katalog                       | Zawartość                                                   |
+| ------------------------------------ | ----------------------------------------------------------- |
+| `/etc/bind/named.conf`               | plik główny - tylko dołącza trzy poniższe                   |
+| `/etc/bind/named.conf.options`       | ustawienia globalne serwera (przekazywanie zapytań, dostęp) |
+| `/etc/bind/named.conf.local`         | **deklaracje własnych stref** - tu dodaje się swoje domeny  |
 | `/etc/bind/named.conf.default-zones` | strefy domyślne (localhost, root) - nie należy go edytować  |
-| `/etc/bind/db.*`                 | pliki stref z rekordami (serwer primary)                        |
-| `/var/cache/bind/`               | katalog roboczy - tu serwer secondary zapisuje kopie stref      |
+| `/etc/bind/db.*`                     | pliki stref z rekordami (serwer primary)                    |
+| `/var/cache/bind/`                   | katalog roboczy - tu serwer secondary zapisuje kopie stref  |
 ## Przygotowanie serwerów
 ---
 Nazwy hostów ustawia się poleceniem (lub edycją `/etc/hostname`):
