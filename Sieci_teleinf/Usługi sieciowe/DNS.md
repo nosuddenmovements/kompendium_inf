@@ -42,3 +42,5 @@ DNS (*Domain Name System*) to usługa sieciowa tłuamcząca nazwy mnemoniczne, s
 https://pasja-informatyki.pl/sieci-komputerowe/domain-name-system-wprowadzenie/
 https://pl.wikipedia.org/wiki/Domain_Name_System
 https://en.wikipedia.org/wiki/Domain_Name_System
+https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/ #todo 
+https://thecybersecguru.com/networking/ultimate-guide-to-dns/ #todo 
