@@ -73,7 +73,7 @@ Dostarcza dane do właściwego **programu** na komputerze, rozpoznając go po nu
  
 - **Przykłady:** 
 	  TCP - niezawodny, z potwierdzeniami (strony WWW, poczta, SSH); 
-	  UDP - szybki, bez potwierdzeń (DNS, transmisje na żywo, rozmowy głosowe). *Zobacz [[Porty TCP i UDP]].*
+	  UDP - szybki, bez potwierdzeń (DNS, transmisje na żywo, rozmowy głosowe). *Zobacz [[TCP i UDP]].*
 - **Urządzenia:** zapora sieciowa filtrująca ruch według portów.
 ### Warstwa 5 - sesji
  
@@ -160,7 +160,7 @@ Jeśli działa `ping` po adresie IP, warstwy 1-3 są w porządku i problemu trze
 - [[Pojęcia bazowe]] - podstawowe pojęcia sieciowe
 - [[adres MAC]] - adresacja w warstwie 2
 - [[IPv4]] - adresacja w warstwie 3
-- [[Porty TCP i UDP]] - warstwa transportowa
+- [[TCP i UDP]], [[Porty TCP i UDP]] - warstwa transportowa
 - [[Routing]] - trasowanie w warstwie 3
  
 ## Źródła
