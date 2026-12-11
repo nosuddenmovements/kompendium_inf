@@ -123,7 +123,7 @@ sequenceDiagram
  
 Nadawca nie czeka na potwierdzenie każdego segmentu osobno - może wysłać tyle danych, ile mieści się w **oknie**, i dopiero wtedy czekać. Odbiorca w każdym segmencie podaje w polu *window*, ile bajtów jeszcze zmieści w swoim buforze. Gdy nie nadąża z przetwarzaniem, zmniejsza okno, a nadawca zwalnia. Okno przesuwa się w miarę napływania potwierdzeń, dlatego mechanizm nazywa się **oknem przesuwnym** (*sliding window*).
  
-**Kontrola przeciążenia** działa podobnie, ale chroni sieć, a nie odbiorcę. Na początku połączenia nadawca wysyła mało danych i stopniowo zwiększa ich ilość (*slow start*). Gdy dane zaczynają ginąć, co oznacza przeciążenie gdzieś po drodze, zmniejsza tempo.
+**Kontrola przeciążenia** działa podobnie, ale chroni sieć, a nie odbiorcę. Na początku połączenia nadawca wysyła mało danych i stopniowo zwiększa ich ilość (*slow start*). Gdy dane zaczynają ginąć, co oznacza przeciążenie gdzieś po drodze, zmniejsza ilość przesyłanych danych.
 
 ### Zakończenie połączenia
  
