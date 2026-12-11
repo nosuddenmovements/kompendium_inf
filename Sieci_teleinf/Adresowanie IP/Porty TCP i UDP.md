@@ -32,34 +32,34 @@ Systemy operacyjne mogą używać innego zakresu dynamicznego - Linux domyślnie
 ## Tabela portów 
 --- 
 
-| Port       | Protokół  | Usługa                                                                  |
-| ---------- | --------- | ----------------------------------------------------------------------- |
-| 20, 21     | TCP       | [[FTP i SFTP\|FTP]] - 21: polecenia, 20: dane (w trybie aktywnym)       |
-| 22         | TCP       | [[SSH]], a także SFTP i SCP                                             |
-| 23         | TCP       | Telnet (nieszyfrowany, przestarzały)                                    |
-| 25         | TCP       | [[SMTP]] - przesyłanie poczty między serwerami                          |
-| 53         | UDP, TCP  | [[DNS]] - zapytania (UDP), duże odpowiedzi i transfer stref (TCP)       |
-| 67, 68     | UDP       | [[DHCP]] - 67: serwer, 68: klient                                       |
-| 69         | UDP       | TFTP - proste przesyłanie plików (np. konfiguracji urządzeń sieciowych) |
-| 80         | TCP       | [[HTTP]]                                                                |
-| 110        | TCP       | POP3 - pobieranie poczty                                                |
-| 123        | UDP       | NTP - synchronizacja czasu                                              |
-| 143        | TCP       | IMAP - dostęp do poczty na serwerze                                     |
-| 161, 162   | UDP       | [[SNMP]] - 161: zapytania, 162: powiadomienia (*trap*)                  |
-| 389        | TCP       | [[LDAP]] - usługi katalogowe                                            |
-| 443        | TCP (UDP) | HTTPS - HTTP szyfrowany TLS; HTTP/3 używa UDP 443                       |
-| 445        | TCP       | SMB - udostępnianie plików Windows                                      |
-| 514        | UDP       | Syslog - zdalne zbieranie logów                                         |
-| 587        | TCP       | [[SMTP]] - wysyłanie poczty przez klienta                               |
-| 636        | TCP       | LDAPS - LDAP szyfrowany TLS                                             |
-| 873        | TCP       | rsync - synchronizacja plików                                           |
-| 993        | TCP       | IMAPS - IMAP szyfrowany TLS                                             |
-| 995        | TCP       | POP3S - POP3 szyfrowany TLS                                             |
-| 2049       | TCP       | NFS                                                                     |
-| 3306       | TCP       | MySQL / MariaDB                                                         |
-| 3389       | TCP       | RDP - pulpit zdalny Windows                                             |
-| 5060, 5061 | UDP, TCP  | SIP - zestawianie połączeń VoIP (5061 - szyfrowany TLS)                 |
-| 5432       | TCP       | PostgreSQL                                                              |
+| Port       | Protokół  | Usługa                                                                      |
+| ---------- | --------- | --------------------------------------------------------------------------- |
+| 20, 21     | TCP       | [[FTP i SFTP\|FTP]] - 21: polecenia, 20: dane (w trybie aktywnym)           |
+| 22         | TCP       | [[SSH]], a także SFTP i SCP                                                 |
+| 23         | TCP       | Telnet (nieszyfrowany, przestarzały)                                        |
+| 25         | TCP       | [[SMTP]] - przesyłanie poczty między serwerami                              |
+| 53         | UDP, TCP  | [[DNS]] - zapytania (UDP), duże odpowiedzi i transfer stref (TCP)           |
+| 67, 68     | UDP       | [[DHCP]] - 67: serwer, 68: klient                                           |
+| 69         | UDP       | [[TFTP]] - proste przesyłanie plików (np. konfiguracji urządzeń sieciowych) |
+| 80         | TCP       | [[HTTP]]                                                                    |
+| 110        | TCP       | POP3 - pobieranie poczty                                                    |
+| 123        | UDP       | NTP - synchronizacja czasu                                                  |
+| 143        | TCP       | IMAP - dostęp do poczty na serwerze                                         |
+| 161, 162   | UDP       | [[SNMP]] - 161: zapytania, 162: powiadomienia (*trap*)                      |
+| 389        | TCP       | [[LDAP]] - usługi katalogowe                                                |
+| 443        | TCP (UDP) | HTTPS - HTTP szyfrowany TLS; HTTP/3 używa UDP 443                           |
+| 445        | TCP       | SMB - udostępnianie plików Windows                                          |
+| 514        | UDP       | Syslog - zdalne zbieranie logów                                             |
+| 587        | TCP       | [[SMTP]] - wysyłanie poczty przez klienta                                   |
+| 636        | TCP       | LDAPS - LDAP szyfrowany TLS                                                 |
+| 873        | TCP       | rsync - synchronizacja plików                                               |
+| 993        | TCP       | IMAPS - IMAP szyfrowany TLS                                                 |
+| 995        | TCP       | POP3S - POP3 szyfrowany TLS                                                 |
+| 2049       | TCP       | NFS                                                                         |
+| 3306       | TCP       | MySQL / MariaDB                                                             |
+| 3389       | TCP       | RDP - pulpit zdalny Windows                                                 |
+| 5060, 5061 | UDP, TCP  | SIP - zestawianie połączeń VoIP (5061 - szyfrowany TLS)                     |
+| 5432       | TCP       | PostgreSQL                                                                  |
 Usługi mogą działać na innych portach niż standardowe - np. serwer SSH na porcie 2222. Klient musi wtedy podać port jawnie.
 
 ## Skanowanie portów

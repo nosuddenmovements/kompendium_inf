@@ -1,5 +1,8 @@
 ---
 title: VoIP
+tags:
+  - todo
+  - telecom
 draft: true
 ---
 ## Konfiguracja telefonu VoIP
