@@ -138,4 +138,4 @@ Po połączeniu lewa część okna pokazuje pliki komputera klienta, a prawa - p
 ---
 - [[Serwer SSH]] - bezpieczne przesyłanie plików przez `scp` i `sftp`
 - [[Uprawnienia plików]] - prawa zapisu do katalogów FTP
-- [[Sieci_teleinf/Bezpieczeństwo/Firewall]] - otwieranie portów serwera
+- [[Firewall UFW]] - otwieranie portów serwera

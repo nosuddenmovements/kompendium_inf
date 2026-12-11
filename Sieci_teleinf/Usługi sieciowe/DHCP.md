@@ -66,7 +66,7 @@ sequenceDiagram
 1. **Discover** - klient nie ma jeszcze adresu ani nie zna serwera, dlatego wysyła rozgłoszenie z adresu `0.0.0.0` na adres `255.255.255.255`. Otrzymują je wszystkie urządzenia w sieci lokalnej.
 2. **Offer** - serwer rezerwuje wolny adres z puli i proponuje go klientowi wraz z pozostałymi ustawieniami.
 3. **Request** - klient prosi o zaoferowany adres. Wysyła prośbę **rozgłoszeniowo**, aby inne serwery DHCP, które też złożyły ofertę, wiedziały, że ich propozycja została odrzucona.
-4. **Acknowledge** - serwer potwierdza przydział. Klient może jeszcze sprawdzić (przez [[ARP_RARP|ARP]]), czy adres nie jest już używany - jeśli jest, wysyła `DHCPDECLINE`.
+4. **Acknowledge** - serwer potwierdza przydział. Klient może jeszcze sprawdzić (przez [[ARP]]), czy adres nie jest już używany - jeśli jest, wysyła `DHCPDECLINE`.
  
 ### Odnawianie dzierżawy
  

@@ -91,7 +91,7 @@ Dba o to, by dane były zrozumiałe dla odbiorcy: kodowanie znaków, formaty pli
  
 Udostępnia usługi sieciowe programom - przeglądarce, klientowi poczty, klientowi SSH. To nie sam program, lecz protokół, którym program się komunikuje.
  
-- **Przykłady:** HTTP/HTTPS, [[DNS]], [[DHCP]], [[FTP]], [[SMTP]], [[SSH]], [[SNMP]].
+- **Przykłady:** HTTP/HTTPS, [[DNS]], [[DHCP]], [[FTP i SFTP]], [[SMTP]], [[SSH]], [[SNMP]].
 - **Urządzenia:** serwery i komputery użytkowników, zapory analizujące treść ruchu (np. blokujące konkretne strony).
 - **Typowy problem:** błąd w konfiguracji serwera WWW - sieć działa, ale strona zwraca błąd.
  
