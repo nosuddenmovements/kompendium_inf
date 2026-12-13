@@ -6,7 +6,7 @@ tags:
   - level/beginner
 draft: true
 ---
-Okablowanie strukturalne to uporządkowany, znormalizowany system okablowania budynku lub zespołu budynków, zaprojektowany niezależnie od tego, jakie urządzenia będą z niego korzystać. Te same kable i gniazda obsługują komputery, telefony, punkty dostępowe Wi-Fi, kamery czy systemy kontroli dostępu. Zmiana przeznaczenia gniazda to zmiana połączenia w szafie, a nie układanie nowego kabla.
+Okablowanie strukturalne to uporządkowany, znormalizowany system okablowania budynku lub zespołu budynków, zaprojektowany niezależnie od tego, jakie urządzenia będą z niego korzystać. Te same kable i gniazda obsługują komputery, telefony, punkty dostępowe Wi-Fi, kamery czy systemy kontroli dostępu. Zmiana przeznaczenia gniazda to zmiana połączenia w szafie i konfiguracji interfejsu w przełączniku, a nie układanie nowego kabla.
 
 Okablowanie projektuje się na 15-25 lat - znacznie dłużej niż żywotność urządzeń aktywnych (przełączników, punktów dostępowych), które wymienia się co kilka lat. Dlatego okablowanie wykonuje się z zapasem: więcej gniazd niż potrzeba dziś i w kategorii pozwalającej na szybsze sieci w przyszłości.
 
