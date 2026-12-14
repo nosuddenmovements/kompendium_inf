@@ -4,7 +4,7 @@ tags:
   - level/intermediate
 draft: false
 ---
-VLAN (*Virtual Local Area Network*) to wirtualna sieć lokalna - logicznie odseparowana część sieci, działająca tak, jakby była osobną siecią fizyczną, opisana w standardzie 802.1Q. Jeden zarządzalny [[Switch|przełącznik]] z VLAN-ami zachowuje się jak kilka niezależnych przełączników: urządzenia z różnych VLAN-ów nie widzą się nawzajem, choć są podłączone do tego samego urządzenia. VLAN-y działają w [[Modele odniesienia|warstwie 2]].
+VLAN (*Virtual Local Area Network*) to wirtualna sieć lokalna - logicznie odseparowana część sieci, działająca tak, jakby była osobną siecią fizyczną, opisana w standardzie 802.1Q. Jeden zarządzalny [[Urządzenia sieciowe#Switch|przełącznik]] z VLAN-ami zachowuje się jak kilka niezależnych przełączników: urządzenia z różnych VLAN-ów nie widzą się nawzajem, choć są podłączone do tego samego urządzenia. VLAN-y działają w [[Modele odniesienia|warstwie 2]].
 
 ## Po co są VLAN-y
 ---
@@ -109,7 +109,7 @@ To technika dodawania nieużywanych i nieaktywnych portów do fałszywych VLAN-�
 - **Port hosta nie ustawiony jako access** - host trafia do natywnego VLAN-u zamiast do właściwego.
 ## Zobacz też
 ---
-- [[Switch]] - przełączniki
+- [[Urządzenia sieciowe#Switch]] - przełączniki
 - [[STP]] - zapobieganie pętlom w sieciach z wieloma przełącznikami
 - [[Routing]] - trasowanie między sieciami
 - [[DHCP]] - przydzielanie adresów w wielu VLAN-ach

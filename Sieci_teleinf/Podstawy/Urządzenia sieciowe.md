@@ -10,3 +10,6 @@ most, router, punkt dostępowy,
 domowy „router Wi-Fi” jako kilka urządzeń w jednym (router, przełącznik, AP, serwer DHCP),
 modem i ONT, zapora sieciowa, urządzenia PoE (przełącznik PoE, zasilacz PoE).
 adsl
+
+## Switch
+---

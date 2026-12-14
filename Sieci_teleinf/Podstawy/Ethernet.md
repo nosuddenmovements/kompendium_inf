@@ -122,7 +122,7 @@ Maksymalny rozmiar pola danych - **1500 B** - to **MTU** Ethernetu, czyli najwi�
 | 0x0806     | [[ARP]]                  |
 | 0x8100     | znacznik [[VLAN]] 802.1Q |
 >[!info] Dlaczego adres docelowy jest na początku
->Przełącznik może zacząć decydować, na który port wysłać ramkę, zanim odbierze ją w całości - zaraz po odczytaniu pierwszych 6 bajtów. Z tej możliwości korzysta przełączanie metodą *cut-through* ([[Switch]]).
+>Przełącznik może zacząć decydować, na który port wysłać ramkę, zanim odbierze ją w całości - zaraz po odczytaniu pierwszych 6 bajtów. Z tej możliwości korzysta przełączanie metodą *cut-through* ([[Urządzenia sieciowe#Switch]]).
 
 >[!info]- Ethernet II a IEEE 802.3, ramki jumbo
 >- W oryginalnej ramce **IEEE 802.3** w miejscu EtherType znajduje się **długość** pola danych, a rodzaj protokołu określa dodatkowy nagłówek [[LLC]]. Oba formaty rozróżnia się po wartości tego pola: **≤ 1500** oznacza długość (802.3), **≥ 1536** (0x0600) - EtherType (Ethernet II). Protokoły IP używają Ethernet II; ramki 802.3 z LLC spotyka się np. w [[STP]].
