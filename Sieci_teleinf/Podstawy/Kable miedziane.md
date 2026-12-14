@@ -150,13 +150,12 @@ Kolejność przewodów w złączu określają sekwencje z normy TIA-568: **T568A
  
 Sekwencje różnią się tylko **zamianą pary zielonej z pomarańczową**. Para niebieska jest zawsze na stykach 4-5, a brązowa na 7-8. Para na stykach 3 i 6 jest rozdzielona - otacza parę niebieską.
 
-![T568A/B|300](https://cdn.wkserwis.pl/unsafe/rs:fit:1280/q:75/plain/blog-assets/thumbnail/7e39fbe0ef056526eb427d12c67ad574/schemat-rj45-t568a-t568b-i-poprawne-zaciskanie.webp)
-*Źródło [wkserwis.pl](https://wkserwis.pl/schemat-rj45-t568a-t568b-i-poprawne-zaciskanie)*
+![T568A|200](https://upload.wikimedia.org/wikipedia/commons/e/ea/RJ-45_TIA-568A_Left.svg) ![T568B|200](https://upload.wikimedia.org/wikipedia/commons/9/9a/RJ-45_TIA-568B_Left.svg)
+*Źródła [T568A](https://en.wikipedia.org/wiki/File:RJ-45_TIA-568A_Left.svg), [T568B](https://en.wikipedia.org/wiki/File:RJ-45_TIA-568B_Left.svg)*
 
 >[!tip] Jak zapamiętać
 >- Brązowa para zawsze na końcu, niebieska zawsze w środku (4 niebieski, 5 biało-niebieski).
 >- Wystarczy zapamiętać jedną sekwencję - druga powstaje przez zamianę kolorów zielonego i pomarańczowego.
-
 
 >[!tip] Którą sekwencję wybrać
 >Obie sekwencje mają identyczne parametry. Ważne jest, aby **w całej instalacji stosować tę samą** - zwykle określa ją projekt. Gniazda i panele mają zwykle na złączach oznaczenia kolorów dla obu sekwencji (A i B).
@@ -282,9 +281,10 @@ Testery mierzą też **długość** kabla i odległość do miejsca uszkodzenia 
 | **kabel współosiowy** (koncentryczny) | przewód środkowy, izolacja (dielektryk), ekran i powłoka; impedancja 75 Ω (np. RG-6) - telewizja kablowa i satelitarna, Internet przez sieci kablowe ([[DOCSIS]]). Dawne sieci Ethernet 10BASE2/10BASE5 używały kabli 50 Ω. |
 | **kable telefoniczne**                | wieloparowe kable do sieci telefonicznych (np. YTKSY) zakańczane na łączówkach LSA; używane też w technikach [[xDSL]]. |
  
->[!todo] Zdjęcie do dodania
->kabel koncentryczny
+### Kabel koncentryczny
 
+![RG213](https://upload.wikimedia.org/wikipedia/commons/e/e8/Rg213_1.jpg)
+*Źródło https://pl.wikipedia.org/wiki/Kabel_koncentryczny#/media/Plik:Rg213_1.jpg*
 ## Częste pomyłki
 ---
 - **„RJ45” jako nazwa standardu** - złącze w sieciach Ethernet to 8P8C; RJ45 to nazwa potoczna.
@@ -308,5 +308,6 @@ Testery mierzą też **długość** kabla i odległość do miejsca uszkodzenia 
 - Wikipedia - Twisted pair (budowa skrętki, oznaczenia ekranowania): https://en.wikipedia.org/wiki/Twisted_pair
 - Wikipedia - ISO/IEC 11801 (kategorie, klasy, Cat 8): https://en.wikipedia.org/wiki/ISO/IEC_11801
 - Wikipedia - Modular connector (8P8C a RJ45, styki do drutu i linki): https://en.wikipedia.org/wiki/Modular_connector
+- Wikipedia - ANSI/TIA-568: https://en.wikipedia.org/wiki/ANSI/TIA-568
 - Ilustracje - Wikimedia Commons; autorzy i licencje na stronach plików podlinkowanych pod każdą ilustracją.
 
