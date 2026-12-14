@@ -9,7 +9,8 @@ aliases:
   - T568B
 tags:
   - level/beginner
-draft: true
+  - todo
+draft: false
 ---
 Kable miedziane przesyłają dane jako sygnał elektryczny. W sieciach lokalnych podstawowym kablem miedzianym jest **skrętka** - kabel z czterema parami skręconych przewodów, używany w okablowaniu poziomym, kablach krosowych i połączeniach urządzeń. Ta notatka opisuje budowę skrętki, jej kategorie i ekranowanie, złącza, sekwencje T568A/B, montaż i testowanie. Zasady projektowania całego systemu okablowania opisano w [[Okablowanie strukturalne]].
 ## Budowa skrętki
@@ -128,25 +129,30 @@ Kabel instalacyjny zakańcza się nie wtykiem, lecz **gniazdem** (w puszce lub w
 | **zaciskarka**                           | zaciskanie wtyków 8P8C                             |
 | **narzędzie uderzeniowe** (*punch down*) | wciskanie żył w złącza LSA/110 i ucinanie nadmiaru |
 | **tester okablowania**                   | sprawdzanie poprawności połączeń                   |
- 
->[!todo] Zdjęcie do dodania: narzędzia
->ściągacz, zaciskarka, narzędzie uderzeniowe LSA, tester - na jednym zdjęciu, z podpisami. #todo 
+### Ściągacz do izolacji
+ ![stripper do kabli|200](https://www.kabel-utp.pl/media/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/1/1/11945.jpg)
+### Zaciskarka
+![zaciskarka|200](https://www.kabel-utp.pl/media/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/k/r/krimp.jpg_1.jpg)
+### Narzędzie uderzeniowe LSA
+![LSA|200](https://www.kabel-utp.pl/media/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/l/s/lsa_2.png)
 
- 
+### Tester
+![tester|200](https://www.kabel-utp.pl/media/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/k/a/kabeltester.gif_1.gif)
+*Źródła obrazów [kabel-utp.pl](https://www.kabel-utp.pl/akcesoria/narzedzia-1.html)*
 ## Sekwencje T568A i T568B
 ---
 Kolejność przewodów w złączu określają sekwencje z normy TIA-568: **T568A** i **T568B**.
  
-| Styk | T568A               | T568B               |
-| ---- | ------------------- | ------------------- |
-| 1    | biało-zielony       | biało-pomarańczowy  |
-| 2    | zielony             | pomarańczowy        |
-| 3    | biało-pomarańczowy  | biało-zielony       |
-| 4    | niebieski           | niebieski           |
-| 5    | biało-niebieski     | biało-niebieski     |
-| 6    | pomarańczowy        | zielony             |
-| 7    | biało-brązowy       | biało-brązowy       |
-| 8    | brązowy             | brązowy             |
+| Styk | T568A              | T568B              |
+| ---- | ------------------ | ------------------ |
+| 1    | biało-zielony      | biało-pomarańczowy |
+| 2    | zielony            | pomarańczowy       |
+| 3    | biało-pomarańczowy | biało-zielony      |
+| 4    | niebieski          | niebieski          |
+| 5    | biało-niebieski    | biało-niebieski    |
+| 6    | pomarańczowy       | zielony            |
+| 7    | biało-brązowy      | biało-brązowy      |
+| 8    | brązowy            | brązowy            |
  
 Sekwencje różnią się tylko **zamianą pary zielonej z pomarańczową**. Para niebieska jest zawsze na stykach 4-5, a brązowa na 7-8. Para na stykach 3 i 6 jest rozdzielona - otacza parę niebieską.
 
@@ -285,6 +291,10 @@ Testery mierzą też **długość** kabla i odległość do miejsca uszkodzenia 
 
 ![RG213](https://upload.wikimedia.org/wikipedia/commons/e/e8/Rg213_1.jpg)
 *Źródło https://pl.wikipedia.org/wiki/Kabel_koncentryczny#/media/Plik:Rg213_1.jpg*
+1. Żyła środkowa
+2. Izolacja wewnętrzna 
+3. Ekran
+4. Izolacja zewnętrzna 
 ## Częste pomyłki
 ---
 - **„RJ45” jako nazwa standardu** - złącze w sieciach Ethernet to 8P8C; RJ45 to nazwa potoczna.
