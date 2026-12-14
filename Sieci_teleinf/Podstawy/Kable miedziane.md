@@ -9,7 +9,7 @@ aliases:
   - T568B
 tags:
   - level/beginner
-draft: false
+draft: true
 ---
 Kable miedziane przesyłają dane jako sygnał elektryczny. W sieciach lokalnych podstawowym kablem miedzianym jest **skrętka** - kabel z czterema parami skręconych przewodów, używany w okablowaniu poziomym, kablach krosowych i połączeniach urządzeń. Ta notatka opisuje budowę skrętki, jej kategorie i ekranowanie, złącza, sekwencje T568A/B, montaż i testowanie. Zasady projektowania całego systemu okablowania opisano w [[Okablowanie strukturalne]].
 ## Budowa skrętki
