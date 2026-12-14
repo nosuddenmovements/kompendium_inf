@@ -25,8 +25,9 @@ Skrętka składa się z **8 przewodów** (żył) w izolacji, skręconych parami 
 
 Pary znajdują się we wspólnej **powłoce** zewnętrznej. W kablach wyższych kategorii (np. Cat 6) pary rozdziela często plastikowy **separator** w kształcie krzyża, który utrzymuje stałe odległości między nimi.
 
->[!todo] Zdjęcie do dodania: skrętka z odsłoniętymi parami
->Kabel U/UTP ze zdjętą powłoką na kilka centymetrów - widoczne cztery skręcone pary o różnym skoku skrętu i (jeśli jest) separator. Najlepiej własne zdjęcie z pracowni, obok drugie: Cat 6 z separatorem. #todo 
+![U/UTP|200](https://upload.wikimedia.org/wikipedia/commons/c/cb/UTP_cable.jpg) ![U/UTP z separatorem|200](https://texanetworks.com/wp-content/uploads/2024/04/CAT6-U-UTP-23AWG-LSZH-Cable.webp)
+
+*Z lewej strony kabel [U/UTP cat. 5e](https://pl.wikipedia.org/wiki/Skr%C4%99tka_nieekranowana#/media/Plik:UTP_cable.jpg), a z prawej [U/UTP cat. 6](https://texanetworks.com/cat6-u-utp-23awg-lszh-cable/) z serparatorem par.*
 
 ### Dlaczego przewody są skręcone
  
@@ -96,10 +97,6 @@ Skrętkę w sieciach Ethernet zakańcza się wtykiem **8P8C** (*8 Position 8 Con
  wtyk 8P8C [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rj45plug-8p8c.png)
 
 Styki wtyku numeruje się od **1 do 8**. Trzymając wtyk **stykami do siebie**, końcówką do góry (kabel skierowany w dół) - **styk 1 jest po lewej**.
-
->[!todo] Rysunek do dodania: numeracja styków
->Wtyk widziany od strony styków (kabel w dół) z ponumerowanymi stykami 1-8. Najprościej narysować samemu w draw.io i połączyć z kolorami sekwencji T568B - jeden rysunek posłuży też w sekcji [[#Sekwencje T568A i T568B]]. #todo
-
 ### Rodzaje wtyków:
 
 | Rodzaj                          | Zastosowanie                                                                  |
@@ -121,9 +118,8 @@ Kabel instalacyjny zakańcza się nie wtykiem, lecz **gniazdem** (w puszce lub w
  
 **Keystone** to znormalizowany kształt modułu gniazda - moduły keystone montuje się zamiennie w puszkach, ramkach i panelach różnych producentów.
 
-![Wnętrze gniazda|400](https://commons.wikimedia.org/wiki/Special:FilePath/Commercial_RJ45_wall_socket_internals.jpg?width=800)
-
-*Wnętrze gniazda naściennego - kolorowe oznaczenia przy złączach IDC dla sekwencji A i B. Źródło: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Commercial_RJ45_wall_socket_internals.jpg).*
+>[!todo] Zdjęcia do dodania
+>moduły lsa, 110, gniazda beznarzędziowe, keystone #todo
 ### Narzędzia
  
 | Narzędzie                                | Zastosowanie                                       |
@@ -134,7 +130,7 @@ Kabel instalacyjny zakańcza się nie wtykiem, lecz **gniazdem** (w puszce lub w
 | **tester okablowania**                   | sprawdzanie poprawności połączeń                   |
  
 >[!todo] Zdjęcie do dodania: narzędzia
->Zestaw z pracowni: ściągacz, zaciskarka, narzędzie uderzeniowe LSA, tester - na jednym zdjęciu, z podpisami. #todo 
+>ściągacz, zaciskarka, narzędzie uderzeniowe LSA, tester - na jednym zdjęciu, z podpisami. #todo 
 
  
 ## Sekwencje T568A i T568B
@@ -153,6 +149,9 @@ Kolejność przewodów w złączu określają sekwencje z normy TIA-568: **T568A
 | 8    | brązowy             | brązowy             |
  
 Sekwencje różnią się tylko **zamianą pary zielonej z pomarańczową**. Para niebieska jest zawsze na stykach 4-5, a brązowa na 7-8. Para na stykach 3 i 6 jest rozdzielona - otacza parę niebieską.
+
+![T568A/B|300](https://cdn.wkserwis.pl/unsafe/rs:fit:1280/q:75/plain/blog-assets/thumbnail/7e39fbe0ef056526eb427d12c67ad574/schemat-rj45-t568a-t568b-i-poprawne-zaciskanie.webp)
+*Źródło [wkserwis.pl](https://wkserwis.pl/schemat-rj45-t568a-t568b-i-poprawne-zaciskanie)*
 
 >[!tip] Jak zapamiętać
 >- Brązowa para zawsze na końcu, niebieska zawsze w środku (4 niebieski, 5 biało-niebieski).
@@ -197,16 +196,12 @@ Kabel skrosowany zamienia pary nadawcze z odbiorczymi - nadajnik jednego urządz
 5. Sprawdź kolejność kolorów i zaciśnij wtyk zaciskarką.
 6. Przetestuj kabel testerem.
 
- ![Zaciśnięty wtyk 8P8C|400](https://commons.wikimedia.org/wiki/Special:FilePath/Ethernet_RJ45_connector_p1160054.jpg?width=800)
-
-*Wtyk 8P8C na kablu kategorii 5. Fot. David Monniaux, CC BY-SA 2.0 FR, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ethernet_RJ45_connector_p1160054.jpg).*
-
 >[!todo] Zdjęcia do dodania: poprawnie i błędnie zarobiony wtyk
->Dwa własne zdjęcia obok siebie, wtyk widziany z góry (od strony zatrzasku przezroczystej obudowy):
+>wtyk widziany z góry (od strony zatrzasku przezroczystej obudowy):
 >- **poprawnie** - powłoka pod elementem dociskowym, żyły dosunięte do czoła wtyku, kolory zgodne z T568B,
 >- **błędnie** - powłoka poza wtykiem i długie, rozplecione żyły.
 >
->Strzałkami zaznacz: element dociskowy, koniec powłoki, czoło wtyku. #todo 
+>do zaznaczenia: element dociskowy, koniec powłoki, czoło wtyku. #todo 
 
 ### Gniazdo
  
@@ -272,7 +267,7 @@ Najprostszy test to **mapa połączeń** (*wire map*) - tester sprawdza, czy ka�
 Testery mierzą też **długość** kabla i odległość do miejsca uszkodzenia - wysyłają impuls i mierzą czas powrotu sygnału odbitego od końca kabla lub od uszkodzenia. Tę metodę nazywa się reflektometrią - [[Miernik TDR]].
  
 >[!todo] Zdjęcie do dodania: tester ciągłości
->Tester z pracowni (jednostka główna i zdalna) z podłączonym kablem - podpisz diody 1-8 i opisz, jak wygląda wynik dla kabla prostego, a jak dla skrosowanego. #todo 
+>(jednostka główna i zdalna) z podłączonym kablemdiody 1-8, jak wygląda wynik dla kabla prostego, a jak dla skrosowanego. #todo 
 
  
 >[!info]- Certyfikacja okablowania
@@ -287,11 +282,9 @@ Testery mierzą też **długość** kabla i odległość do miejsca uszkodzenia 
 | **kabel współosiowy** (koncentryczny) | przewód środkowy, izolacja (dielektryk), ekran i powłoka; impedancja 75 Ω (np. RG-6) - telewizja kablowa i satelitarna, Internet przez sieci kablowe ([[DOCSIS]]). Dawne sieci Ethernet 10BASE2/10BASE5 używały kabli 50 Ω. |
 | **kable telefoniczne**                | wieloparowe kable do sieci telefonicznych (np. YTKSY) zakańczane na łączówkach LSA; używane też w technikach [[xDSL]]. |
  
-![Budowa kabla współosiowego|350](https://commons.wikimedia.org/wiki/Special:FilePath/Coaxial_cable_cutaway.svg?width=700)
- 
-*Budowa kabla współosiowego: A - powłoka, B - ekran z oplotu, C - dielektryk, D - przewód środkowy. CC BY 3.0, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coaxial_cable_cutaway.svg).*
+>[!todo] Zdjęcie do dodania
+>kabel koncentryczny
 
- 
 ## Częste pomyłki
 ---
 - **„RJ45” jako nazwa standardu** - złącze w sieciach Ethernet to 8P8C; RJ45 to nazwa potoczna.
@@ -309,7 +302,6 @@ Testery mierzą też **długość** kabla i odległość do miejsca uszkodzenia 
  
 ## Źródła
 ---
-- Black Box - Copper Cable Installation Guidelines (rozplecenie par, promień gięcia, naciąg): https://blackbox.com/en-au/insights/black-box-explains/copper-cable/copper-cable-installation-guidelines
 - Copper Installation Practices - opracowanie do egzaminu BICSI (limity instalacyjne dla Cat 5e/6/6A): https://open-exam-prep.com/study-guides/bicsi-technician/chapter-2/copper-installation-practices
 - Cabling Installation & Maintenance - Cable pulling tension (pochodzenie limitu 110 N): https://www.cablinginstall.com/design-install/cabling-installation/article/16465349/cable-pulling-tension
 - Fluke Networks - Acronyms for balanced cables (oznaczenia ekranowania wg ISO/IEC 11801): https://fr.flukenetworks.com/knowledge-base/applicationstandards-articles-copper/acronyms-balanced-cables
