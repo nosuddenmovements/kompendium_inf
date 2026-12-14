@@ -119,8 +119,10 @@ Kabel instalacyjny zakańcza się nie wtykiem, lecz **gniazdem** (w puszce lub w
  
 **Keystone** to znormalizowany kształt modułu gniazda - moduły keystone montuje się zamiennie w puszkach, ramkach i panelach różnych producentów.
 
->[!todo] Zdjęcia do dodania
->moduły lsa, 110, gniazda beznarzędziowe, keystone #todo
+%%
+Zdjęcia do dodania
+moduły lsa, 110, gniazda beznarzędziowe, keystone
+%%
 ### Narzędzia
  
 | Narzędzie                                | Zastosowanie                                       |
@@ -135,7 +137,6 @@ Kabel instalacyjny zakańcza się nie wtykiem, lecz **gniazdem** (w puszce lub w
 ![zaciskarka|200](https://www.kabel-utp.pl/media/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/k/r/krimp.jpg_1.jpg)
 ### Narzędzie uderzeniowe LSA
 ![LSA|200](https://www.kabel-utp.pl/media/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/l/s/lsa_2.png)
-
 ### Tester
 ![tester|200](https://www.kabel-utp.pl/media/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/k/a/kabeltester.gif_1.gif)
 *Źródła obrazów [kabel-utp.pl](https://www.kabel-utp.pl/akcesoria/narzedzia-1.html)*
@@ -156,8 +157,8 @@ Kolejność przewodów w złączu określają sekwencje z normy TIA-568: **T568A
  
 Sekwencje różnią się tylko **zamianą pary zielonej z pomarańczową**. Para niebieska jest zawsze na stykach 4-5, a brązowa na 7-8. Para na stykach 3 i 6 jest rozdzielona - otacza parę niebieską.
 
-![T568A|200](https://upload.wikimedia.org/wikipedia/commons/e/ea/RJ-45_TIA-568A_Left.svg) ![T568B|200](https://upload.wikimedia.org/wikipedia/commons/9/9a/RJ-45_TIA-568B_Left.svg)
-*Źródła [T568A](https://en.wikipedia.org/wiki/File:RJ-45_TIA-568A_Left.svg), [T568B](https://en.wikipedia.org/wiki/File:RJ-45_TIA-568B_Left.svg)*
+![568A/B|400](https://www.flukenetworks.com/images/knowledge-base/default/net-240450-en-global-t568a-t568b-comparison-diagram-1500x1000_0.jpg)
+*Źródło https://www.flukenetworks.com/images/knowledge-base/default/net-240450-en-global-t568a-t568b-comparison-diagram-1500x1000_0.jpg*
 
 >[!tip] Jak zapamiętać
 >- Brązowa para zawsze na końcu, niebieska zawsze w środku (4 niebieski, 5 biało-niebieski).
@@ -201,13 +202,12 @@ Kabel skrosowany zamienia pary nadawcze z odbiorczymi - nadajnik jednego urządz
 5. Sprawdź kolejność kolorów i zaciśnij wtyk zaciskarką.
 6. Przetestuj kabel testerem.
 
->[!todo] Zdjęcia do dodania: poprawnie i błędnie zarobiony wtyk
->wtyk widziany z góry (od strony zatrzasku przezroczystej obudowy):
->- **poprawnie** - powłoka pod elementem dociskowym, żyły dosunięte do czoła wtyku, kolory zgodne z T568B,
->- **błędnie** - powłoka poza wtykiem i długie, rozplecione żyły.
->
->do zaznaczenia: element dociskowy, koniec powłoki, czoło wtyku. #todo 
-
+%%
+wtyk widziany z góry (od strony zatrzasku przezroczystej obudowy):
+poprawnie - powłoka pod elementem dociskowym, żyły dosunięte do czoła wtyku, kolory zgodne z T568B,
+błędnie - powłoka poza wtykiem i długie, rozplecione żyły.
+do zaznaczenia: element dociskowy, koniec powłoki, czoło wtyku.
+%%
 ### Gniazdo
  
 1. Zdejmij powłokę na możliwie krótkim odcinku.
@@ -215,9 +215,10 @@ Kabel skrosowany zamienia pary nadawcze z odbiorczymi - nadajnik jednego urządz
 3. Wciśnij żyły w złącza IDC narzędziem uderzeniowym (lub zamknij klapkę gniazda beznarzędziowego) i utnij nadmiar.
 4. Załóż osłonę, zamocuj gniazdo, przetestuj połączenie.
  
->[!todo] Zdjęcie do dodania: zakończone gniazdo keystone
->Gniazdo z wciśniętymi żyłami przed założeniem osłony - widać, że pary są rozplecione tylko przy samych złączach.
- 
+ %%
+Zdjęcie do dodania: zakończone gniazdo keystone
+Gniazdo z wciśniętymi żyłami przed założeniem osłony - widać, że pary są rozplecione tylko przy samych złączach. 
+ %%
 >[!warning] Typowe błędy montażu
 >- **Za długi odcinek rozplecionych par** - kabel działa, ale nie spełnia parametrów (przesłuchy).
 >- **Powłoka poza wtykiem** - element dociskowy ściska żyły zamiast powłoki; kabel szybko się uszkadza przy zginaniu.
@@ -271,9 +272,10 @@ Najprostszy test to **mapa połączeń** (*wire map*) - tester sprawdza, czy ka�
  
 Testery mierzą też **długość** kabla i odległość do miejsca uszkodzenia - wysyłają impuls i mierzą czas powrotu sygnału odbitego od końca kabla lub od uszkodzenia. Tę metodę nazywa się reflektometrią - [[Miernik TDR]].
  
->[!todo] Zdjęcie do dodania: tester ciągłości
->(jednostka główna i zdalna) z podłączonym kablemdiody 1-8, jak wygląda wynik dla kabla prostego, a jak dla skrosowanego. #todo 
-
+%%
+Zdjęcie do dodania: tester ciągłości
+(jednostka główna i zdalna) z podłączonym kablemdiody 1-8, jak wygląda wynik dla kabla prostego, a jak dla skrosowanego.
+%%
  
 >[!info]- Certyfikacja okablowania
 >Miernik certyfikujący mierzy łącze stałe lub kanał (zobacz [[Okablowanie strukturalne#Długość okablowania poziomego]]) i porównuje wyniki z limitami dla wybranej klasy, m.in.: mapę połączeń, długość, tłumienie, NEXT i PS NEXT (suma przesłuchów z wszystkich par), ACR-F (przesłuch na dalekim końcu względem tłumienia), tłumienność odbiciową, opóźnienie propagacji i różnicę opóźnień między parami (*delay skew*). Wynik ma postać raportu dla każdego łącza, dołączanego do dokumentacji powykonawczej. Certyfikacja jest zwykle warunkiem gwarancji systemowej producenta. Szerzej: [[Certyfikacja okablowania]].
