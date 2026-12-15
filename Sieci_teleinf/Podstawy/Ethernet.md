@@ -7,6 +7,7 @@ aliases:
   - Ramka Ethernet
 tags:
   - todo
+  - level/beginner
 draft: true
 ---
 **Ethernet** to rodzina standardów przewodowych sieci lokalnych opisana w normie **IEEE 802.3**. Obejmuje [[Modele odniesienia|warstwę fizyczną i łącza danych]]: określa media transmisyjne (skrętka, światłowód), sposób przesyłania sygnału, budowę ramki i adresowanie urządzeń adresami [[adres MAC|MAC]]. Warstwę łącza danych dzieli się na dwie podwarstwy - [[LLC]] i MAC - a Ethernet definiuje podwarstwę MAC.
@@ -54,13 +55,11 @@ Najważniejsze przyrostki:
 | 5GBASE-T       | 802.3bz    | 5 Gb/s        | Cat 6 (Cat 5e w sprzyjających warunkach) | 100 m               | 4            |
 | **10GBASE-T**  | 802.3an    | 10 Gb/s       | Cat 6A (Cat 6 do ok. 55 m)               | 100 m               | 4            |
 | 25G/40GBASE-T  | 802.3bq    | 25/40 Gb/s    | Cat 8                                    | 30 m                | 4            |
- 
-Szczegóły kabli i kategorii opisano w [[Kable miedziane]], a ograniczenie 100 m (90 m okablowania stałego + 10 m kabli krosowych) w [[Okablowanie strukturalne#Długość okablowania poziomego]].
 
 >[!info] 2.5GBASE-T i 5GBASE-T
 >Standardy z 2016 r. (znane też jako *NBASE-T* lub *multi-gigabit*) powstały, bo punkty dostępowe Wi-Fi 5/6/7 potrzebują więcej niż 1 Gb/s, a wymiana istniejącego okablowania Cat 5e/Cat 6 na Cat 6A jest kosztowna. Pozwalają uzyskać 2,5 lub 5 Gb/s na już ułożonych kablach, na pełnej długości 100 m. Porty multi-gigabit zwykle obsługują też 100 Mb/s i 1 Gb/s.
  
-Większe przepustowości po skrętce wymagają wszystkich czterech par: w 1000BASE-T i szybszych każda para przesyła dane **jednocześnie w obu kierunkach** - urządzenie odejmuje od odbieranego sygnału echo własnego nadawania ([[Kasowanie echa]]).
+Większe przepustowości po skrętce wymagają wszystkich czterech par: w 1000BASE-T i szybszych każda para przesyła dane **jednocześnie w obu kierunkach** -wymaga aby urządzenie odejmuje od odbieranego sygnału echo własnego nadawania ([[Kasowanie echa]]).
  
 >[!info]- Kodowanie sygnału
 >Każdy standard inaczej zamienia bity na sygnał elektryczny ([[Kodowanie liniowe]]):
@@ -72,7 +71,9 @@ Większe przepustowości po skrętce wymagają wszystkich czterech par: w 1000BA
 >Więcej poziomów napięcia pozwala przesłać więcej bitów w jednym symbolu bez zwiększania częstotliwości - kosztem większej wrażliwości na zakłócenia, stąd wyższe wymagania wobec kabla.
 
 %%
-szybsze standardy: 25 Gb/s, 40 Gb/s, 100 Gb/s, 200/400 Gb/s — np. SFP28, QSFP+, QSFP28, DAC/AOC
+szybsze standardy: 25 Gb/s, 40 Gb/s, 100 Gb/s, 200/400 Gb/
+pominąć standardy w światłowodach
+np. SFP28, QSFP+, QSFP28, DAC/AOC
 standardy data center (25GBASE-SR/LR, 40GBASE-SR4/LR4, 100GBASE-SR4/LR4) i kable bezpośrednie DAC/AOC
 %%
 ### Po światłowodzie
@@ -88,7 +89,7 @@ standardy data center (25GBASE-SR/LR, 40GBASE-SR4/LR4, 100GBASE-SR4/LR4) i kable
  
 Światłowody stosuje się tam, gdzie skrętka nie wystarcza: na odległości powyżej 100 m (okablowanie pionowe, połączenia między budynkami), przy dużych prędkościach i w miejscach z silnymi zakłóceniami. Porty światłowodowe w przełącznikach to zwykle gniazda na wymienne moduły ([[Moduły SFP]]) - ten sam port może obsłużyć różne standardy zależnie od włożonego modułu. Rodzaje włókien i długości fal opisano w [[Transmisja światłowodowa]] i [[Kable światłowodowe]].
  
-%% Zdjęcie do dodania: moduły SFP/SFP+ (światłowodowy i miedziany RJ45) obok portów przełącznika. %%
+%% usunięcie / przeniesienie informacji o światłowodach do "Kable światłowodowe" tu złączka miedziana sfp-eth-rj45%%
 
 >[!tip] Jak czytać zasięgi światłowodowe
 >Zasięg zależy od włókna: standardy **S** (850 nm) pracują na włóknach wielomodowych na odległość setek metrów, standardy **L/E** (1310/1550 nm) jednomodowe - na kilometry i dziesiątki kilometrów. Oba końce łącza muszą używać tego samego standardu.
@@ -106,7 +107,7 @@ Dane w Ethernecie przesyła się w **ramkach**. Najczęściej używany format to
 | **EtherType**                    | 2 B       | protokół przenoszony w polu danych (np. IPv4, IPv6, ARP).                            |
 | **dane** (*payload*)             | 46-1500 B | pakiet warstwy wyższej; krótsze dane uzupełnia się wypełnieniem (*padding*) do 46 B. |
 | **FCS** (*Frame Check Sequence*) | 4 B       | suma kontrolna [[CRC]] - odbiorca odrzuca ramkę, jeśli suma się nie zgadza.          |
-%% Rysunek do dodania: schemat ramki jako poziomy pasek z polami i rozmiarami; osobno zaznaczona część warstwy fizycznej (preambuła + SFD) i miejsce znacznika 802.1Q. %%
+%% schemat ramki jako poziomy pasek z polami i rozmiarami; osobno zaznaczona część warstwy fizycznej (preambuła + SFD) i miejsce znacznika 802.1Q. %%
 
 Rozmiar ramki liczy się **od adresu docelowego do FCS** (bez preambuły i SFD):
 - **minimum 64 B** (14 B nagłówka + 46 B danych + 4 B FCS),
@@ -196,9 +197,6 @@ Dla 1000BASE-T i szybszych standardów po skrętce autonegocjacja jest **obowią
 >Jeśli na jednym urządzeniu prędkość i duplex ustawiono **ręcznie**, a drugie działa w trybie automatycznym, druga strona nie dostaje informacji o trybie. Prędkość potrafi rozpoznać z samego sygnału, ale duplexu nie - przyjmuje wtedy **half duplex**. Powstaje **niedopasowanie trybu duplex** (*duplex mismatch*), np. 100 Mb/s full po jednej stronie i 100 Mb/s half po drugiej.
 >
 >Łącze działa, ale wolno i niestabilnie: strona half duplex widzi kolizje (w tym późne), a strona full duplex - uszkodzone ramki (błędy FCS). Zasada: **obie strony w trybie automatycznym albo obie ustawione ręcznie na te same wartości**.
- 
->[!tip] Łącze 100 Mb/s zamiast 1 Gb/s
->Jeśli urządzenia 1 Gb/s łączą się tylko z prędkością 100 Mb/s, najczęstszą przyczyną jest kabel: 1000BASE-T wymaga wszystkich czterech par, a 100BASE-TX - tylko dwóch. Przy uszkodzonej lub niepodłączonej parze (np. 4-5 lub 7-8) wiele urządzeń automatycznie obniża prędkość (*downshift*). Warto wtedy sprawdzić kabel testerem ([[Kable miedziane#Testowanie]]).
 
 %%
 Kontrola przepływu i PFC / Pause frames (802.3x / 802.1Qbb)
@@ -238,7 +236,7 @@ Sposoby podawania zasilania:
  
 W 1000BASE-T wszystkie pary przenoszą dane, więc zasilanie zawsze płynie razem z danymi. Urządzenia PD zgodne ze standardem przyjmują zasilanie w obu alternatywach.
  
-%% Rysunek do dodania: PSE - kabel - PD z zaznaczonymi parami dla alternatywy A, B i 4 par. Zdjęcie: iniektor PoE oraz etykieta przełącznika z budżetem mocy. %%
+%% Rysunek do dodania: PSE - kabel - PD z zaznaczonymi parami dla alternatywy A, B i 4 par. Zdjęcie: iniektor PoE oraz etykieta przełącznika z budżetem mocy. Dlaczego PoE nie interferuje z sygnałem przenoszącym dane. %%
 
 %%
 klasy mocy i LLDP negocjacja mocy (wzmianka)
