@@ -7,35 +7,37 @@ aliases:
   - Ramka Ethernet
 tags:
   - todo
-draft: true
+draft: false
 ---
-**Ethernet** to rodzina standardów przewodowych sieci lokalnych opisana w normie **IEEE 802.3**. Obejmuje [[Modele odniesienia|warstwę fizyczną i łącza danych]]: określa media transmisyjne (skrętka, światłowód), sposób przesyłania sygnału, budowę ramki i adresowanie urządzeń adresami [[adres MAC|MAC]]. Warstwę łącza danych dzieli się na dwie podwarstwy - [[LLC]] i MAC - a Ethernet definiuje podwarstwę MAC.
+**Ethernet** to rodzina standardów przewodowych sieci lokalnych opisana w normie **IEEE 802.3**. Obejmuje [[Modele odniesienia|warstwę fizyczną i łącza danych]]: określa parametry mediów transmisyjnych (skrętka, światłowód), sposób kodowania sygnału, budowę ramki i adresowanie urządzeń adresami [[adres MAC|MAC]]. 
+
+Warstwę łącza danych dzieli się na dwie podwarstwy - [[LLC]] i MAC - a Ethernet definiuje podwarstwę MAC.
 
 %%
 Wewnętrzne podwarstwy warstwy fizycznej (PCS, PMA, PMD, MII/GMII/XGMII)
 %%
 
-Pierwsze sieci Ethernet (lata 80.) używały wspólnego kabla koncentrycznego, do którego były podłączone wszystkie komputery. Później zastąpiły go skrętka i koncentratory (huby), a następnie przełączniki. Dzisiejszy Ethernet to niemal wyłącznie połączenia punkt-punkt między urządzeniem a przełącznikiem, w trybie full duplex.
+Pierwsze sieci Ethernet (lata 80.) używały wspólnego kabla koncentrycznego, do którego były podłączone wszystkie komputery ([[Rodzaje Topologii#Magistrala|topologia magistrali]]). Później zastąpiły go kable UTP RJ45 i koncentratory (huby), a następnie przełączniki.
 
 ## Nazewnictwo standardów
 ---
 Nazwy standardów mają postać **`prędkość` BASE - `medium`**, np. **1000BASE-T**:
- 
-| Część      | Znaczenie                                                                                                  | Przykład       |
-| ---------- | ---------------------------------------------------------------------------------------------------------- | -------------- |
-| liczba     | prędkość w Mb/s (lub w Gb/s z literą G)                                                                    | 100, 1000, 10G |
-| **BASE**   | transmisja w paśmie podstawowym ([[Transmisja w paśmie podstawowym]]) - medium przenosi tylko jeden sygnał | BASE           |
-| przyrostek | rodzaj medium i odmiana                                                                                    | T, TX, SX, LR  |
+
+| Część      | Znaczenie                                                                                                                            | Przykład       |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| liczba     | prędkość w Mb/s (lub w Gb/s z literą G)                                                                                              | 100, 1000, 10G |
+| **BASE**   | transmisja w paśmie podstawowym ([[Transmisja w paśmie podstawowym]]) -sygnał jest przesyłany bez modulacji na częstotliwości nośnej | BASE           |
+| przyrostek | rodzaj medium i odmiana                                                                                                              | T, TX, SX, LR  |
 
 Najważniejsze przyrostki:
  
-| Przyrostek | Medium                                                        |
-| ---------- | ------------------------------------------------------------- |
-| **T**, **TX** | skrętka (TX - odmiana 100 Mb/s korzystająca z dwóch par).  |
-| **FX**     | światłowód (100 Mb/s).                                        |
-| **S**      | *short* - krótka fala, 850 nm, światłowód wielomodowy.       |
-| **L**      | *long* - długa fala, 1310 nm, zwykle światłowód jednomodowy. |
-| **E**      | *extended* - 1550 nm, światłowód jednomodowy, duże odległości. |
+| Przyrostek    | Medium                                                         |
+| ------------- | -------------------------------------------------------------- |
+| **T**, **TX** | skrętka (TX - odmiana 100 Mb/s korzystająca z dwóch par).      |
+| **FX**        | światłowód (100 Mb/s).                                         |
+| **S**         | *short* - krótka fala, 850 nm, światłowód wielomodowy.         |
+| **L**         | *long* - długa fala, 1310 nm, zwykle światłowód jednomodowy.   |
+| **E**         | *extended* - 1550 nm, światłowód jednomodowy, duże odległości. |
  
 >[!info]- Pozostałe litery w nazwach
 >- **X** i **R** w nazwach światłowodowych (1000BASE-**X**, 10GBASE-S**R**) oznaczają sposób kodowania: X - 8b/10b, R - 64b/66b ([[Kodowanie liniowe]]).
@@ -43,30 +45,30 @@ Najważniejsze przyrostki:
 
 ## Standardy
 ---
-### Po skrętce
- 
-| Standard       | Norma IEEE | Przepustowość | Minimalna kategoria                      | Maks. długość kabla | Pary         |
-| -------------- | ---------- | ------------- | ---------------------------------------- | ------------------- | ------------ |
-| 10BASE-T       | 802.3i     | 10 Mb/s       | Cat 3                                    | 100 m               | 2 (1-2, 3-6) |
-| **100BASE-TX** | 802.3u     | 100 Mb/s      | Cat 5                                    | 100 m               | 2 (1-2, 3-6) |
-| **1000BASE-T** | 802.3ab    | 1 Gb/s        | Cat 5e                                   | 100 m               | 4            |
-| 2.5GBASE-T     | 802.3bz    | 2,5 Gb/s      | Cat 5e                                   | 100 m               | 4            |
-| 5GBASE-T       | 802.3bz    | 5 Gb/s        | Cat 6 (Cat 5e w sprzyjających warunkach) | 100 m               | 4            |
-| **10GBASE-T**  | 802.3an    | 10 Gb/s       | Cat 6A (Cat 6 do ok. 55 m)               | 100 m               | 4            |
-| 25G/40GBASE-T  | 802.3bq    | 25/40 Gb/s    | Cat 8                                    | 30 m                | 4            |
+### Kabel ethernet
+
+| Standard       | Norma IEEE | Przepustowość | Minimalna kategoria                    | Maks. długość kabla | Pary         |
+| -------------- | ---------- | ------------- | -------------------------------------- | ------------------- | ------------ |
+| 10BASE-T       | 802.3i     | 10 Mb/s       | Cat 3                                  | 100 m               | 2 (1-2, 3-6) |
+| **100BASE-TX** | 802.3u     | 100 Mb/s      | Cat 5                                  | 100 m               | 2 (1-2, 3-6) |
+| **1000BASE-T** | 802.3ab    | 1 Gb/s        | Cat 5e                                 | 100 m               | 4            |
+| 2.5GBASE-T     | 802.3bz    | 2,5 Gb/s      | Cat 5e                                 | 100 m               | 4            |
+| 5GBASE-T       | 802.3bz    | 5 Gb/s        | Cat 6 (Cat 5e w specjalnych warunkach) | 100 m               | 4            |
+| **10GBASE-T**  | 802.3an    | 10 Gb/s       | Cat 6A (Cat 6 do ok. 55 m)             | 100 m               | 4            |
+| 25G/40GBASE-T  | 802.3bq    | 25/40 Gb/s    | Cat 8                                  | 30 m                | 4            |
  
 Szczegóły kabli i kategorii opisano w [[Kable miedziane]], a ograniczenie 100 m (90 m okablowania stałego + 10 m kabli krosowych) w [[Okablowanie strukturalne#Długość okablowania poziomego]].
 
 >[!info] 2.5GBASE-T i 5GBASE-T
 >Standardy z 2016 r. (znane też jako *NBASE-T* lub *multi-gigabit*) powstały, bo punkty dostępowe Wi-Fi 5/6/7 potrzebują więcej niż 1 Gb/s, a wymiana istniejącego okablowania Cat 5e/Cat 6 na Cat 6A jest kosztowna. Pozwalają uzyskać 2,5 lub 5 Gb/s na już ułożonych kablach, na pełnej długości 100 m. Porty multi-gigabit zwykle obsługują też 100 Mb/s i 1 Gb/s.
  
-Większe przepustowości po skrętce wymagają wszystkich czterech par: w 1000BASE-T i szybszych każda para przesyła dane **jednocześnie w obu kierunkach** - urządzenie odejmuje od odbieranego sygnału echo własnego nadawania ([[Kasowanie echa]]).
+Większe przepustowości wymagają wykorzystania wszystkich czterech par, dotyczy to standardów 1000BASE-T i wyższych. W takim wypadku każda para przesyła dane jednocześnie w obu kierunkach (działa w trybie *full-duplex*) - taki tryb transmisji wymaga [[Kasowanie echa]]
  
 >[!info]- Kodowanie sygnału
 >Każdy standard inaczej zamienia bity na sygnał elektryczny ([[Kodowanie liniowe]]):
 >- 10BASE-T - kodowanie Manchester,
 >- 100BASE-TX - 4B5B + MLT-3 (trzy poziomy napięcia),
->- 1000BASE-T - PAM-5 (pięć poziomów),
+>- 1000BASE-T - PAM-5 (kodowanie pięcio poziomowe),
 >- 2.5G/5G/10GBASE-T - PAM-16 z kodowaniem 64b/66b.
 >
 >Więcej poziomów napięcia pozwala przesłać więcej bitów w jednym symbolu bez zwiększania częstotliwości - kosztem większej wrażliwości na zakłócenia, stąd wyższe wymagania wobec kabla.
@@ -75,7 +77,7 @@ Większe przepustowości po skrętce wymagają wszystkich czterech par: w 1000BA
 szybsze standardy: 25 Gb/s, 40 Gb/s, 100 Gb/s, 200/400 Gb/s — np. SFP28, QSFP+, QSFP28, DAC/AOC
 standardy data center (25GBASE-SR/LR, 40GBASE-SR4/LR4, 100GBASE-SR4/LR4) i kable bezpośrednie DAC/AOC
 %%
-### Po światłowodzie
+### Światłowód
  
 | Standard        | Przepustowość | Włókno                    | Długość fali | Zasięg                                 |
 | --------------- | ------------- | ------------------------- | ------------ | -------------------------------------- |
@@ -86,7 +88,7 @@ standardy data center (25GBASE-SR/LR, 40GBASE-SR4/LR4, 100GBASE-SR4/LR4) i kable
 | **10GBASE-LR**  | 10 Gb/s       | jednomodowe               | 1310 nm      | 10 km                                  |
 | 10GBASE-ER      | 10 Gb/s       | jednomodowe               | 1550 nm      | 40 km                                  |
  
-Światłowody stosuje się tam, gdzie skrętka nie wystarcza: na odległości powyżej 100 m (okablowanie pionowe, połączenia między budynkami), przy dużych prędkościach i w miejscach z silnymi zakłóceniami. Porty światłowodowe w przełącznikach to zwykle gniazda na wymienne moduły ([[Moduły SFP]]) - ten sam port może obsłużyć różne standardy zależnie od włożonego modułu. Rodzaje włókien i długości fal opisano w [[Transmisja światłowodowa]] i [[Kable światłowodowe]].
+Światłowody stosuje się tam, gdzie zwykły kabel UTP nie wystarcza: na odległości powyżej 100 m (okablowanie pionowe, połączenia między budynkami, miastami czy kontynentami), przy dużych prędkościach i w miejscach z silnymi zakłóceniami. Porty światłowodowe w przełącznikach to zwykle gniazda na wymienne moduły ([[Moduły SFP]]) - ten sam port może obsłużyć różne standardy zależnie od włożonego modułu. Rodzaje włókien i długości fal opisano w [[Transmisja światłowodowa]] i [[Kable światłowodowe]].
  
 %% Zdjęcie do dodania: moduły SFP/SFP+ (światłowodowy i miedziany RJ45) obok portów przełącznika. %%
 
@@ -106,8 +108,7 @@ Dane w Ethernecie przesyła się w **ramkach**. Najczęściej używany format to
 | **EtherType**                    | 2 B       | protokół przenoszony w polu danych (np. IPv4, IPv6, ARP).                            |
 | **dane** (*payload*)             | 46-1500 B | pakiet warstwy wyższej; krótsze dane uzupełnia się wypełnieniem (*padding*) do 46 B. |
 | **FCS** (*Frame Check Sequence*) | 4 B       | suma kontrolna [[CRC]] - odbiorca odrzuca ramkę, jeśli suma się nie zgadza.          |
-%% Rysunek do dodania: schemat ramki jako poziomy pasek z polami i rozmiarami; osobno zaznaczona część warstwy fizycznej (preambuła + SFD) i miejsce znacznika 802.1Q. %%
-
+![[ethernetFrame 1.svg]]
 Rozmiar ramki liczy się **od adresu docelowego do FCS** (bez preambuły i SFD):
 - **minimum 64 B** (14 B nagłówka + 46 B danych + 4 B FCS),
 - **maksimum 1518 B** (14 + 1500 + 4),
@@ -130,10 +131,6 @@ Maksymalny rozmiar pola danych - **1500 B** - to **MTU** Ethernetu, czyli najwi�
  
 >[!info]- Ile danych naprawdę przesyła łącze
 >Między kolejnymi ramkami musi wystąpić **przerwa międzyramkowa** (*Inter-Frame Gap*) - 12 B. Każda ramka zajmuje więc na łączu dodatkowo 7 + 1 (preambuła, SFD) + 14 (nagłówek) + 4 (FCS) + 12 (przerwa) = **38 B** ponad dane. Przy pełnych ramkach (1500 B danych) na samą zawartość przypada 1500 / 1538 ≈ **97,5%** prędkości łącza - łącze 1 Gb/s przenosi ok. 975 Mb/s danych warstwy wyższej.
-
-%%
-Ramki QinQ (802.1ad) / Baby Giants
-%%
 ## Half duplex i full duplex
 ---
 
@@ -176,9 +173,6 @@ Obszar sieci, w którym ramki mogą ze sobą kolidować, to **domena kolizyjna**
 >[!note] CSMA/CA
 >Sieci bezprzewodowe używają odmiany **CSMA/CA** (*Collision Avoidance* - unikanie kolizji): karta radiowa nie może nasłuchiwać podczas własnego nadawania, więc nie wykryje kolizji - zamiast tego stara się jej uniknąć, a odbiór ramki potwierdza odbiorca. Opisano ją w [[WLAN]].
 
-%%
-LLDP i CDP
-%%
 ## Autonegocjacja
 ---
 **Autonegocjacja** (*auto-negotiation*) pozwala dwóm połączonym urządzeniom samodzielnie uzgodnić parametry łącza. Po podłączeniu kabla urządzenia wymieniają serię impulsów (*Fast Link Pulses*) z listą obsługiwanych trybów i wybierają **najlepszy wspólny** - najpierw najwyższą prędkość, a przy tej samej prędkości full duplex przed half duplex.
@@ -257,7 +251,6 @@ klasy mocy i LLDP negocjacja mocy (wzmianka)
 - **„Full duplex 100 Mb/s to 200 Mb/s”** - to 100 Mb/s w każdą stronę, a nie jedno połączenie 200 Mb/s.
 - **Ręczne ustawienie prędkości i duplexu tylko po jednej stronie** - prowadzi do niedopasowania trybu duplex.
 - **CSMA/CD w sieciach z przełącznikami** - w trybie full duplex kolizje nie występują, a CSMA/CD nie jest używane.
-- **10GBASE-T na kablu Cat 6 na 100 m** - Cat 6 obsługuje 10 Gb/s tylko do ok. 55 m; na pełną długość potrzebny jest Cat 6A.
 - **Każde zasilanie przez skrętkę to PoE** - pasywne PoE nie wykrywa urządzenia i może je uszkodzić.
 - **Moc PSE jako moc urządzenia** - przełącznik PoE+ oddaje 30 W, ale urządzenie dostaje najwyżej 25,5 W.
  
