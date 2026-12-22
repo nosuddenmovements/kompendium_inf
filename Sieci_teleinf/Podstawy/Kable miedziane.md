@@ -179,11 +179,11 @@ Pary skrętki mogą też przesyłać zasilanie dla urządzeń, takich jak telefo
 
 ### Rodzaje kabli
  
-| Kabel                            | Budowa                                      | Zastosowanie                                                       |
-| -------------------------------- | ------------------------------------------- | ------------------------------------------------------------------ |
-| **prosty** (*straight-through*)  | ta sama sekwencja na obu końcach (np. B-B)  | standardowy kabel - łączy urządzenia różnego typu: komputer z przełącznikiem, router z przełącznikiem. |
-| **skrosowany** (*crossover*)     | T568A na jednym końcu, T568B na drugim      | dawniej do łączenia urządzeń tego samego typu: dwóch komputerów, dwóch przełączników. |
-| **konsolowy** (*rollover*)       | odwrócona kolejność: styk 1 ↔ 8, 2 ↔ 7 itd. | połączenie komputera z portem konsoli urządzenia sieciowego (np. Cisco) - nie służy do przesyłania danych w sieci. |
+| Kabel                           | Budowa                                      | Zastosowanie                                                                                                       |
+| ------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **prosty** (*straight-through*) | ta sama sekwencja na obu końcach (np. B-B)  | standardowy kabel - łączy urządzenia różnego typu: komputer z przełącznikiem, router z przełącznikiem.             |
+| **skrosowany** (*crossover*)    | T568A na jednym końcu, T568B na drugim      | dawniej do łączenia urządzeń tego samego typu: dwóch komputerów, dwóch przełączników.                              |
+| **konsolowy** (*rollover*)      | odwrócona kolejność: styk 1 ↔ 8, 2 ↔ 7 itd. | połączenie komputera z portem konsoli urządzenia sieciowego (np. Cisco) - nie służy do przesyłania danych w sieci. |
  
 Kabel skrosowany zamienia pary nadawcze z odbiorczymi - nadajnik jednego urządzenia łączy się z odbiornikiem drugiego. Dla 1000BASE-T pełny kabel skrosowany zamienia także pary niebieską i brązową.
  
