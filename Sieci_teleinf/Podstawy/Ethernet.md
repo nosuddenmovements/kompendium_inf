@@ -74,7 +74,9 @@ Większe przepustowości wymagają wykorzystania wszystkich czterech par, dotycz
 >Więcej poziomów napięcia pozwala przesłać więcej bitów w jednym symbolu bez zwiększania częstotliwości - kosztem większej wrażliwości na zakłócenia, stąd wyższe wymagania wobec kabla.
 
 %%
-szybsze standardy: 25 Gb/s, 40 Gb/s, 100 Gb/s, 200/400 Gb/s — np. SFP28, QSFP+, QSFP28, DAC/AOC
+szybsze standardy: 25 Gb/s, 40 Gb/s, 100 Gb/s, 200/400 Gb/
+pominąć standardy w światłowodach
+np. SFP28, QSFP+, QSFP28, DAC/AOC
 standardy data center (25GBASE-SR/LR, 40GBASE-SR4/LR4, 100GBASE-SR4/LR4) i kable bezpośrednie DAC/AOC
 %%
 ### Światłowód
@@ -90,7 +92,7 @@ standardy data center (25GBASE-SR/LR, 40GBASE-SR4/LR4, 100GBASE-SR4/LR4) i kable
  
 Światłowody stosuje się tam, gdzie zwykły kabel UTP nie wystarcza: na odległości powyżej 100 m (okablowanie pionowe, połączenia między budynkami, miastami czy kontynentami), przy dużych prędkościach i w miejscach z silnymi zakłóceniami. Porty światłowodowe w przełącznikach to zwykle gniazda na wymienne moduły ([[Moduły SFP]]) - ten sam port może obsłużyć różne standardy zależnie od włożonego modułu. Rodzaje włókien i długości fal opisano w [[Transmisja światłowodowa]] i [[Kable światłowodowe]].
  
-%% Zdjęcie do dodania: moduły SFP/SFP+ (światłowodowy i miedziany RJ45) obok portów przełącznika. %%
+%% usunięcie / przeniesienie informacji o światłowodach do "Kable światłowodowe" tu złączka miedziana sfp-eth-rj45%%
 
 >[!tip] Jak czytać zasięgi światłowodowe
 >Zasięg zależy od włókna: standardy **S** (850 nm) pracują na włóknach wielomodowych na odległość setek metrów, standardy **L/E** (1310/1550 nm) jednomodowe - na kilometry i dziesiątki kilometrów. Oba końce łącza muszą używać tego samego standardu.
@@ -190,9 +192,6 @@ Dla 1000BASE-T i szybszych standardów po skrętce autonegocjacja jest **obowią
 >Jeśli na jednym urządzeniu prędkość i duplex ustawiono **ręcznie**, a drugie działa w trybie automatycznym, druga strona nie dostaje informacji o trybie. Prędkość potrafi rozpoznać z samego sygnału, ale duplexu nie - przyjmuje wtedy **half duplex**. Powstaje **niedopasowanie trybu duplex** (*duplex mismatch*), np. 100 Mb/s full po jednej stronie i 100 Mb/s half po drugiej.
 >
 >Łącze działa, ale wolno i niestabilnie: strona half duplex widzi kolizje (w tym późne), a strona full duplex - uszkodzone ramki (błędy FCS). Zasada: **obie strony w trybie automatycznym albo obie ustawione ręcznie na te same wartości**.
- 
->[!tip] Łącze 100 Mb/s zamiast 1 Gb/s
->Jeśli urządzenia 1 Gb/s łączą się tylko z prędkością 100 Mb/s, najczęstszą przyczyną jest kabel: 1000BASE-T wymaga wszystkich czterech par, a 100BASE-TX - tylko dwóch. Przy uszkodzonej lub niepodłączonej parze (np. 4-5 lub 7-8) wiele urządzeń automatycznie obniża prędkość (*downshift*). Warto wtedy sprawdzić kabel testerem ([[Kable miedziane#Testowanie]]).
 
 %%
 Kontrola przepływu i PFC / Pause frames (802.3x / 802.1Qbb)
@@ -232,7 +231,7 @@ Sposoby podawania zasilania:
  
 W 1000BASE-T wszystkie pary przenoszą dane, więc zasilanie zawsze płynie razem z danymi. Urządzenia PD zgodne ze standardem przyjmują zasilanie w obu alternatywach.
  
-%% Rysunek do dodania: PSE - kabel - PD z zaznaczonymi parami dla alternatywy A, B i 4 par. Zdjęcie: iniektor PoE oraz etykieta przełącznika z budżetem mocy. %%
+%% Rysunek do dodania: PSE - kabel - PD z zaznaczonymi parami dla alternatywy A, B i 4 par. Zdjęcie: iniektor PoE oraz etykieta przełącznika z budżetem mocy. Dlaczego PoE nie interferuje z sygnałem przenoszącym dane. %%
 
 %%
 klasy mocy i LLDP negocjacja mocy (wzmianka)
