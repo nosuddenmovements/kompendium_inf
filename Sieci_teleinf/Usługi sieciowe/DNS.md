@@ -4,7 +4,7 @@ tags:
   - todo
 draft: false
 ---
-DNS (*Domain Name System*) to usługa sieciowa tłuamcząca nazwy mnemoniczne, słowne, zrozumiałe dla nas ludzi, na adresy IP hostów w sieci i odwrotnie. Urządzenia sieciowe korzystają ze znanej już adresacji IPv4 do identyfikacji usług czy innych urządzeń. Tak identyfikowane przez nie są też adresy stron internetowych, ale nie przez nazwy typu *store.steampowered.com* tylko przez adresy IP serwerów na których te strony są. Właśnie rolą DNS-a jest możliwość identyfikacji innych usług poprzez łatwe przez nas nazwy.
+DNS (*Domain Name System*) to usługa sieciowa tłuamacząca nazwy mnemoniczne, słowne, zrozumiałe dla nas ludzi, na adresy IP hostów w sieci i odwrotnie. Urządzenia sieciowe korzystają ze znanej już adresacji IPv4 do identyfikacji usług czy innych urządzeń. Tak identyfikowane przez nie są też adresy stron internetowych, ale nie przez nazwy typu *store.steampowered.com* tylko przez adresy IP serwerów na których te strony są. Właśnie rolą DNS-a jest możliwość identyfikacji innych usług poprzez łatwe przez nas nazwy.
 
 ## FQDN
 ---
@@ -14,17 +14,17 @@ DNS (*Domain Name System*) to usługa sieciowa tłuamcząca nazwy mnemoniczne, s
 ---
 #todo 
 
-| Typ rekordu | Opis |
-| ----------- | ---- |
-| A           |      |
-| AAAA        |      |
-| CNAME       |      |
-| MX          |      |
-| PTR         |      |
-| NS          |      |
-| SOA         |      |
-| SRV         |      |
-| TXT         |      |
+| Typ rekordu | Opis                               |
+| ----------- | ---------------------------------- |
+| A           | mapowanie nazw domenowych dla IPv4 |
+| AAAA        | mapowanie nazw domenowych dla IPv6 |
+| CNAME       |                                    |
+| MX          |                                    |
+| PTR         |                                    |
+| NS          |                                    |
+| SOA         |                                    |
+| SRV         |                                    |
+| TXT         |                                    |
 
 ## Komunikaty
 ---
