@@ -198,14 +198,14 @@ flowchart LR
 ---
 **Modem** (*modulator-demodulator*) zamienia sygnał cyfrowy na postać, którą można przesłać łączem dostępowym operatora, i z powrotem. Rodzaj modemu zależy od medium:
  
-| Urządzenie                | Medium                                 | Technika                                              |
-| ------------------------- | -------------------------------------- | ----------------------------------------------------- |
-| **modem DSL**             | miedziana para telefoniczna            | [[xDSL]] - ADSL, VDSL                                 |
-| **modem kablowy**         | kabel koncentryczny telewizji kablowej | [[DOCSIS]]                                            |
-| **ONT** (*Optical Network Terminal*) | światłowód                  | [[PON]] - GPON, XGS-PON; zamienia sygnał optyczny na elektryczny (Ethernet) |
-| **modem komórkowy**       | radio                                  | LTE, 5G                                               |
+| Urządzenie                           | Medium                                 | Technika                                                                    |
+| ------------------------------------ | -------------------------------------- | --------------------------------------------------------------------------- |
+| **modem DSL**                        | miedziana para telefoniczna            | [[xDSL]] - ADSL, VDSL                                                       |
+| **modem kablowy**                    | kabel koncentryczny telewizji kablowej | [[DOCSIS]]                                                                  |
+| **ONT** (*Optical Network Terminal*) | światłowód                             | [[PON]] - GPON, XGS-PON; zamienia sygnał optyczny na elektryczny (Ethernet) |
+| **modem komórkowy**                  | fale radiowe                           | LTE, 5G                                                                     |
  
-Modem często jest zintegrowany z routerem. Modem lub ONT od operatora można też przełączyć w **tryb mostu** (*bridge*) - przekazuje wtedy połączenie (i adres publiczny) do własnego routera klienta, nie pełniąc sam funkcji routera.
+Modem może być zintegrowany z routerem w niektórych konfiguracjach. Modem lub ONT od operatora można też przełączyć w **tryb mostu** (*bridge*) - przekazuje wtedy połączenie (i adres publiczny) do własnego routera klienta, nie pełniąc sam funkcji routera.
 
 ### ADSL
  
@@ -225,7 +225,10 @@ Mowa i dane nie przeszkadzają sobie, bo zajmują **różne pasma częstotliwoś
  
 >[!info]- Modulacja DMT
 >ADSL dzieli pasmo na **256 podnośnych** co 4,3125 kHz (modulacja DMT - *Discrete Multi-Tone*). Modem mierzy jakość każdej podnośnej i przydziela jej tyle bitów, ile pozwala poziom zakłóceń - słabe podnośne przenoszą mniej danych albo są wyłączane ([[Modulacja]]).
- 
+
+![ADSL podział pasma](ADSL_frequency_plan.svg)
+*Zakresy sygnału ADSL https://pl.wikipedia.org/wiki/Asymmetric_Digital_Subscriber_Line#/media/Plik:ADSL_frequency_plan.svg* 
+
 %% Rysunek do dodania: schemat podziału pasma ADSL (telefon / upstream / downstream) oraz schemat połączenia: telefon i modem - splitter - para miedziana - DSLAM w centrali. %%
 
 ## Zapora sieciowa

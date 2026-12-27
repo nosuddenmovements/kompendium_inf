@@ -36,7 +36,7 @@ Adres dzieli się na dwie połowy:
  
 Po pierwszych trzech bajtach można więc rozpoznać producenta karty sieciowej - służą do tego wyszukiwarki OUI (np. rejestr IEEE lub wbudowana baza w programie [[Wireshark]]).
 
-![adres MAC|400](https://upload.wikimedia.org/wikipedia/commons/9/94/MAC-48_Address.svg)
+![adres MAC|500](MAC48address.svg)
 
 *Budowa 48-bitowego adresu MAC: OUI, identyfikator interfejsu oraz bity I/G i U/L w pierwszym bajcie. Inductiveload, CC BY-SA 2.5, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MAC-48_Address.svg).*`
 ### Bity specjalne w pierwszym bajcie
