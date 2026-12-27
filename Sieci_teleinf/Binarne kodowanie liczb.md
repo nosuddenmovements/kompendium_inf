@@ -9,4 +9,6 @@ tags:
   - todo
 draft: true
 ---
-Serwis Edukacyjny Nauczycieli I-LO w Tarnowie - Zapis w systemie uzupełnień do 1 - U1 (Autor artykułu: mgr Jerzy Wałaszek) - https://eduinf.waw.pl/inf/alg/006_bin/0017.php
+## Źródła
+---
+- Serwis Edukacyjny Nauczycieli I-LO w Tarnowie - Zapis w systemie uzupełnień do 1 - U1 (Autor artykułu: mgr Jerzy Wałaszek) - https://eduinf.waw.pl/inf/alg/006_bin/0017.php

@@ -25,7 +25,7 @@ Wyświetla konfigurację interfejsów sieciowych. Zwalnia i aktualizuje dzierża
 `ping -n 4` - wysyła określoną liczbę pakietów echo (domyślnie 4)
 `ping -t` - uruchamia nieprzerwane pingowanie hosta, dopóki nie zostanie przerwane (klawisze `Ctrl + C`)
 `ping -l 1472` - ustawia rozmiar pakietu (w bajtach) wysyłanego do hosta (np. `-l 1472`)
-`ping -a` - ustawia rozmiar pakietu (w bajtach) wysyłanego do hosta (np. `-l 1472`)
+`ping -a` - 
 
 ---
 ## tracert
