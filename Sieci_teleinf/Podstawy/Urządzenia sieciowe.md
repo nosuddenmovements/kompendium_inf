@@ -20,22 +20,19 @@ Urządzenia sieciowe przesyłają dane między urządzeniami końcowymi (kompute
 ## Zestawienie
 ---
  
-| Urządzenie                  | Warstwa OSI | Na podstawie czego przekazuje dane                  | Domeny kolizyjne                | Domeny rozgłoszeniowe            |
-| --------------------------- | ----------- | --------------------------------------------------- | ------------------------------- | -------------------------------- |
-| **wzmacniak** (*repeater*)  | 1           | sygnał - regeneruje go i przesyła dalej             | nie dzieli                      | nie dzieli                       |
-| **koncentrator** (*hub*)    | 1           | sygnał - powtarza go na wszystkie porty             | nie dzieli - jedna wspólna      | nie dzieli                       |
-| **konwerter mediów**        | 1           | sygnał - zmienia rodzaj medium                      | nie dzieli                      | nie dzieli                       |
-| **most** (*bridge*)         | 2           | adres MAC                                           | **dzieli** - każdy port osobno  | nie dzieli                       |
-| **przełącznik** (*switch*)  | 2           | adres MAC (tablica adresów MAC)                     | **dzieli** - każdy port osobno  | nie dzieli (chyba że [[VLAN]])   |
-| **punkt dostępowy** (AP)    | 2           | adres MAC - łączy Wi-Fi z siecią przewodową         | -                               | nie dzieli                       |
-| **przełącznik warstwy 3**   | 2 i 3       | adres MAC, a między VLAN-ami - adres IP             | **dzieli** - każdy port osobno  | **dzieli** - każdy VLAN osobno   |
-| **router**                  | 3           | adres IP (tablica routingu)                         | **dzieli** - każdy interfejs osobno | **dzieli** - każdy interfejs osobno |
-| **zapora sieciowa**         | 3-7         | reguły: adresy, porty, stan połączenia, aplikacja   | dzieli                          | zwykle dzieli (jak router)       |
-| **modem**, **ONT**          | 1-2         | zamienia sygnał na postać właściwą dla łącza dostępowego | -                         | -                                |
-| **karta sieciowa**          | 1-2         | - (nadaje i odbiera ramki, przyjmuje te z własnym adresem MAC) | -                    | -                                |
- 
-%% Ikony do dodania obok nazw urządzeń w tabeli i przy nagłówkach (styl Cisco / draw.io) - masz już switch.png. %%
-
+| Urządzenie                                                        | Warstwa OSI | Na podstawie czego przekazuje dane                             | Domeny kolizyjne                    | Domeny rozgłoszeniowe               |
+| ----------------------------------------------------------------- | ----------- | -------------------------------------------------------------- | ----------------------------------- | ----------------------------------- |
+| **wzmacniak** (*repeater*)<br>![repeater\|100](repeater.svg)      | 1           | sygnał - regeneruje go i przesyła dalej                        | nie dzieli                          | nie dzieli                          |
+| **koncentrator** (*hub*)<br>![hub\|100](hub.svg)                  | 1           | sygnał - powtarza go na wszystkie porty                        | nie dzieli - jedna wspólna          | nie dzieli                          |
+| **konwerter mediów**                                              | 1           | sygnał - zmienia rodzaj medium                                 | nie dzieli                          | nie dzieli                          |
+| **most** (*bridge*)<br>![bridge\|100](bridge.svg)                 | 2           | adres MAC                                                      | **dzieli** - każdy port osobno      | nie dzieli                          |
+| **przełącznik** (*switch*)<br>![switch\|100](switch.svg)          | 2           | adres MAC (tablica adresów MAC)                                | **dzieli** - każdy port osobno      | nie dzieli (chyba że [[VLAN]])      |
+| **punkt dostępowy** (AP)<br>![access point\|100](accessPoint.svg) | 2           | adres MAC - łączy Wi-Fi z siecią przewodową                    | -                                   | nie dzieli                          |
+| **przełącznik warstwy 3**<br>![switchL3\|100](switchL3.svg)       | 2 i 3       | adres MAC, a między VLAN-ami - adres IP                        | **dzieli** - każdy port osobno      | **dzieli** - każdy VLAN osobno      |
+| **router**<br>![router\|100](router.svg)                          | 3           | adres IP (tablica routingu)                                    | **dzieli** - każdy interfejs osobno | **dzieli** - każdy interfejs osobno |
+| **zapora sieciowa**<br>![firewall\|50](firewall.svg)              | 3-7         | reguły: adresy, porty, stan połączenia, aplikacja              | dzieli                              | zwykle dzieli (jak router)          |
+| **modem**, **ONT**<br>![modem\|100](modem.svg)                    | 1-2         | zamienia sygnał na postać właściwą dla łącza dostępowego       | -                                   | -                                   |
+| **karta sieciowa**                                                | 1-2         | - (nadaje i odbiera ramki, przyjmuje te z własnym adresem MAC) | -                                   | -                                   |
 ## Domeny kolizyjne i rozgłoszeniowe
 ---
 - **Domena kolizyjna** - fragment sieci, w którym dwa urządzenia nadające jednocześnie powodują **kolizję**. Dotyczy trybu half duplex ([[Ethernet#CSMA/CD]]). Wspólną domenę tworzą np. wszystkie urządzenia podłączone do koncentratora. Przełącznik i router tworzą osobną domenę na każdym porcie, a w trybie full duplex kolizje w ogóle nie występują.
@@ -89,7 +86,9 @@ Koncentratory zostały wyparte przez przełączniki i dziś spotyka się je tylk
 >[!info]- Konwertery jednowłóknowe (WDM)
 >Konwertery na **jedno włókno** nadają i odbierają na różnych długościach fali (np. 1310 nm i 1550 nm). Dlatego kupuje się je w parach **A i B** - nadajnik jednego musi pasować do odbiornika drugiego. Dwa konwertery typu A nie nawiążą połączenia.
  
-%% Zdjęcia do dodania: koncentrator, konwerter mediów skrętka-światłowód (para A/B). %%
+![tp-link media converter](MC220L_Media_Converter.jpg)
+
+*MC220L Gigabit Ethernet Media Converter - https://www.tp-link.com/pl/business-networking/accessory/mc220l/v1/*
 ## Most
 ---
 **Most** (*bridge*) łączy dwa segmenty sieci w warstwie 2. Uczy się, w którym segmencie znajdują się adresy MAC, i przekazuje ramkę na drugą stronę tylko wtedy, gdy odbiorca jest po drugiej stronie - w ten sposób **dzieli domenę kolizyjną**, ale nie rozgłoszeniową.
@@ -100,6 +99,8 @@ Przełącznik to w praktyce **wieloportowy most** realizowany sprzętowo, dlateg
 ## Przełącznik
 ---
 **Przełącznik** (*switch*) łączy urządzenia w sieci lokalnej i przekazuje ramki **tylko na port, za którym jest odbiorca**. Decyzję podejmuje na podstawie **tablicy adresów MAC** (*MAC address table*, w urządzeniach Cisco - tablica CAM), w której zapisuje, pod którym portem jest który adres.
+
+
 ### Tablica adresów MAC
  
 Przełącznik buduje tablicę sam, obserwując ruch:
@@ -145,7 +146,8 @@ Pomiędzy nimi są przełączniki **„smart”** (*web-managed*) - z podstawowy
  
 Nie zastępuje routera na styku z Internetem - zwykle nie ma funkcji takich jak [[NAT i PAT|NAT]], VPN czy rozbudowana zapora i nie obsługuje łączy operatorskich innych niż Ethernet.
  
-%% Zdjęcie do dodania: przełącznik zarządzalny z portami SFP i oznaczeniem portów PoE %%
+![mikrotik CRS354-48P-4S+2Q+RM](mikrotik_CRS354-48P-4S+2Q+RM.png)
+*Mikrotik CRS354-48P-4S+2Q+RM - https://mikrotik.com/product/crs354_48p_4s_2q_rm*
 ## Router
 ---
 **Router** łączy **różne sieci** i przekazuje między nimi pakiety na podstawie **adresu IP odbiorcy** i **tablicy routingu** ([[Routing]]). Każdy interfejs routera należy do innej sieci i jest osobną domeną rozgłoszeniową - router nie przekazuje rozgłoszeń.
@@ -158,6 +160,8 @@ Przekazując pakiet, router:
  
 Routery pełnią zwykle także inne funkcje: [[NAT i PAT|NAT]], serwer [[DHCP]], zapora sieciowa, VPN. Trasy mogą być wpisane ręcznie (statyczne) lub poznawane od innych routerów protokołami routingu, np. [[OSPF]].
 
+![unifi udm-pro-max](udm-pro-max.png)
+*UniFi Dream Machine Pro Max - https://techspecs.ui.com/unifi/cloud-gateways/udm-pro-max?subcategory=all-cloud-gateways#marketing-images* 
 ## Domowy „router Wi-Fi”
 ---
 Urządzenie nazywane potocznie „routerem” w domu to w rzeczywistości **kilka urządzeń w jednej obudowie**:

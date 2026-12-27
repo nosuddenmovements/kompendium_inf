@@ -2,7 +2,7 @@
 title: WLAN
 tags:
   - todo
-draft: "true"
+draft: true
 ---
 absorbiton, reflection, diffraction, scattering
 parametry fal EM
@@ -26,7 +26,8 @@ CAPWAP: control tunel, data tunel
 DTLS
 tryby pracy AP
 FlexConnect
-# Sources
+
+## Źródła
 ---
 Wiki
 	https://pl.wikipedia.org/wiki/IEEE_802.11
