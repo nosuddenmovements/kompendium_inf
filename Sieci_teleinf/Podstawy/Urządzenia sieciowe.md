@@ -10,10 +10,12 @@ aliases:
   - Punkt dostępowy
   - Access point
   - Modem
+  - Domena kolizyjna
+  - Domena rozgłoszeniowa
 tags:
   - todo
   - level/beginner
-draft: false
+draft: true
 ---
 Urządzenia sieciowe przesyłają dane między urządzeniami końcowymi (komputerami, telefonami, serwerami). Różnią się przede wszystkim **warstwą modelu OSI**, w której działają, a więc tym, na podstawie czego decydują, gdzie wysłać dane: urządzenia warstwy 1 tylko powtarzają sygnał, urządzenia warstwy 2 kierują ramki według [[adres MAC|adresów MAC]], a urządzenia warstwy 3 - pakiety według adresów IP ([[Modele odniesienia]]).
  
