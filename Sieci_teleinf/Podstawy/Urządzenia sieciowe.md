@@ -264,3 +264,7 @@ Zapora może być **sprzętowa** (osobne urządzenie, funkcja routera) lub **pro
 - [[Routing]] - tablica routingu, trasy statyczne i dynamiczne
 - [[WLAN]] - sieci bezprzewodowe
 - [[PON]] - sieci światłowodowe operatorów
+
+## Źródła
+---
+- Ilustracje - Wikimedia Commons; odnośniki do strony producentów znajdują się pod każdą ilustracją.
