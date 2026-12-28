@@ -32,7 +32,7 @@ Pary znajdują się we wspólnej **powłoce** zewnętrznej. W kablach wyższych 
 
 ### Dlaczego przewody są skręcone
  
-Każda para przesyła sygnał **różnicowo** ([[Transmisja różnicowa]]): oba przewody niosą ten sam sygnał w przeciwnych fazach, a odbiornik odczytuje różnicę między nimi. Zakłócenie z zewnątrz działa na oba przewody pary prawie tak samo, więc przy odejmowaniu się znosi. Skręcenie sprawia, że oba przewody są na zmianę bliżej i dalej od źródła zakłóceń - zakłócenia rozkładają się na nie równo.
+Każda para przesyła sygnał **różnicowo** ([[Transmisja różnicowa]]]): oba przewody niosą ten sam sygnał w przeciwnych fazach, a odbiornik odczytuje różnicę między nimi. Zakłócenie z zewnątrz działa na oba przewody pary prawie tak samo, więc przy odejmowaniu się znosi. Skręcenie sprawia, że oba przewody są na zmianę bliżej i dalej od źródła zakłóceń - zakłócenia rozkładają się na nie równo.
  
 Skręt ogranicza też **przesłuch** - przenikanie sygnału z jednej pary do drugiej. Każda para ma inny skok skrętu (liczbę skrętów na metr), aby pary nie układały się względem siebie zawsze tak samo.
 

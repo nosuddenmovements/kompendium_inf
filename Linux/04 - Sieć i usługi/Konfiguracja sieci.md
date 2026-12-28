@@ -176,7 +176,7 @@ sudo ifdown enp0s8 && sudo ifup enp0s8
 | `ip neigh`             | `arp -a`                     |
 | `resolvectl flush-caches` | `ipconfig /flushdns`      |
  
-Więcej w [[Polecenia Windows]].
+Więcej w [[Polecenia windows]].
  
 ## Typowe błędy
 ---
