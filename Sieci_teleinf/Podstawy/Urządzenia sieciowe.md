@@ -102,26 +102,49 @@ Przełącznik to w praktyce **wieloportowy most** realizowany sprzętowo, dlateg
 ---
 **Przełącznik** (*switch*) łączy urządzenia w sieci lokalnej i przekazuje ramki **tylko na port, za którym jest odbiorca**. Decyzję podejmuje na podstawie **tablicy adresów MAC** (*MAC address table*, w urządzeniach Cisco - tablica CAM), w której zapisuje, pod którym portem jest który adres.
 
+### Tryby przekazywania ramek
 
+Przekazywanie ramek przez przełącznik może się odbywać w różnych trybach:
+- **cut-through** - najmniejsze opóźnienie, przesyła ramki bezzwłocznie w trakcie ich odbierania, nie zapewnia sprawdzania ich poprawności;
+- **store and forward** - największe opóźnienie, wysyła nadesłaną ramkę po odebraniu całej ramki, sprawdzeniu sumy kontrolnej i określeniu gdzie ma ją wysłać;
+- **fragment free** - rozwiązanie pośrednie, po odebraniu nagłówka ramki, sprawdza odbiorcę i rozpoczyna wysyłanie na odpowiedni port;
+- **przełączanie adaptacyjne** - na podstawie obciążenia wybierany jest jeden z powyższych wariantów.
 ### Tablica adresów MAC
- 
+
 Przełącznik buduje tablicę sam, obserwując ruch:
- 
-| Czynność                          | Kiedy                                                            | Co robi przełącznik                                         |
-| --------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------- |
-| **uczenie** (*learning*)          | przy każdej odebranej ramce                                      | zapisuje **adres źródłowy** ramki i port, na którym ją odebrał. |
-| **przekazywanie** (*forwarding*)  | adres docelowy jest w tablicy                                    | wysyła ramkę tylko na port przypisany do tego adresu.       |
-| **filtrowanie** (*filtering*)     | adres docelowy jest na tym samym porcie, z którego przyszła ramka | odrzuca ramkę - odbiorca już ją dostał.                    |
-| **zalewanie** (*flooding*)        | adres docelowy jest **nieznany**, rozgłoszeniowy lub grupowy     | wysyła ramkę na **wszystkie porty** oprócz tego, z którego przyszła. |
-| **starzenie** (*aging*)           | wpis nie był używany przez określony czas (zwykle 300 s)         | usuwa wpis z tablicy.                                       |
- 
+
+| Czynność                         | Kiedy                                                             | Co robi przełącznik                                                  |
+| -------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **uczenie** (*learning*)         | przy każdej odebranej ramce                                       | zapisuje **adres źródłowy** ramki i port, na którym ją odebrał.      |
+| **przekazywanie** (*forwarding*) | adres docelowy jest w tablicy                                     | wysyła ramkę tylko na port przypisany do tego adresu.                |
+| **filtrowanie** (*filtering*)    | adres docelowy jest na tym samym porcie, z którego przyszła ramka | odrzuca ramkę - odbiorca już ją dostał.                              |
+| **zalewanie** (*flooding*)       | adres docelowy jest **nieznany**, rozgłoszeniowy lub grupowy      | wysyła ramkę na **wszystkie porty** oprócz tego, z którego przyszła. |
+| **starzenie** (*aging*)          | wpis nie był używany przez określony czas (zwykle 300 s)          | usuwa wpis z tablicy.                                                |
+#### Jak przełącznik tworzy tablicę MAC
+```mermaid
+flowchart LR
+	PC1 --> Switch
+	Switch -.->|flooding| PC2
+	Switch -.->|flooding| PC3
+subgraph HR [nieznane adresy MAC]
+	PC2
+	PC3
+end
+```
+
+```mermaid
+flowchart LR
+PC2 --> Switch
+Switch --> PC1
+Switch --- PC3
+```
 Przykład - przełącznik z pustą tablicą, komputery A (port 1), B (port 2) i C (port 3):
  
-| Ramka                  | Uczenie       | Decyzja                                               |
-| ---------------------- | ------------- | ----------------------------------------------------- |
-| A → B                  | A = port 1    | B nieznany → zalewanie na porty 2, 3 i pozostałe.     |
-| B → A                  | B = port 2    | A znany → przekazanie tylko na port 1.                |
-| C → broadcast          | C = port 3    | rozgłoszenie → zalewanie na wszystkie porty oprócz 3. |
+| Ramka         | Uczenie    | Decyzja                                               |
+| ------------- | ---------- | ----------------------------------------------------- |
+| A → B         | A = port 1 | B nieznany → zalewanie na porty 2, 3 i pozostałe.     |
+| B → A         | B = port 2 | A znany → przekazanie tylko na port 1.                |
+| C → broadcast | C = port 3 | rozgłoszenie → zalewanie na wszystkie porty oprócz 3. |
  
 Tablica jest prowadzona osobno dla każdego VLAN-u ([[VLAN]]), a kilka portów połączonych w jedno łącze ([[LACP]]) występuje w niej jako jeden port logiczny. Połączenie przełączników w pętlę powoduje krążenie ramek rozgłoszeniowych bez końca - zapobiega temu [[STP]].
  
@@ -267,4 +290,5 @@ Zapora może być **sprzętowa** (osobne urządzenie, funkcja routera) lub **pro
 
 ## Źródła
 ---
+- Wikipedia - Przełącznik sieciowy: https://pl.wikipedia.org/wiki/Prze%C5%82%C4%85cznik_sieciowy
 - Ilustracje - Wikimedia Commons; odnośniki do strony producentów znajdują się pod każdą ilustracją.
