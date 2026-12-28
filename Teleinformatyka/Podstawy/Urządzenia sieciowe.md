@@ -15,7 +15,7 @@ aliases:
 tags:
   - todo
   - level/beginner
-draft: true
+draft: false
 ---
 Urządzenia sieciowe przesyłają dane między urządzeniami końcowymi (komputerami, telefonami, serwerami). Różnią się przede wszystkim **warstwą modelu OSI**, w której działają, a więc tym, na podstawie czego decydują, gdzie wysłać dane: urządzenia warstwy 1 tylko powtarzają sygnał, urządzenia warstwy 2 kierują ramki według [[adres MAC|adresów MAC]], a urządzenia warstwy 3 - pakiety według adresów IP ([[Modele odniesienia]]).
  
@@ -35,6 +35,7 @@ Urządzenia sieciowe przesyłają dane między urządzeniami końcowymi (kompute
 | **zapora sieciowa**<br>![firewall\|50](firewall.svg)              | 3-7         | reguły: adresy, porty, stan połączenia, aplikacja              | dzieli                              | zwykle dzieli (jak router)          |
 | **modem**, **ONT**<br>![modem\|100](modem.svg)                    | 1-2         | zamienia sygnał na postać właściwą dla łącza dostępowego       | -                                   | -                                   |
 | **karta sieciowa**                                                | 1-2         | - (nadaje i odbiera ramki, przyjmuje te z własnym adresem MAC) | -                                   | -                                   |
+
 ## Domeny kolizyjne i rozgłoszeniowe
 ---
 - **Domena kolizyjna** - fragment sieci, w którym dwa urządzenia nadające jednocześnie powodują **kolizję**. Dotyczy trybu half duplex ([[Ethernet#CSMA/CD]]). Wspólną domenę tworzą np. wszystkie urządzenia podłączone do koncentratora. Przełącznik i router tworzą osobną domenę na każdym porcie, a w trybie full duplex kolizje w ogóle nie występują.
@@ -91,6 +92,7 @@ Koncentratory zostały wyparte przez przełączniki i dziś spotyka się je tylk
 ![tp-link media converter](MC220L_Media_Converter.jpg)
 
 *MC220L Gigabit Ethernet Media Converter - https://www.tp-link.com/pl/business-networking/accessory/mc220l/v1/*
+
 ## Most
 ---
 **Most** (*bridge*) łączy dwa segmenty sieci w warstwie 2. Uczy się, w którym segmencie znajdują się adresy MAC, i przekazuje ramkę na drugą stronę tylko wtedy, gdy odbiorca jest po drugiej stronie - w ten sposób **dzieli domenę kolizyjną**, ale nie rozgłoszeniową.
@@ -98,17 +100,11 @@ Koncentratory zostały wyparte przez przełączniki i dziś spotyka się je tylk
 Przełącznik to w praktyce **wieloportowy most** realizowany sprzętowo, dlatego osobne mosty wyszły z użycia. Pojęcie przetrwało jako funkcja:
 - **most bezprzewodowy** - para urządzeń radiowych łącząca dwie sieci przewodowe, np. między budynkami,
 - **most programowy** - system operacyjny łączy kilka interfejsów w jeden segment (np. w routerze domowym albo przy maszynach wirtualnych).
+
 ## Przełącznik
 ---
 **Przełącznik** (*switch*) łączy urządzenia w sieci lokalnej i przekazuje ramki **tylko na port, za którym jest odbiorca**. Decyzję podejmuje na podstawie **tablicy adresów MAC** (*MAC address table*, w urządzeniach Cisco - tablica CAM), w której zapisuje, pod którym portem jest który adres.
 
-### Tryby przekazywania ramek
-
-Przekazywanie ramek przez przełącznik może się odbywać w różnych trybach:
-- **cut-through** - najmniejsze opóźnienie, przesyła ramki bezzwłocznie w trakcie ich odbierania, nie zapewnia sprawdzania ich poprawności;
-- **store and forward** - największe opóźnienie, wysyła nadesłaną ramkę po odebraniu całej ramki, sprawdzeniu sumy kontrolnej i określeniu gdzie ma ją wysłać;
-- **fragment free** - rozwiązanie pośrednie, po odebraniu nagłówka ramki, sprawdza odbiorcę i rozpoczyna wysyłanie na odpowiedni port;
-- **przełączanie adaptacyjne** - na podstawie obciążenia wybierany jest jeden z powyższych wariantów.
 ### Tablica adresów MAC
 
 Przełącznik buduje tablicę sam, obserwując ruch:
@@ -120,6 +116,7 @@ Przełącznik buduje tablicę sam, obserwując ruch:
 | **filtrowanie** (*filtering*)    | adres docelowy jest na tym samym porcie, z którego przyszła ramka | odrzuca ramkę - odbiorca już ją dostał.                              |
 | **zalewanie** (*flooding*)       | adres docelowy jest **nieznany**, rozgłoszeniowy lub grupowy      | wysyła ramkę na **wszystkie porty** oprócz tego, z którego przyszła. |
 | **starzenie** (*aging*)          | wpis nie był używany przez określony czas (zwykle 300 s)          | usuwa wpis z tablicy.                                                |
+
 #### Jak przełącznik tworzy tablicę MAC
 ```mermaid
 flowchart LR
@@ -147,10 +144,9 @@ Przykład - przełącznik z pustą tablicą, komputery A (port 1), B (port 2) i 
 | C → broadcast | C = port 3 | rozgłoszenie → zalewanie na wszystkie porty oprócz 3. |
  
 Tablica jest prowadzona osobno dla każdego VLAN-u ([[VLAN]]), a kilka portów połączonych w jedno łącze ([[LACP]]) występuje w niej jako jeden port logiczny. Połączenie przełączników w pętlę powoduje krążenie ramek rozgłoszeniowych bez końca - zapobiega temu [[STP]].
+
  
-%% Rysunek do dodania: przełącznik z czterema komputerami i tablicą MAC obok - trzy kroki z przykładu %%
- 
->[!info]- Metody przełączania
+>[!info] Metody przełączania
 >- **Store-and-forward** - przełącznik odbiera całą ramkę, sprawdza sumę kontrolną FCS i dopiero wtedy ją przekazuje. Uszkodzone ramki są odrzucane. Najczęściej stosowana metoda.
 >- **Cut-through** - przełącznik zaczyna przekazywać ramkę zaraz po odczytaniu adresu docelowego (pierwsze 6 bajtów). Mniejsze opóźnienie, ale uszkodzone ramki też są przekazywane.
 >- **Fragment-free** - kompromis: przełącznik czeka na pierwsze 64 bajty, bo w nich ujawniają się kolizje.
@@ -173,6 +169,7 @@ Nie zastępuje routera na styku z Internetem - zwykle nie ma funkcji takich jak 
  
 ![mikrotik CRS354-48P-4S+2Q+RM](mikrotik_CRS354-48P-4S+2Q+RM.png)
 *Mikrotik CRS354-48P-4S+2Q+RM - https://mikrotik.com/product/crs354_48p_4s_2q_rm*
+
 ## Router
 ---
 **Router** łączy **różne sieci** i przekazuje między nimi pakiety na podstawie **adresu IP odbiorcy** i **tablicy routingu** ([[Routing]]). Każdy interfejs routera należy do innej sieci i jest osobną domeną rozgłoszeniową - router nie przekazuje rozgłoszeń.
@@ -187,6 +184,33 @@ Routery pełnią zwykle także inne funkcje: [[NAT i PAT|NAT]], serwer [[DHCP]],
 
 ![unifi udm-pro-max](udm-pro-max.png)
 *UniFi Dream Machine Pro Max - https://techspecs.ui.com/unifi/cloud-gateways/udm-pro-max?subcategory=all-cloud-gateways#marketing-images* 
+
+## Punkt dostępowy
+---
+**Punkt dostępowy** (AP - *Access Point*) łączy urządzenia bezprzewodowe z siecią przewodową. Działa w warstwie 2 jak **most** między siecią Wi-Fi (IEEE 802.11) a Ethernetem (IEEE 802.3): ramki od klientów bezprzewodowych przekazuje do sieci przewodowej i odwrotnie. Klienci Wi-Fi trafiają do tej samej sieci IP co urządzenia przewodowe - punkt dostępowy **nie routuje** i zwykle nie przydziela adresów IP (robi to serwer [[DHCP]] w sieci).
+ 
+Zadania punktu dostępowego:
+- rozgłasza nazwę sieci (**SSID**) - jeden punkt może obsługiwać kilka sieci naraz, np. firmową i dla gości, a każdą z nich można przypisać do osobnego [[VLAN|VLAN-u]],
+- uwierzytelnia klientów i szyfruje transmisję radiową,
+- zarządza dostępem do kanału radiowego - wszyscy klienci jednego punktu dzielą jego przepustowość, więc im więcej aktywnych klientów, tym mniej przypada na każdego.
+ 
+Standardy, pasma, kanały, zabezpieczenia i sposób dostępu do medium (CSMA/CA) opisano w [[WLAN]].
+ 
+### Sposoby pracy
+ 
+| Rodzaj                                          | Opis                                                                                                                                       |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **samodzielny** (*standalone*)                  | każdy punkt konfiguruje się osobno. Wystarcza w domu i małej firmie.                                                                       |
+| **zarządzany centralnie**                       | konfiguracją wielu punktów zarządza **kontroler WLAN** (urządzenie, program na serwerze lub usługa w chmurze). Wszystkie punkty mają te same ustawienia, a klienci mogą przechodzić między nimi bez zrywania połączenia (*roaming*). |
+| **mesh**                                        | punkty łączą się ze sobą bezprzewodowo, a kabel do sieci ma tylko część z nich. Łatwiejszy montaż kosztem przepustowości punktów bez kabla. |
+| **most bezprzewodowy**                          | dwa punkty łączą radiowo dwie sieci przewodowe, np. w sąsiednich budynkach ([[#Most]]).                                                    |
+| **wzmacniacz sygnału** (*repeater*, *range extender*) | odbiera sieć Wi-Fi i nadaje ją dalej. Nie wymaga kabla, ale znacząco obniża przepustowość, bo ten sam sygnał jest przesyłany radiowo dwa razy. |
+ 
+>[!tip] Zasilanie i rozmieszczenie
+>Punkty dostępowe w firmach montuje się zwykle wysoko - na suficie lub ścianie - i zasila przez [[Ethernet#PoE|PoE]], dzięki czemu do każdego punktu wystarczy jeden kabel. Liczbę punktów dobiera się nie tylko do powierzchni, ale też do liczby jednocześnie podłączonych klientów, bo przepustowość punktu jest dzielona między nich.
+
+![U7-Pro-5|400](u7-pro-5.png) ![U7-Pro-6|400](u7-pro-6.png)
+*UniFi U7 Pro - https://techspecs.ui.com/unifi/wifi/u7-pro#marketing-images*
 ## Domowy „router Wi-Fi”
 ---
 Urządzenie nazywane potocznie „routerem” w domu to w rzeczywistości **kilka urządzeń w jednej obudowie**:
@@ -232,30 +256,6 @@ flowchart LR
  
 Modem może być zintegrowany z routerem w niektórych konfiguracjach. Modem lub ONT od operatora można też przełączyć w **tryb mostu** (*bridge*) - przekazuje wtedy połączenie (i adres publiczny) do własnego routera klienta, nie pełniąc sam funkcji routera.
 
-### ADSL
- 
-**ADSL** (*Asymmetric Digital Subscriber Line*) przesyła dane zwykłą parą telefoniczną, równocześnie z rozmowami telefonicznymi. Jest **asymetryczny** - prędkość pobierania jest wielokrotnie wyższa niż wysyłania (ADSL2+ - do ok. 24 Mb/s pobierania).
- 
-Mowa i dane nie przeszkadzają sobie, bo zajmują **różne pasma częstotliwości** ([[Multipleksacja z podziałem częstotliwości]]):
- 
-| Pasmo             | Zastosowanie                      |
-| ----------------- | --------------------------------- |
-| do ok. 4 kHz      | telefon (rozmowy)                 |
-| ok. 25-138 kHz    | wysyłanie danych (*upstream*)     |
-| ok. 138-1104 kHz  | pobieranie danych (*downstream*)  |
- 
-- **Splitter** (rozdzielacz) u abonenta oddziela pasmo telefonu od pasma danych; do każdego telefonu można też dołączyć **mikrofiltr**.
-- Po stronie operatora linie abonentów zakańcza **DSLAM** w centrali.
-- Prędkość silnie zależy od **odległości od centrali** - tłumienie pary miedzianej rośnie z długością i częstotliwością. Nowszy **VDSL2** używa szerszego pasma i osiąga ok. 100 Mb/s, ale tylko na krótkich odcinkach (kilkaset metrów).
- 
->[!info]- Modulacja DMT
->ADSL dzieli pasmo na **256 podnośnych** co 4,3125 kHz (modulacja DMT - *Discrete Multi-Tone*). Modem mierzy jakość każdej podnośnej i przydziela jej tyle bitów, ile pozwala poziom zakłóceń - słabe podnośne przenoszą mniej danych albo są wyłączane ([[Modulacja]]).
-
-![ADSL podział pasma](ADSL_frequency_plan.svg)
-*Zakresy sygnału ADSL https://pl.wikipedia.org/wiki/Asymmetric_Digital_Subscriber_Line#/media/Plik:ADSL_frequency_plan.svg* 
-
-%% Rysunek do dodania: schemat podziału pasma ADSL (telefon / upstream / downstream) oraz schemat połączenia: telefon i modem - splitter - para miedziana - DSLAM w centrali. %%
-
 ## Zapora sieciowa
 ---
 **Zapora sieciowa** (*firewall*) przepuszcza lub blokuje ruch zgodnie z **regułami** - np. na podstawie adresów IP, portów ([[Porty TCP i UDP]]), stanu połączenia czy rozpoznanej aplikacji. Zwykle stoi na styku sieci lokalnej z Internetem, a w większych sieciach także między strefami (np. **DMZ** - strefa z serwerami dostępnymi z zewnątrz).
@@ -277,7 +277,7 @@ Zapora może być **sprzętowa** (osobne urządzenie, funkcja routera) lub **pro
 - **Domowy router to tylko router** - to router, przełącznik, punkt dostępowy i serwer DHCP w jednym.
 - **Modem to router** - modem tylko zamienia sygnał dla łącza operatora; routerem jest dopiero urządzenie, które łączy sieci.
 - **Przełącznik warstwy 3 zastępuje każdy router** - routuje między VLAN-ami, ale zwykle nie ma NAT-u ani łączy operatorskich.
- 
+
 ## Zobacz też
 ---
 - [[Ethernet]] - standardy, ramka, CSMA/CD, PoE
@@ -291,4 +291,4 @@ Zapora może być **sprzętowa** (osobne urządzenie, funkcja routera) lub **pro
 ## Źródła
 ---
 - Wikipedia - Przełącznik sieciowy: https://pl.wikipedia.org/wiki/Prze%C5%82%C4%85cznik_sieciowy
-- Ilustracje - Wikimedia Commons; odnośniki do strony producentów znajdują się pod każdą ilustracją.
+- Ilustracje - TP-Link, MikroTik, Ubiquiti; odnośniki do strony producentów znajdują się pod każdą ilustracją.

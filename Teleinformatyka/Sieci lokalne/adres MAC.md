@@ -121,7 +121,7 @@ Adresy IP pozostają te same od nadawcy do odbiorcy, a adresy MAC opisują tylko
 ## Gdzie używa się adresu MAC
 ---
 - **Ramki Ethernet i Wi-Fi** - pola adresu docelowego i źródłowego ([[Ethernet#Budowa ramki]]).
-- **Przełączniki** - uczą się, pod którym portem jest który adres, i budują **tablicę adresów MAC**; na tej podstawie przekazują ramki tylko na właściwy port ([[Urządzenia sieciowe#Switch]]). Tablica jest prowadzona **osobno dla każdego VLAN-u** - przełącznik szuka adresu tylko w obrębie VLAN-u, z którego przyszła ramka ([[VLAN]]). Kilka portów połączonych w jedno łącze ([[LACP]]) widnieje w tablicy jako **jeden port logiczny**.
+- **Przełączniki** - uczą się, pod którym portem jest który adres, i budują **tablicę adresów MAC**; na tej podstawie przekazują ramki tylko na właściwy port ([[Urządzenia sieciowe#Przełącznik]]). Tablica jest prowadzona **osobno dla każdego VLAN-u** - przełącznik szuka adresu tylko w obrębie VLAN-u, z którego przyszła ramka ([[VLAN]]). Kilka portów połączonych w jedno łącze ([[LACP]]) widnieje w tablicy jako **jeden port logiczny**.
 - **[[DHCP]]** - serwer rozpoznaje klienta po adresie MAC, co pozwala na **rezerwację** stałego adresu IP dla urządzenia.
 - **[[IPv6]]** - w starszym sposobie autokonfiguracji (SLAAC z EUI-64) identyfikator interfejsu powstawał z adresu MAC.
 - **Filtrowanie** - punkty dostępowe i przełączniki mogą wpuszczać tylko wybrane adresy MAC (patrz niżej - słabe zabezpieczenie).
@@ -172,7 +172,7 @@ Adres fabryczny (**BIA** - *Burned-In Address*) jest zapisany w pamięci karty s
 ---
 - [[Ethernet]] - budowa ramki
 - [[ARP]] - ustalanie adresu MAC na podstawie adresu IPv4
-- [[Urządzenia sieciowe#Switch]] - tablica adresów MAC
+- [[Urządzenia sieciowe#Przełącznik]] - tablica adresów MAC
 - [[DHCP]] - rezerwacje adresów IP po MAC
 - [[IPv6]] - EUI-64, NDP
 ## Źródła

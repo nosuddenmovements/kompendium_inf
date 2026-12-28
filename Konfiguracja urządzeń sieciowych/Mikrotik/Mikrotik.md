@@ -1,5 +1,5 @@
 ---
-title: Wprowadzienie - Mikrotik
+title: Mikrotik
 aliases:
   - Mikrotik
 tags:

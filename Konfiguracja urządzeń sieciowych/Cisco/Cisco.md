@@ -1,5 +1,5 @@
 ---
-title: Wprowadzenie - Cisco
+title: Cisco
 aliases:
   - Cisco
 tags:
