@@ -137,8 +137,6 @@ Ruch w obu kierunkach przechodzi wtedy przez komputer atakującego, który może
 
 ![arp_spoofing](arp_spoofing.svg)
 
-%% Grafika arp_spoofing.svg %%
-
 Atak można rozpoznać po tym, że w tablicy ARP brama domyślna i inny host mają **ten sam adres MAC**.
 
 Sposoby ochrony:

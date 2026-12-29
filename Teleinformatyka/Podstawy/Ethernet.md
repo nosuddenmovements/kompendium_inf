@@ -17,7 +17,7 @@ Warstwę łącza danych dzieli się na dwie podwarstwy - [[LLC]] i MAC - a Ether
 Wewnętrzne podwarstwy warstwy fizycznej (PCS, PMA, PMD, MII/GMII/XGMII)
 %%
 
-Pierwsze sieci Ethernet (lata 80.) używały wspólnego kabla koncentrycznego, do którego były podłączone wszystkie komputery ([[Rodzaje Topologii#Magistrala|topologia magistrali]]). Później zastąpiły go kable UTP RJ45 i koncentratory (huby), a następnie przełączniki.
+Pierwsze sieci Ethernet (lata 80.) używały wspólnego kabla koncentrycznego, do którego były podłączone wszystkie komputery ([[Topologie sieci#Magistrala|topologia magistrali]]). Później zastąpiły go kable UTP RJ45 i koncentratory (huby), a następnie przełączniki.
 
 ## Nazewnictwo standardów
 ---

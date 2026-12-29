@@ -159,7 +159,7 @@ Adresy sieciowe zapisuje się w trzech systemach liczbowych:
  
 ## Topologie
 ---
-**Topologia** to układ połączeń między urządzeniami. **Fizyczna** opisuje, jak biegną kable i gdzie stoją urządzenia, a **logiczna** - jak faktycznie płyną dane. Współczesne sieci lokalne mają zwykle topologię **gwiazdy** (lub gwiazdy rozszerzonej): każde urządzenie jest połączone kablem z przełącznikiem. Pozostałe topologie opisano w [[Rodzaje Topologii]].
+**Topologia** to układ połączeń między urządzeniami. **Fizyczna** opisuje, jak biegną kable i gdzie stoją urządzenia, a **logiczna** - jak faktycznie płyną dane. Współczesne sieci lokalne mają zwykle topologię **gwiazdy** (lub gwiazdy rozszerzonej): każde urządzenie jest połączone kablem z przełącznikiem. Pozostałe topologie opisano w [[Topologie sieci]].
  
 ## Najważniejsze skróty
 ---
