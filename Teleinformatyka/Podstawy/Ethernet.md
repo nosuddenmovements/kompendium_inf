@@ -7,6 +7,7 @@ aliases:
   - Ramka Ethernet
 tags:
   - todo
+  - level/beginner
 draft: false
 ---
 **Ethernet** to rodzina standardów przewodowych sieci lokalnych opisana w normie **IEEE 802.3**. Obejmuje [[Modele odniesienia|warstwę fizyczną i łącza danych]]: określa parametry mediów transmisyjnych (skrętka, światłowód), sposób kodowania sygnału, budowę ramki i adresowanie urządzeń adresami [[adres MAC|MAC]]. 
