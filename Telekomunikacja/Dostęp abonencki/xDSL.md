@@ -23,4 +23,4 @@ Mowa i dane nie przeszkadzają sobie, bo zajmują **różne pasma częstotliwoś
 ![ADSL podział pasma](ADSL_frequency_plan.svg)
 *Zakresy sygnału ADSL https://pl.wikipedia.org/wiki/Asymmetric_Digital_Subscriber_Line#/media/Plik:ADSL_frequency_plan.svg* 
 
-%% Rysunek do dodania: schemat podziału pasma ADSL (telefon / upstream / downstream) oraz schemat połączenia: telefon i modem - splitter - para miedziana - DSLAM w centrali. %%
+%%ADSL roboczo przeniesione z notatki o urządzeniach sieciowych%%
