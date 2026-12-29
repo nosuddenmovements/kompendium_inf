@@ -196,7 +196,7 @@ Nie wszystkie systemy obsługują każdy sposób - np. Android nie obsługuje st
 **DAD** (*Duplicate Address Detection*) - zanim host zacznie używać nowego adresu, wysyła komunikat NS z pytaniem o ten adres. Jeśli ktoś odpowie, adres jest zajęty i nie zostanie użyty.
  
 >[!warning] Nie blokuj ICMPv6
->W IPv4 blokowanie ICMP na zaporze najwyżej psuje `ping`. W IPv6 przez ICMPv6 działają NDP, autokonfiguracja i wykrywanie MTU ścieżki - zablokowanie całego ICMPv6 uniemożliwia działanie sieci.
+>W IPv4 zablokowanie ICMP psuje `ping`, `tracert` i wykrywanie MTU ścieżki (zobacz [[ICMP#Wykrywanie MTU ścieżki - PMTUD]]), ale sieć nadal działa. W IPv6 przez ICMPv6 działają też NDP i autokonfiguracja - zablokowanie całego ICMPv6 uniemożliwia działanie sieci.
  
 >[!attention] Fałszywe komunikaty RA
 >Komunikaty NDP nie są uwierzytelniane - każde urządzenie w sieci lokalnej może wysłać komunikat RA i podać się za router. Hosty przyjmą wtedy fałszywy prefiks lub bramę, a ruch może trafić do atakującego. Zdarza się to też przypadkiem, np. gdy komputer z włączonym udostępnianiem połączenia zaczyna rozsyłać RA. Ochroną jest funkcja przełączników **RA Guard**, która przepuszcza komunikaty RA tylko z portów prowadzących do prawdziwych routerów - podobnie jak DHCP snooping chroni przed fałszywym serwerem [[DHCP]] w IPv4.
