@@ -2,9 +2,11 @@
 title: IPv6
 aliases:
   - Adresacja IPv6
+  - NDP
+  - SLAAC
 tags:
   - ipv6
-  - level/intermediate
+  - level/beginner
 draft: false
 ---
 %%
@@ -29,7 +31,7 @@ Adres IPv6 zapisuje się w systemie **szesnastkowym** (cyfry 0-9 i litery a-f; j
  
 ### Skracanie
  
-Pełny zapis jest długi, dlatego stosuje się dwie zasady skracania:
+Pełny zapis jest długi, dlatego stosuje się dwie metody skracania:
  
 1. **Zera wiodące w grupie można pominąć** - `0db8` → `db8`, `0042` → `42`, `0000` → `0`. Pomija się tylko zera **na początku** grupy: `ff00` zostaje bez zmian.
 2. **Jeden ciąg kolejnych grup zerowych można zastąpić `::`** - i to tylko **raz** w adresie. Gdyby `::` wystąpiło dwa razy, nie dałoby się ustalić, ile grup zer kryje się pod każdym z nich.
@@ -151,7 +153,7 @@ Adres MAC ma 48 bitów, a identyfikator interfejsu - 64. EUI-64 uzupełnia braku
 >3. Identyfikator: `021a:2bff:fe3c:4d5e`
 >4. Adres link-local: `fe80::21a:2bff:fe3c:4d5e`
  
-Identyfikator EUI-64 jest stały i zawiera adres MAC, więc urządzenie można rozpoznać w każdej sieci, z którą się łączy - na przykład śledzić, gdzie bywa laptop. Z tego powodu systemy operacyjne domyślnie używają identyfikatorów losowych (zobacz niżej). EUI-64 spotyka się głównie na routerach, przełącznikach i części serwerów Linux.
+Identyfikator EUI-64 jest stały i zawiera adres MAC, więc urządzenie można rozpoznać w każdej sieci, z którą się łączy - na przykład śledzić, gdzie bywa laptop. Z tego powodu systemy operacyjne domyślnie używają identyfikatorów losowych (zobacz niżej). EUI-64 spotyka się głównie na routerach, przełącznikach i części serwerów.
  
 ### Adresy stabilne i tymczasowe
  
@@ -195,7 +197,7 @@ Nie wszystkie systemy obsługują każdy sposób - np. Android nie obsługuje st
  
 **DAD** (*Duplicate Address Detection*) - zanim host zacznie używać nowego adresu, wysyła komunikat NS z pytaniem o ten adres. Jeśli ktoś odpowie, adres jest zajęty i nie zostanie użyty.
  
->[!warning] Nie blokuj ICMPv6
+>[!warning] Blokada ICMPv6
 >W IPv4 zablokowanie ICMP psuje `ping`, `tracert` i wykrywanie MTU ścieżki (zobacz [[ICMP#Wykrywanie MTU ścieżki - PMTUD]]), ale sieć nadal działa. W IPv6 przez ICMPv6 działają też NDP i autokonfiguracja - zablokowanie całego ICMPv6 uniemożliwia działanie sieci.
  
 >[!attention] Fałszywe komunikaty RA
@@ -227,9 +229,7 @@ Routery IPv6 **nie fragmentują** pakietów. Gdy pakiet jest za duży dla kolejn
 - **trasa domyślna** to `::/0` (odpowiednik `0.0.0.0/0`),
 - **następnym skokiem** (*next hop*) jest zwykle adres **link-local** sąsiedniego routera, a nie jego adres globalny,
 - protokoły routingu mają osobne wersje dla IPv6: RIPng, [[OSPF|OSPFv3]], EIGRP dla IPv6 oraz rozszerzenie BGP (MP-BGP).
- 
-Na części urządzeń (np. routerach Cisco i Linuksie pełniącym rolę routera) przekazywanie pakietów IPv6 jest domyślnie wyłączone i trzeba je włączyć osobno.
- 
+
 ## IPv4 a IPv6
 ---
  

@@ -220,9 +220,6 @@ W IPv4 ICMP jest protokołem pomocniczym, a w IPv6 przejął zadania kilku osobn
 | członkostwo w grupach multicast      | osobny protokół [[IGMP]]             | MLD - część ICMPv6                                                   |
 | suma kontrolna obejmuje              | tylko komunikat ICMP                 | komunikat i adresy IP, bo nagłówek IPv6 nie ma własnej sumy          |
 | skutek zablokowania całego protokołu | nie działa `ping`, `tracert` i PMTUD | nie działa komunikacja w sieci lokalnej                              |
- 
->[!info] IGMP to nie ICMP
->**IGMP** (*Internet Group Management Protocol*) ma podobny skrót, ale inne zadanie: hosty IPv4 zgłaszają nim routerowi, do których grup [[IPv4#Rodzaje transmisji|multicast]] należą, np. przy odbieraniu telewizji IP. Nie zgłasza błędów i nie służy do diagnostyki.
 
 ## ICMP na zaporze
 ---
