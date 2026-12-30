@@ -52,13 +52,12 @@ Kolejne wersje standardu oznacza się literami. Od 802.11n używa się też pros
 
 Standardy są zgodne wstecz w obrębie tego samego pasma: starszy laptop 802.11g połączy się z nowym punktem dostępowym na 2,4 GHz, ale z własną, niższą prędkością. Nie zobaczy natomiast sieci nadawanej tylko na 5 GHz.
 
->[!warning] Prędkość z pudełka a rzeczywista
->Wartości w tabeli to teoretyczne maksimum dla najszerszego kanału i 8 anten od 802.11ac, 4 w 802.11n, 1 w starszych. Telefon ma zwykle 2 anteny. Do tego wszyscy klienci dzielą jeden kanał, transmisja jest half duplex, a część czasu zajmują potwierdzenia i przerwy. W praktyce uzyskuje się mniej więcej połowę prędkości, którą pokazuje system.
-
+>[!warning] Prędkość maksymalna jest teoretyczna
+>Wartości w tabeli to teoretyczne maksimum dla najszerszego kanału i 8 anten od 802.11ac, 4 w 802.11n, 1 w starszych. Do tego wszyscy klienci dzielą jeden kanał, transmisja jest half duplex, a część czasu zajmują potwierdzenia i przerwy. W praktyce uzyskuje się mniej więcej połowę prędkości, którą pokazuje system.
 
 >[!info]- Skąd bierze się wzrost prędkości
 >- **Szerszy kanał** - więcej danych w tym samym czasie.
->- **"Gęstsza" [[Modulacje|modulacja]]** - więcej bitów w jednym symbolu: 64-QAM w 802.11n, 1024-QAM w Wi-Fi 6, 4096-QAM w Wi-Fi 7. Wymaga coraz lepszego sygnału, więc działa tylko blisko AP.
+>- **Gęstsza [[Modulacje|modulacja]]** - więcej bitów w jednym symbolu: 64-QAM w 802.11n, 1024-QAM w Wi-Fi 6, 4096-QAM w Wi-Fi 7. Wymaga coraz lepszego sygnału, więc działa tylko blisko AP.
 >- **MIMO** - kilka anten wysyła jednocześnie różne strumienie danych.
 >- **MU-MIMO** (od Wi-Fi 5) - strumienie mogą trafiać w tym samym czasie do różnych klientów.
 >- **OFDMA** (od Wi-Fi 6) - kanał dzieli się na mniejsze części dla kilku klientów naraz. Pomaga tam, gdzie wiele urządzeń przesyła małe porcje danych.
