@@ -9,11 +9,11 @@ aliases:
   - okna transmisyjne
   - dyspersja
 tags:
-  - todo
   - level/intermediate
-draft: true
+  - todo
+draft: false
 ---
-%% Do uzupełnienia: mikropęknięcia (wytrzymałość mechaniczna włókna w "Łączenie światłowodów"); %%
+%% Do uzupełnienia: mikropęknięcia (wytrzymałość mechaniczna włókna w "Łączenie światłowodów"), grafiki; %%
 
 **Transmisja światłowodowa** polega na przesyłaniu informacji za pomocą modulowanej fali świetlnej prowadzonej we włóknie szklanym. Źródłem fali jest laser półprzewodnikowy lub dioda elektroluminescencyjna (LED), a wykorzystywane długości fali leżą w podczerwieni, niewidzialnej dla ludzkiego oka. W jednym włóknie można jednocześnie przesyłać wiele fal o różnych długościach ([[WDM]]). Mała tłumienność włókna i bardzo duża częstotliwość fali nośnej (ok. 193 THz dla fali 1550 nm) umożliwiają transmisję o dużej przepływności na duże odległości. Włókno jest dielektrykiem, dlatego na sygnał nie oddziałują [[Zakłócenia elektromagnetyczne|zakłócenia elektromagnetyczne]].
 
@@ -51,6 +51,10 @@ $$n_1 \sin\alpha = n_2 \sin\beta$$
 
 - $n_1$, $n_2$ - współczynniki załamania rdzenia i płaszcza,
 - $\alpha$, $\beta$ - kąt padania i kąt załamania, mierzone od normalnej, czyli prostej **prostopadłej** do granicy ośrodków.
+
+Kąt padania, dla którego kąt załamania wynosi 90°, nazywa się kątem granicznym: 
+
+$$\sin\alpha_{gr} = \frac{n_2}{n_1}$$
 
 Możliwe są trzy przypadki:
 
@@ -135,7 +139,7 @@ Zapis **9/125** lub **50/125** na kablu oznacza średnicę rdzenia i płaszcza w
 Pierwsze włókna wielomodowe były skokowe. Dziś w sieciach stosuje się gradientowe, a profil skokowy spotyka się m.in. w światłowodach plastikowych (POF). Standardowe włókna jednomodowe również mają profil skokowy, ale przy jednym prowadzonym modzie nie powoduje to dyspersji modowej.
 
 ![[optical_fiber_types.svg]]
-
+*Rysunek uproszczony - przedstawione powyżej przekroje światłowodów nie zachowują rzeczywistej skali*
 ## Okna transmisyjne
 ---
 **Okno transmisyjne** to zakres długości fali, w którym włókno ma małe straty i dla którego istnieją odpowiednie nadajniki i odbiorniki. Wszystkie okna leżą w **podczerwieni**, niewidocznej dla oka ([[Fale elektromagnetyczne]]).
@@ -215,7 +219,7 @@ $$A = 10 \cdot \log_{10}\frac{P_{we}}{P_{wy}} \quad [\text{dB}]$$
 
 - $P_{we}$, $P_{wy}$ - moc na wejściu i na wyjściu odcinka, w tych samych jednostkach liniowych (np. mW).
 
-Moc podaje się często jako **poziom mocy** $P$ w dBm, czyli odniesiony do 1 mW: $P = 10 \cdot \log_{10}(P / 1\ \text{mW})$. Tłumienie jest wtedy różnicą poziomów:
+Moc podaje się często jako **poziom mocy** $P$ w dBm, czyli odniesiony do 1 mW: $p = 10 \cdot \log_{10}(P / 1\ \text{mW})$. Tłumienie jest wtedy różnicą poziomów:
 
 $$A = p_{we} - p_{wy} \quad [\text{dB}]$$
 
@@ -253,7 +257,7 @@ Gdy poszerzone impulsy zaczynają się nakładać (**interferencja międzysymbol
 
 $$\Delta t = \frac{L \cdot n_1}{c} \cdot \frac{n_1 - n_2}{n_2}$$
  
-Dyspersję modową ogranicza się, stosując włókna gradientowe. We włóknach jednomodowych nie występuje. Parametrem włókna wielomodowego jest **pasmo** podawane w MHz×km, np. 200 MHz×km dla OM1 i 2000 MHz×km dla OM3 przy 850 nm. Klasy włókien opisano w [[Kable światłowodowe]].
+Dyspersję modową ogranicza się, stosując włókna gradientowe. We włóknach jednomodowych nie występuje. Parametrem włókna wielomodowego jest **pasmo** podawane w MHz·km, np. 200 MHz·km dla OM1 i 2000 MHz·km dla OM3 przy 850 nm. Klasy włókien opisano w [[Kable światłowodowe]].
 
 >[!example]- Dyspersja modowa w liczbach
 >Włókno skokowe, $L$ = 1 km, $n_1$ = 1,48, $n_2$ = 1,46:
@@ -266,7 +270,7 @@ Dyspersję modową ogranicza się, stosując włókna gradientowe. We włóknach
 
 **Dyspersja chromatyczna** (CD - *Chromatic Dispersion*) wynika z zależności prędkości grupowej od długości fali. Żadne rzeczywiste źródło światła nie jest monochromatyczne: emituje widmo o skończonej szerokości $\Delta\lambda$, dodatkowo poszerzane przez modulację. Składowe widma rozchodzą się z różnymi prędkościami, co powoduje poszerzenie impulsu. Zjawisko występuje we wszystkich włóknach, a w jednomodowych jest dominującym rodzajem dyspersji.
 
-Opisuje je **współczynnik dyspersji chromatycznej** $D$ w ps/(nm×km), czyli poszerzenie impulsu w pikosekundach na 1 km włókna i 1 nm szerokości widma źródła:
+Opisuje je **współczynnik dyspersji chromatycznej** $D$ w ps/(nm·km), czyli poszerzenie impulsu w pikosekundach na 1 km włókna i 1 nm szerokości widma źródła:
 
 $$\Delta t = |D| \cdot \Delta\lambda \cdot L$$
 
@@ -285,13 +289,13 @@ W II i III oknie składowa falowodowa jest ujemna i częściowo kompensuje mater
 
 #### Długość fali zerowej dyspersji
 
-W standardowym włóknie jednomodowym (G.652) obie składowe znoszą się przy **ok. 1310 nm**. Przy 1550 nm współczynnik $D$ osiąga wartość do 18 ps/(nm×km). Włókna o zmodyfikowanym profilu mają długość fali zerowej dyspersji przesuniętą w pobliże III okna (G.653, G.655).
+W standardowym włóknie jednomodowym (G.652) obie składowe znoszą się przy **ok. 1310 nm**. Przy 1550 nm współczynnik $D$ osiąga wartość do 18 ps/(nm·km). Włókna o zmodyfikowanym profilu mają długość fali zerowej dyspersji przesuniętą w pobliże III okna (G.653, G.655).
 
 >[!tip] Dobór długości fali we włóknie G.652
 >Przy **1310 nm** dyspersja chromatyczna jest bliska zeru, a przy **1550 nm** tłumienność jest najmniejsza. Łącza 1550 nm o dużym zasięgu i dużej przepływności wymagają lasera o wąskim widmie oraz kompensacji dyspersji: odcinkiem włókna o ujemnym współczynniku $D$ (DCF) lub elektronicznej w odbiorniku.
 
 >[!example]- Dyspersja chromatyczna w liczbach
->Poszerzenie impulsu po 1 km włókna G.652 przy 1550 nm, $D$ = 18 ps/(nm×km):
+>Poszerzenie impulsu po 1 km włókna G.652 przy 1550 nm, $D$ = 18 ps/(nm·km):
 >- źródło o szerokości widma 50 nm (typowa dioda LED): 18 · 50 · 1 = 900 ps,
 >- źródło o szerokości widma 0,5 nm (laser): 18 · 0,5 · 1 = 9 ps.
 >
@@ -326,8 +330,8 @@ PMD ma znaczenie w długich łączach o przepływności co najmniej 10 Gb/s. Prz
 - **„Włókno jednomodowe jest cieńsze”** - cieńszy jest tylko rdzeń. Płaszcz ma w obu 125 µm, więc gołym okiem ich się nie odróżni.
 - **„Domieszki zmniejszają tłumienie”** - służą do zmiany współczynnika załamania.
 - **Dyspersja modowa we włóknie jednomodowym** - nie występuje, bo jest tylko jeden mod. Zostają chromatyczna i polaryzacyjna.
-- **Dyspersja a tłumienie** - dyspersja rozciąga impuls w czasie, tłumienie zmniejsza jego moc. Absorpcja i rozpraszanie to przyczyny tłumienia, a nie dyspersji.
-- **dB a dBm** - dB to różnica dwóch poziomów (strata), dBm to moc względem 1 mW.
+- **Dyspersja a tłumienie** - dyspersja poszerza impuls w czasie, tłumienie zmniejsza jego moc. Absorpcja i rozpraszanie to przyczyny tłumienia, a nie dyspersji.
+- **dB a dBm** - dB wyraża stosunek dwóch mocy (tłumienie lub wzmocnienie), a dBm to moc względem 1 mW.
 - **nm a µm** - długość fali podaje się w nanometrach (1550 nm = 1,55 µm), a średnicę rdzenia w mikrometrach.
 
 ## Zobacz też
