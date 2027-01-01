@@ -5,130 +5,134 @@ aliases:
   - włókno światłowodowe
   - światłowód jednomodowy
   - światłowód wielomodowy
-  - aparatura numeryczna
+  - apertura numeryczna
   - okna transmisyjne
   - dyspersja
 tags:
   - todo
-  - level/beginner
   - level/intermediate
 draft: true
 ---
-%% STARE!!!
-długości fal, okna światłowodowe i z czego wynikają, rozproszenie releigha, odbicie fresnela, tłumienie i tłumienność, straty falowodowe, mikrozgjęcia, makrozgjęcia, mikropęknięcia, dyspersja, dyspersja modowa, chromatyczna, falowodowa, opisy zjawisk, linki to kabli światłowodowych i użądzeń pasywnych, aktywnych, mody w światłowodach%%
+%% Do uzupełnienia: mikropęknięcia (wytrzymałość mechaniczna włókna w "Łączenie światłowodów"); %%
 
-%%NOWE
-budowa włókna, załamanie i całkowite wewnętrzne odbicie, apertura, mody, jednomodowe a wielomodowe, profil skokowy i gradientowy, okna transmisyjne, tłumienie z obliczeniami, dyspersja, źródła światła i detektory%%
+**Transmisja światłowodowa** polega na przesyłaniu informacji za pomocą modulowanej fali świetlnej prowadzonej we włóknie szklanym. Źródłem fali jest laser półprzewodnikowy lub dioda elektroluminescencyjna (LED), a wykorzystywane długości fali leżą w podczerwieni, niewidzialnej dla ludzkiego oka. W jednym włóknie można jednocześnie przesyłać wiele fal o różnych długościach ([[WDM]]). Mała tłumienność włókna i bardzo duża częstotliwość fali nośnej (ok. 193 THz dla fali 1550 nm) umożliwiają transmisję o dużej przepływności na duże odległości. Włókno jest dielektrykiem, dlatego na sygnał nie oddziałują [[Zakłócenia elektromagnetyczne|zakłócenia elektromagnetyczne]].
 
-W **transmisji światłowodowej** używane są bardzo cienkie włókna szklane. Do transmisji wykorzystywane są modulowane fale (jedna lub więcej: [[#Mody i rodzaje włókien]]) świetlne w paśmie niewidzialnym dla ludzkiego oka, której źródłem może być laser półprzewodnikowy lub dioda elektroluminescencyjna (LED). Fakt użycia światła jako nośnika danych umożliwia przesyłanie na duże odległości i o dużych przepustowościach. W dodatku na wiązkę światła nie oddziałują [[Zakłócenia elektromagnetyczne|zakłócenia elektromagnetyczne]].
-
-Ta notatka wyjaśnia, jak światło biegnie we włóknie i co ogranicza zasięg oraz prędkość; budowę kabli i złącza opisano w [[Kable światłowodowe]].
+Notatka opisuje zasadę prowadzenia światła we włóknie oraz zjawiska, które ograniczają zasięg i przepływność łącza. Budowę kabli i złącza opisano w [[Kable światłowodowe]].
 ## Budowa włókna
 ---
 Włókno światłowodowe składa się z trzech warstw:
 
-| Warstwa                            | Średnica                                            | Opis                                                                                                                                                                                             |
-| ---------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **rdzeń** (*core*)                 | 8-10 µm (jednomodowe), 50 lub 62,5 µm (wielomodowe) | Główny nośnik, w którym rozchodzi się fala światła.                                                                                                                                              |
-| **płaszcz** (*cladding*)           | 125 µm                                              | Ma mniejszy współczynnik załamania niż rdzeń, wykorzystuje zjawisko [[#Załamanie i całkowite wewnętrzne odbicie\|całkowitego wewnętrznego odbicia]] do utrzymania fali światła wewnątrz rdzenia. |
-| **pokrycie pierwotne** (*coating*) | ok. 250 µm                                          | Warstwa tworzywa, która chroni szkło przed wilgocią i zarysowaniem. Nie bierze udziału w transmisji.                                                                                             |
+| Warstwa                            | Średnica                                            | Opis                                                                                                                                                                                       |
+| ---------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **rdzeń** (*core*)                 | 8-10 µm (jednomodowe), 50 lub 62,5 µm (wielomodowe) | Ma największy współczynnik załamania. Rozchodzi się w nim większość mocy fali świetlnej.                                                                                                   |
+| **płaszcz** (*cladding*)           | 125 µm                                              | Ma mniejszy współczynnik załamania niż rdzeń, co umożliwia [[#Załamanie i całkowite wewnętrzne odbicie\|całkowite wewnętrzne odbicie]] na granicy obu warstw i prowadzenie fali w rdzeniu. |
+| **pokrycie pierwotne** (*coating*) | ok. 250 µm                                          | Warstwa tworzywa, która chroni szkło przed wilgocią i zarysowaniem. Nie bierze udziału w transmisji.                                                                                       |
 
 ![[budowa_włókna_światłowodowego_jednomodowego.svg]]
 
-Rdzeń i płaszcz to jeden kawałek szkła krzemionkowego (SiO₂). Różnią się tylko niewielką ilością **domieszek**, które zmieniają **współczynnik załamania**:
-
-- **zwiększają go** - m.in. dwutlenek germanu (GeO₂), tlenek fosforu (P₂O₅) i tlenek glinu (Al₂O₃); najczęściej domieszkuje się germanem rdzeń,
+Rdzeń i płaszcz są wykonane ze szkła krzemionkowego (SiO₂) i trwale ze sobą połączone. Różnią się zawartością **domieszek**, które zmieniają **współczynnik załamania**:
+ 
+- **zwiększają go** - m.in. dwutlenek germanu (GeO₂), tlenek fosforu(V) (P₂O₅) i tlenek glinu (Al₂O₃); rdzeń najczęściej domieszkuje się GeO₂,
 - **zmniejszają go** - fluor (F) i tlenek boru (B₂O₃); stosuje się je w płaszczu.
 
 ## Zasada działania
 ---
 ### Załamanie i całkowite wewnętrzne odbicie
 
-**Współczynnik załamania** $n$ to miara zmiany prędkości rozchodzenia się fali w danym ośrodku w stosunku do jej prędkości w ośrodku odniesienia, czyli w stosunku do prędkości światła w próżni.
+**Współczynnik załamania** $n$ ośrodka to stosunek prędkości światła w próżni $c$ do prędkości fazowej fali $v$ w tym ośrodku:
 
->[!cite]
->*Ile razy wolniej światło przemieszcza się w danym ośrodku w stosunku do prędkości światła w próżni*
+$$n = \frac{c}{v}$$
 
-W szkle *n* wynosi ok. 1,47, więc światło pokonuje w nim ok. 200 000 km w ciągu sekundy, czyli 1 km w ok. 5 µs.
+Szkło światłowodowe ma $n$ w zakresie ok. 1,44-1,48, zależnie od domieszek i długości fali. Sygnał rozchodzi się z prędkością grupową, którą opisuje **grupowy współczynnik załamania**. We włóknie jednomodowym wynosi on ok. 1,468, co odpowiada prędkości ok. 204 000 km/s i opóźnieniu ok. 4,9 µs na kilometr włókna.
 
-Na granicy dwóch materiałów światło zmienia kierunek (**załamuje się**), a część się odbija. Gdy przechodzi z materiału o większym *n* do materiału o mniejszym *n* (z rdzenia do płaszcza), możliwe są trzy przypadki:
+Na granicy dwóch ośrodków część mocy fali odbija się, a część przechodzi do drugiego ośrodka i zmienia kierunek (**załamuje się**) zgodnie z prawem Snelliusa:
 
-1. **Kąt padania mniejszy od granicznego** - światło załamuje się i ucieka do płaszcza.
-2. **Kąt równy granicznemu** - światło ślizga się wzdłuż granicy.
-3. **Kąt większy od granicznego** - światło w całości odbija się z powrotem do rdzenia. To **całkowite wewnętrzne odbicie**.
+$$n_1 \sin\alpha = n_2 \sin\beta$$
 
-Kąt padania mierzy się od prostej **prostopadłej** do granicy, więc duży kąt oznacza promień biegnący prawie równolegle do osi włókna. Kąt graniczny wynika ze współczynników rdzenia ($n_1$) i płaszcza ($n_2$):
+- $n_1$, $n_2$ - współczynniki załamania rdzenia i płaszcza,
+- $\alpha$, $\beta$ - kąt padania i kąt załamania, mierzone od normalnej, czyli prostej **prostopadłej** do granicy ośrodków.
 
-$$\sin\alpha_{gr} = \frac{n_2}{n_1}$$
+Możliwe są trzy przypadki:
 
-Dla $n_1$ = 1,48 i $n_2$ = 1,46 kąt graniczny to ok. 80,6°. We włóknie zostają więc tylko promienie odchylone od osi o mniej niż ok. 9,4°.
+1. **Kąt padania mniejszy od granicznego** - fala częściowo przechodzi do płaszcza, a częściowo się odbija. Przy każdym kolejnym odbiciu traci część mocy, więc nie jest prowadzona w rdzeniu.
+2. **Kąt padania równy granicznemu** - promień załamany biegnie wzdłuż granicy ośrodków.
+3. **Kąt padania większy od granicznego** - cała moc odbija się do rdzenia. Jest to **całkowite wewnętrzne odbicie**.
 
->[!tip] Dwa warunki całkowitego wewnętrznego odbicia
->- Rdzeń ma **większy** współczynnik załamania niż płaszcz.
+Dla przykładowych wartości $n_1$ = 1,48 i $n_2$ = 1,46 kąt graniczny wynosi ok. 80,6°. Prowadzone są więc tylko promienie nachylone do osi włókna pod kątem mniejszym niż ok. 9,4°.
+
+>[!tip] Warunki całkowitego wewnętrznego odbicia
+>- Fala biegnie z ośrodka o **większym** współczynniku załamania do ośrodka o mniejszym ($n_1 > n_2$).
 >- Kąt padania jest **większy** od granicznego.
 
 %% Grafika do dodania - granica rdzeń/płaszcz i trzy promienie: załamany (kąt mniejszy od granicznego), ślizgający się po granicy (równy), odbity w całości (większy). Zaznaczyć prostą prostopadłą i kąty liczone od niej oraz n₁ > n₂. %%
 
 ### Apertura numeryczna
 
-Warunek odbicia ogranicza też kąt, pod jakim światło może wejść do włókna z zewnątrz. Określa go **apertura numeryczna** (NA - *Numerical Aperture*):
+Warunek całkowitego wewnętrznego odbicia ogranicza kąt, pod jakim światło może zostać wprowadzone do włókna. Określa go **apertura numeryczna** (NA - *Numerical Aperture*):
 
-$$NA = \sin\theta = \sqrt{n_1^2 - n_2^2}$$
+$$NA = n_0 \sin\theta = \sqrt{n_1^2 - n_2^2}$$
 
-Kąt $θ$ to największe odchylenie od osi, przy którym promień będzie jeszcze prowadzony. Wszystkie takie promienie tworzą **stożek akceptacji**. Dla tych samych współczynników $NA$ wynosi 0,24, a kąt $θ$ - ok. $14°$.
+- $n_0$ - współczynnik załamania ośrodka, z którego wprowadza się światło (dla powietrza $n_0 \approx 1$),
+- $\theta$ - **kąt akceptacji**, czyli największy kąt względem osi włókna, przy którym promień jest jeszcze prowadzony.
 
-| Włókno                  | Typowa $NA$   | Kąt $θ$  |
-| ----------------------- | ------------- | -------- |
-| wielomodowe skokowe     | ok. 0,24      | ok. 14°  |
-| wielomodowe gradientowe | ok. 0,2       | ok. 12°  |
-| jednomodowe             | ok. 0,11-0,14 | ok. 6-8° |
+Promienie spełniające ten warunek tworzą **stożek akceptacji**. Dla $n_1$ = 1,48 i $n_2$ = 1,46 apertura wynosi 0,24, a kąt akceptacji w powietrzu ok. 14°. We włóknie gradientowym podana wartość dotyczy osi rdzenia, ponieważ współczynnik załamania maleje ku płaszczowi.
 
-Większa apertura ułatwia wprowadzenie światła (wystarczy tańsze, mniej skupione źródło), ale wpuszcza promienie biegnące pod bardziej różnymi kątami, a to zwiększa [[#Dyspersja|dyspersję]].
+| Włókno                  | Typowa $NA$   | Kąt $\theta$ |
+| ----------------------- | ------------- | ------------ |
+| wielomodowe skokowe     | ok. 0,24      | ok. 14°      |
+| wielomodowe gradientowe | ok. 0,2       | ok. 12°      |
+| jednomodowe             | ok. 0,11-0,14 | ok. 6-8°     |
+
+Większa apertura ułatwia sprzężenie źródła światła z włóknem, ale zwiększa liczbę prowadzonych modów, a tym samym [[#Dyspersja modowa|dyspersję modową]].
 
 %% Grafika - stożek akceptacji. https://commons.wikimedia.org/wiki/File:Optical-fibre.svg %%
 
 ## Mody światłowodowe i rodzaje włókien
 ---
-**Mod** to jeden z możliwych sposobów rozchodzenia się światła w rdzeniu. Dozwolone są tylko niektóre drogi, a ich liczba rośnie ze średnicą rdzenia i aperturą, a maleje z długością fali.
+**Mod** to rozkład pola elektromagnetycznego, który może rozchodzić się wzdłuż włókna bez zmiany kształtu, z określoną prędkością. W modelu promieniowym modowi odpowiada promień nachylony do osi pod określonym kątem. Prowadzone są tylko te kąty, dla których fale po kolejnych odbiciach interferują konstruktywnie, dlatego liczba modów jest skończona. Rośnie ona ze średnicą rdzenia i aperturą numeryczną, a maleje ze wzrostem długości fali.
+
+Mody nie są osobnymi falami ani kanałami transmisyjnymi: moc jednego impulsu o jednej długości fali rozkłada się na wszystkie wzbudzone mody.
 
 ### Jednomodowe i wielomodowe
 
-| Cecha               | Jednomodowe (SM - *single-mode*)  | Wielomodowe (MM - *multi-mode*)     |
-| ------------------- | --------------------------------- | ----------------------------------- |
-| średnica rdzenia    | 8-10 µm                           | 50 lub 62,5 µm                      |
-| średnica płaszcza   | 125 µm                            | 125 µm                              |
-| liczba modów        | 1                                 | kilkaset                            |
-| długości fal        | 1310 i 1550 nm (II i III okno)    | 850 i 1300 nm                       |
-| źródło światła      | laser                             | LED lub laser VCSEL                 |
-| główne ograniczenie | tłumienie, dyspersja chromatyczna | dyspersja modowa                    |
-| zasięg              | kilometry i dziesiątki kilometrów | setki metrów, przy 100 Mb/s do 2 km |
-| zastosowanie        | sieci szkieletowe                 | sieci w budynku, centra danych      |
+| Cecha               | Jednomodowe (SM - *single-mode*)                                | Wielomodowe (MM - *multi-mode*)     |
+| ------------------- | --------------------------------------------------------------- | ----------------------------------- |
+| średnica rdzenia    | 8-10 µm                                                         | 50 lub 62,5 µm                      |
+| średnica płaszcza   | 125 µm                                                          | 125 µm                              |
+| liczba modów        | 1                                                               | kilkaset                            |
+| długości fal        | 1310 i 1550 nm (II i III okno)                                  | 850 i 1300 nm                       |
+| źródło światła      | laser                                                           | LED lub laser VCSEL                 |
+| główne ograniczenie | tłumienie, dyspersja chromatyczna                               | dyspersja modowa                    |
+| zasięg              | kilometry i dziesiątki kilometrów                               | setki metrów, przy 100 Mb/s do 2 km |
+| zastosowanie        | sieci szkieletowe i dostępowe ([[PON]]), łącza między budynkami | sieci w budynku, centra danych      |
 
 Zasięgi konkretnych standardów podano w [[Ethernet#Światłowód]], a klasy włókien (OM i OS) w [[Kable światłowodowe]].
 
 Zapis **9/125** lub **50/125** na kablu oznacza średnicę rdzenia i płaszcza w mikrometrach.
 
->[!warning] Obu rodzajów nie łączy się ze sobą
->Z rdzenia 50 µm do rdzenia 9 µm trafia tylko niewielka część światła, więc na takim połączeniu powstają bardzo duże straty.
+>[!warning] Włókien jednomodowych i wielomodowych nie łączy się ze sobą
+>Przy przejściu z rdzenia 50 µm do rdzenia 9 µm tylko niewielka część mocy zostaje sprzężona z modem podstawowym, dlatego straty na takim połączeniu są bardzo duże.
+
 
 >[!info]- Od czego zależy liczba modów
->Określa ją **częstotliwość znormalizowana** *V*, gdzie *a* to promień rdzenia, a *λ* - długość fali:
+>Określa ją **częstotliwość znormalizowana** $V$, gdzie $a$ to promień rdzenia, a $\lambda$ - długość fali:
 >
 >$$V = \frac{2\pi a}{\lambda} \cdot NA$$
 >
->- Dla *V* mniejszego od ok. **2,4** włókno prowadzi tylko jeden mod.
->- We włóknie gradientowym liczba modów to w przybliżeniu V²/4. Dla rdzenia 50 µm, NA 0,2 i fali 850 nm *V* wynosi ok. 37, co daje ok. 340 modów.
+>- Włókno skokowe prowadzi tylko jeden mod, gdy $V < 2{,}405$.
+>- We włóknie gradientowym o profilu parabolicznym liczba modów wynosi w przybliżeniu $V^2/4$, a w skokowym $V^2/2$ (dla dużych $V$). Dla włókna gradientowego o rdzeniu 50 µm i NA 0,2 przy fali 850 nm $V \approx 37$, co daje ok. 340 modów.
 >
->Im krótsza fala, tym większe *V*. Dlatego włókno „jednomodowe” jest takie dopiero powyżej **długości fali odcięcia** - standardowe najpóźniej od 1260 nm. Przy 850 nm prowadzi już kilka modów.
+>Wartość $V$ rośnie, gdy długość fali maleje. Włókno jest więc jednomodowe tylko dla fal dłuższych od **długości fali odcięcia**, która w standardowym włóknie ułożonym w kablu wynosi najwyżej 1260 nm. Przy 850 nm to samo włókno prowadzi kilka modów.
+
 
 ### Profil skokowy i gradientowy
 
 **Profil** pokazuje, jak zmienia się współczynnik załamania od osi włókna do jego brzegu.
 
-- **Skokowy** (*step-index*) - rdzeń ma wszędzie taki sam współczynnik, który na granicy z płaszczem nagle spada. Promienie biegną po liniach prostych i odbijają się od granicy, więc te strome mają dłuższą drogę i docierają później.
-- **Gradientowy** (*graded-index*) - współczynnik jest **największy w osi** i maleje stopniowo ku płaszczowi. Promienie nie odbijają się gwałtownie, tylko łagodnie zawracają się do osi. Te, które oddalają się od niej bardziej, mają dłuższą drogę, ale biegną przez szkło o mniejszym *n*, czyli **szybciej**. Dzięki temu wszystkie docierają prawie jednocześnie.
+- **Skokowy** (*step-index*) - współczynnik załamania jest stały w całym rdzeniu i zmienia się skokowo na granicy z płaszczem. Promienie biegną po odcinkach prostych między kolejnymi odbiciami. Promień nachylony do osi pod większym kątem ma do przebycia dłuższą drogę, więc dociera do końca włókna później.
+- **Gradientowy** (*graded-index*) - współczynnik załamania jest **największy w osi** rdzenia i maleje ku płaszczowi, zwykle w przybliżeniu parabolicznie. Promienie są stopniowo załamywane w kierunku osi i biegną po torach zbliżonych do sinusoidy. Promień oddalający się bardziej od osi ma dłuższą drogę, ale jej część przebywa w obszarze o mniejszym $n$, czyli z **większą prędkością**. Różnice czasu propagacji modów są dzięki temu wielokrotnie mniejsze niż we włóknie skokowym.
 
-Pierwsze włókna wielomodowe były skokowe. Dziś w sieciach stosuje się gradientowe, a profil skokowy spotyka się m.in. w światłowodach plastikowych (POF). Włókna jednomodowe mają zwykle profil skokowy, ale przy jednym modzie nie powoduje to opóźnień.
+Pierwsze włókna wielomodowe były skokowe. Dziś w sieciach stosuje się gradientowe, a profil skokowy spotyka się m.in. w światłowodach plastikowych (POF). Standardowe włókna jednomodowe również mają profil skokowy, ale przy jednym prowadzonym modzie nie powoduje to dyspersji modowej.
 
 ![[optical_fiber_types.svg]]
 
@@ -141,8 +145,8 @@ Pierwsze włókna wielomodowe były skokowe. Dziś w sieciach stosuje się gradi
 | **I**   | **850 nm**                           | wielomodowe                | ok. 3 dB/km                                            | krótkie łącza w budynkach i centrach danych       |
 | **II**  | **1310 nm** (w wielomodowych 1300 nm) | jednomodowe i wielomodowe | ok. 0,35 dB/km (jednomodowe), ok. 1 dB/km (wielomodowe) | łącza do kilkunastu kilometrów, sieci dostępowe  |
 | **III** | **1550 nm**                          | jednomodowe                | ok. **0,2 dB/km** - najmniejsza                        | łącza dalekiego zasięgu, [[WDM]]                  |
- 
-Położenie okien wynika z dwóch zjawisk, które ograniczają pasmo z obu stron. Dla krótkich fal rośnie rozpraszanie światła, a powyżej ok. 1600 nm szkło zaczyna je pochłaniać. Najmniej strat jest pośrodku, przy 1550 nm. Okno 850 nm nie jest minimum tłumienia: wybrano je, bo dla tej długości fali najwcześniej powstały tanie nadajniki i odbiorniki.
+
+Położenie okien wynika z zależności strat od długości fali. Straty spowodowane [[#Straty materiałowe|rozpraszaniem Rayleigha]] maleją ze wzrostem długości fali, a powyżej ok. 1600 nm szybko rośnie absorpcja w podczerwieni. Suma obu składników osiąga minimum w pobliżu 1550 nm. Okno 850 nm nie odpowiada minimum tłumienności - wykorzystano je jako pierwsze, ponieważ dla tej długości fali najwcześniej były dostępne źródła i detektory półprzewodnikowe.
  
 >[!info]- Pik wodny i pasma O, E, S, C, L, U
 >Między oknami II i III, przy ok. 1383 nm, starsze włókna mają wyraźny wzrost tłumienia - **pik wodny**. Powodują go jony OH⁻ pozostałe w szkle po produkcji. W nowszych włóknach (G.652.D) prawie go nie ma, więc można wykorzystać także fale z tego obszaru. Cały używany zakres podzielono na pasma:
@@ -156,86 +160,175 @@ Położenie okien wynika z dwóch zjawisk, które ograniczają pasmo z obu stron
 >| L     | 1565-1625   | rozszerzenie pasma C                                              |
 >| U     | 1625-1675   | pomiary czynnych łączy                                            |
 
+
 ![[wykres_tłumienności_włókna.svg]]
 %% do dodania na diagramie legenda z oznaczeniami oraz diagram dla low OH włókien i pasma O, E, S, C, L, U%%
 ## Tłumienie
 ---
-**Tłumienie** to zmniejszenie się amplitudy impulsu, w tym przypadku sygnału optycznego. Spowodowane jest przez straty mocy optycznej wynikające z niedoskonałości falowodu.
+**Tłumienie** to zmniejszanie się mocy sygnału optycznego podczas propagacji we włóknie. Część strat jest właściwością samego szkła i wystąpiłaby także we włóknie idealnym (rozpraszanie Rayleigha, absorpcja własna). Pozostałe wynikają z zanieczyszczeń szkła, odstępstw od idealnej geometrii, zgięć i połączeń włókien.
 
-### Straty materiałowe, rozproszenie Rayleigha i absorpcja
-Światło ulega rozproszeniu z powodu zmian gęstości materiału rdzenia, a to spowodowane jest 
-niedoskonałością struktury szkła. Absorpcja w zakresie pasm użytecznych (0,8–1,5 μm) jest niewielka, wzrasta natomiast przy niewielkiej nawet koncentracji zanieczyszczeń metali Fe, Cu, Cr, a zwłaszcza jonów OH⁻, zanieczyszczenia te pochłaniają światło powodując straty.
+### Straty materiałowe
+
+- **Rozpraszanie Rayleigha** - fala rozprasza się na fluktuacjach gęstości i składu szkła o rozmiarach znacznie mniejszych od długości fali. Część mocy opuszcza rdzeń, a część wraca w kierunku źródła, co wykorzystuje się w reflektometrii ([[Pomiary światłowodów]]). Jest to główny składnik tłumienności w oknach transmisyjnych i nie można go wyeliminować. Straty są proporcjonalne do $1/\lambda^4$. Dla czystej krzemionki wynoszą ok. 1,53 dB/km przy 850 nm, 0,28 dB/km przy 1300 nm i 0,14 dB/km przy 1550 nm.
+- **Absorpcja** - energia fali jest pochłaniana i zamieniana na ciepło:
+	- **własna** - wynika z właściwości krzemionki, która silnie pochłania nadfiolet oraz podczerwień powyżej ok. 1600 nm; w zakresie 0,8-1,6 µm jest mała,
+	- **zanieczyszczeń** - powodują ją jony metali (Fe, Cu, Cr), a zwłaszcza jony OH⁻; tłumienność rośnie już przy niewielkim ich stężeniu.
+
 ### Straty falowodowe
-Straty falowodowe wynikają z niejednorodności światłowodu powodowanymi fluktuacjami średnicy rdzenia, zgięciami włókna, nierównomiernością rozkładu współczynnika załamania w rdzeniu i w płaszczu oraz wszelkimi innymi odstępstwami od geometrii idealnego światłowodu cylindrycznego. Deformacje włókna mające duży wpływ na tłumienie światłowodu to mikrozgięcia i makrozgięcia.
-### Mikrozgięcia
-Mikrozgięcia powstają w procesie wytwarzania włókien. Są to nieregularności kształtu rdzenia i płaszcza rozłożone wzdłuż włókna losowo lub okresowo. Wywołują w światłowodzie wielomodowym mieszanie się modów i ich konwersję w mody wyciekające do płaszcza. W światłowodzie jednomodowym mikrozgięcia powodują natomiast rozmycie modu.
-### Makrozgięcia
-Tłumienie wywołane makrozgięciami, czyli wywołane fizycznym zakrzywieniem włókna światłowodowego, jest pomijalnie małe dla promieni zakrzywień większych od kilku centymetrów (jest to zależne od [[Kable światłowodowe|rodzaju włókna]]). Mniejsze powodują zmianę współczynnika załamania w obszarze zgięcia, co także prowadzi do tworzenia się modów wyciekających i uwidacznia się efektem świecenia włókna na powierzchni. Straty mocy sygnału powodowane są również przez przesunięcia, rozsunięcia oraz wzajemny obrót światłowodów.
 
-%%odbicie fresnela%%
+Straty falowodowe wynikają z odstępstw od geometrii idealnego światłowodu cylindrycznego: fluktuacji średnicy rdzenia, nierównomiernego rozkładu współczynnika załamania oraz zgięć włókna. Największy wpływ na tłumienie mają mikrozgięcia i makrozgięcia.
+#### Mikrozgięcia
 
-W całym łączu dochodzą straty na spawach i złączach ([[Łączenie światłowodów]]). Ich sumowanie, czyli bilans mocy, opisano w [[Pomiary światłowodów]].
+**Mikrozgięcia** to losowe lub okresowe odchylenia osi włókna o bardzo małej amplitudzie, powtarzające się na odcinkach rzędu 1 mm i krótszych. Powstają podczas wytwarzania włókna oraz wskutek nacisku bocznego - w trakcie produkcji kabla, jego instalacji i przy zmianach temperatury. We włóknie wielomodowym powodują wymianę mocy między modami i jej przenikanie do modów płaszczowych. We włóknie jednomodowym moc modu podstawowego jest sprzęgana z modami wyższych rzędów, które nie są prowadzone i ulegają wypromieniowaniu.
+
+#### Makrozgięcia
+
+**Makrozgięcia** to zakrzywienia włókna o promieniu wielokrotnie większym od jego średnicy. W modelu promieniowym kąt padania na zewnętrznej stronie łuku staje się mniejszy od granicznego, więc część mocy przechodzi do płaszcza. W opisie falowym zgięcie działa jak nachylenie profilu współczynnika załamania, przez co mod prowadzony staje się modem wyciekającym.
+
+- Straty są pomijalnie małe dla promieni większych od kilku centymetrów, a poniżej pewnej wartości rosną bardzo szybko. Dopuszczalny promień zależy od [[Kable światłowodowe|rodzaju włókna]].
+- Straty są większe dla dłuższych fal: pole modu przy 1550 nm jest szersze niż przy 1310 nm i słabiej związane z rdzeniem. Wzrost tłumienia widoczny głównie przy 1550 nm wskazuje więc na makrozgięcie.
+- Po wprowadzeniu do włókna światła widzialnego (np. 650 nm z lokalizatora uszkodzeń) miejsce zgięcia świeci. Podczas normalnej pracy łącza efekt ten nie jest widoczny, ponieważ transmisja odbywa się w podczerwieni.
+
+### Straty na połączeniach
+
+Na spawach i złączach ([[Łączenie światłowodów]]) straty powodują:
+ 
+- **niedopasowanie położenia włókien** - przesunięcie poprzeczne osi, odstęp między czołami i odchylenie kątowe osi,
+- **różnice parametrów włókien** - średnicy rdzenia (w jednomodowych średnicy pola modu) i apertury numerycznej,
+- **odbicie Fresnela** na granicy ośrodków o różnych współczynnikach załamania.
+ 
+Sumowanie strat całego łącza, czyli bilans mocy, opisano w [[Pomiary światłowodów]].
+
+#### Odbicie Fresnela
+
+**Odbicie Fresnela** to odbicie części mocy na granicy dwóch ośrodków o różnych współczynnikach załamania, np. na czole włókna graniczącym z powietrzem. Dla padania prostopadłego współczynnik odbicia mocy wynosi:
+
+$$R = \left(\frac{n_1 - n_0}{n_1 + n_0}\right)^2$$
+
+Dla szkła ($n_1$ = 1,47) i powietrza ($n_0$ = 1) odbija się ok. 3,6% mocy, co odpowiada stracie ok. 0,16 dB. Szczelina powietrzna w złączu tworzy dwie takie granice, więc strata wynosi ok. 0,3 dB, a fala odbita wraca do nadajnika i może zakłócać pracę lasera. Odbicie ogranicza się przez fizyczny styk czół włókien (szlify PC i UPC) oraz szlif kątowy APC, który kieruje falę odbitą do płaszcza ([[Kable światłowodowe]]).
 
 ### Obliczanie tłumienia i tłumienności
-%%do poprawki%%
-Dwa podobne pojęcia oznaczają co innego:
 
-- **tłumienie** *A* \[dB] - strata na całym odcinku,
-- **tłumienność jednostkowa** *α* \[dB/km] - strata na jednym kilometrze. Pozwala porównywać odcinki o różnej długości.
- 
-$$A = 10 \cdot \log_{10}\frac{P_{we}}{P_{wy}} \qquad\qquad \alpha = \frac{A}{L}$$
+**Tłumienie** $A$ to wyrażony w decybelach stosunek mocy na początku odcinka do mocy na jego końcu:
 
-- $P_{we}$, $P_{wy}$ - moc na wejściu i wyjściu, obie w tych samych jednostkach (np. mW),
+$$A = 10 \cdot \log_{10}\frac{P_{we}}{P_{wy}} \quad [\text{dB}]$$
+
+- $P_{we}$, $P_{wy}$ - moc na wejściu i na wyjściu odcinka, w tych samych jednostkach liniowych (np. mW).
+
+Moc podaje się często jako **poziom mocy** $P$ w dBm, czyli odniesiony do 1 mW: $P = 10 \cdot \log_{10}(P / 1\ \text{mW})$. Tłumienie jest wtedy różnicą poziomów:
+
+$$A = p_{we} - p_{wy} \quad [\text{dB}]$$
+
+Różnica dwóch poziomów w dBm jest wyrażona w dB, ponieważ opisuje stosunek mocy, a nie moc. Obie jednostki opisano w [[Decybel]].
+
+**Tłumienność jednostkowa** $\alpha$ (współczynnik tłumienia) to tłumienie przypadające na jednostkę długości włókna:
+
+$$\alpha = \frac{A}{L} \quad [\text{dB/km}]$$
+
 - $L$ - długość odcinka w kilometrach.
 
-Gdy moce podano w dBm, logarytm nie jest potrzebny - wystarczy odejmowanie: $A = P_{we} - P_{wy}$. Obie jednostki opisano w [[Decybel]].
+Tłumienie opisuje konkretny odcinek, a tłumienność jednostkowa - samo włókno przy określonej długości fali. Dlatego odcinki o różnej długości porównuje się na podstawie $\alpha$. Jeżeli odcinek zawiera spawy lub złącza, iloraz $A/L$ jest wartością średnią, powiększoną o ich straty.
 
-| Tłumienie       | 3 dB | 6 dB | 10 dB | 20 dB | 30 dB |
-| --------------- | ---- | ---- | ----- | ----- | ----- |
-| **Spadek mocy** | 50%  | 25%  | 10%   | 1%    | 0,1%  |
+Znając $\alpha$, tłumienie włókna oblicza się jako $A = \alpha \cdot L$. Tłumienie w dB rośnie więc liniowo z długością, natomiast moc maleje wykładniczo:
+
+| Tłumienie $A$                                 | 1 dB | 3 dB | 6 dB | 10 dB | 20 dB | 30 dB |
+| --------------------------------------------- | ---- | ---- | ---- | ----- | ----- | ----- |
+| **moc na wyjściu** (względem mocy wejściowej) | 79%  | 50%  | 25%  | 10%   | 1%    | 0,1%  |
+| **utracona część mocy**                       | 21%  | 50%  | 75%  | 90%   | 99%   | 99,9% |
 
 >[!warning] Znak wyniku
->Tłumienie podaje się jako liczbę dodatnią. Gdy odejmie się moce w odwrotnej kolejności (wyjście - wejście), wychodzi zmiana poziomu, np. -14 dB. Oznacza to samo: sygnał osłabł o 14 dB. Przy ujemnych wartościach dBm potrzebny jest nawias.
+>Tłumienie elementu pasywnego jest liczbą dodatnią, ponieważ $P_{wy} < P_{we}$. Różnica obliczona w odwrotnej kolejności, $p_{wy} - p_{we}$, to zmiana poziomu i ma przeciwny znak: tłumieniu 14 dB odpowiada zmiana poziomu o -14 dB.
 
 ## Dyspersja
 ---
-**Dyspersja** to rozciąganie się impulsu światła w czasie. W wyniku różnic w prędkości poruszania się fal o różnych długościach fale wysłane jednocześnie nie docierają do odbiornika w tym samym czasie. W rezultacie na wyjściu pojawia się szerszy impuls, którego długość rośnie wraz ze wzrostem długości światłowodu. Przepływność transmisyjna włókna jest więc określona przez to, jak blisko siebie można transmitować kolejne impulsy bez ich wzajemnego nakładania się na siebie (przy zbyt bliskich impulsach zleją się one w światłowodzie w jedną ciągłą falę). Dyspersja ogranicza długość światłowodu, przez który może być transmitowany sygnał. 
+**Dyspersja** to poszerzanie się impulsu światła w czasie podczas propagacji we włóknie. Impuls składa się z wielu składowych: modów, długości fal i stanów polaryzacji. Ich prędkości grupowe się różnią, więc składowe wysłane jednocześnie docierają do odbiornika w różnym czasie. Impuls na wyjściu trwa dłużej, a jego poszerzenie rośnie z długością włókna.
 
-### Dyspersja modowa (międzymodowa)
-**Dyspersja modowa** występuje w światłowodach wielomodowych. Impuls światła wiedziony przez światłowód, z których prawie każdy, na skutek różnych kątów odbicia od granicy rdzenia, ma do przebycia inną długość drogi między odbiornikiem a nadajnikiem. Ograniczenie dyspersji modowej i zwiększenie pasma światłowodów wielomodowych uzyskano, wprowadzając włókna gradientowe
+Gdy poszerzone impulsy zaczynają się nakładać (**interferencja międzysymbolowa**), rośnie bitowa stopa błędów ([[BER]]). Im większa przepływność, tym krótszy odstęp między impulsami, dlatego dyspersja ogranicza **iloczyn przepływności i długości łącza**.
+
+%% Grafika do dodania - dwa impulsy (bity 1, 1) na wejściu, w połowie i na końcu włókna: coraz szersze i niższe, na końcu zlewają się w jeden. Obok to samo z samym tłumieniem - impulsy maleją, ale się nie rozszerzają. %%
+
+### Dyspersja modowa
+
+**Dyspersja modowa** (międzymodowa) występuje tylko w światłowodach wielomodowych i jest w nich dominującym rodzajem dyspersji. Impuls wprowadzony do włókna jest superpozycją wielu modów, a każdy z nich ma inny czas propagacji. We włóknie skokowym wynika to z różnych kątów nachylenia modów do osi, czyli z różnej długości drogi. Maksymalna różnica czasu propagacji na odcinku $L$ wynosi:
+
+$$\Delta t = \frac{L \cdot n_1}{c} \cdot \frac{n_1 - n_2}{n_2}$$
+ 
+Dyspersję modową ogranicza się, stosując włókna gradientowe. We włóknach jednomodowych nie występuje. Parametrem włókna wielomodowego jest **pasmo** podawane w MHz×km, np. 200 MHz×km dla OM1 i 2000 MHz×km dla OM3 przy 850 nm. Klasy włókien opisano w [[Kable światłowodowe]].
+
+>[!example]- Dyspersja modowa w liczbach
+>Włókno skokowe, $L$ = 1 km, $n_1$ = 1,48, $n_2$ = 1,46:
+>- czas propagacji wzdłuż osi: $L \cdot n_1 / c \approx$ 4,94 µs,
+>- maksymalna różnica czasu propagacji: $\Delta t \approx$ **68 ns**.
+>
+>Przy przepływności 100 Mb/s bit trwa 10 ns, więc poszerzenie impulsu jest prawie 7 razy dłuższe od czasu trwania bitu. Z tego powodu włókien skokowych nie stosuje się w szybkich sieciach.
 
 ### Dyspersja chromatyczna
-Impuls optyczny wysyłany przez nadajnik **nie składa się wyłącznie z jednej wiązki światła** o dokładnej długości fali np. dla okna transmisyjnego. Składają się na nią zjawiska dyspersji materiałowej i falowodowej.
 
-### Dyspersja materiałowa
-Dyspersja materiałowa powodowana jest zmianą współczynnika załamania rdzenia w funkcji długości fali. Ponieważ nie istnieje źródło światła ściśle monochromatyczne, gdyż każdy impuls światła składa się z grupy rozproszonych częstotliwości optycznych rozchodzących się z różną prędkością, docierający po przebyciu fragmentu włókna mod charakteryzuje się rozmyciem w czasie.
-### Dyspersja falowodowa
-Dyspersja falowodowa jest to zależność efektywnego współczynnika załamania od częstotliwości. Dyspersja falowodowa częściowo powodowana jest wędrowaniem wiązki przez płaszcz światłowodu. Szybkość rozchodzenia się zależy od właściwości materiałowych płaszcza.
+**Dyspersja chromatyczna** (CD - *Chromatic Dispersion*) wynika z zależności prędkości grupowej od długości fali. Żadne rzeczywiste źródło światła nie jest monochromatyczne: emituje widmo o skończonej szerokości $\Delta\lambda$, dodatkowo poszerzane przez modulację. Składowe widma rozchodzą się z różnymi prędkościami, co powoduje poszerzenie impulsu. Zjawisko występuje we wszystkich włóknach, a w jednomodowych jest dominującym rodzajem dyspersji.
+
+Opisuje je **współczynnik dyspersji chromatycznej** $D$ w ps/(nm×km), czyli poszerzenie impulsu w pikosekundach na 1 km włókna i 1 nm szerokości widma źródła:
+
+$$\Delta t = |D| \cdot \Delta\lambda \cdot L$$
+
+Współczynnik $D$ jest sumą dwóch składowych, materiałowej i falowodowej:
+
+$$D = D_M + D_W$$
+
+#### Dyspersja materiałowa
+
+Składowa $D_M$ wynika z zależności współczynnika załamania szkła od długości fali. Dla czystej krzemionki jest równa zeru przy ok. 1270 nm. Dla krótszych fal jest ujemna (fale dłuższe rozchodzą się szybciej niż krótsze), a dla dłuższych dodatnia (szybciej rozchodzą się fale krótsze). Domieszki zmieniają ją tylko nieznacznie.
+#### Dyspersja falowodowa
+
+Składowa $D_W$ wynika z budowy światłowodu. Pole modu nie mieści się w całości w rdzeniu - część mocy rozchodzi się w płaszczu, który ma mniejszy współczynnik załamania. Udział ten rośnie z długością fali, więc zmienia się **efektywny współczynnik załamania** modu, a wraz z nim jego prędkość. Zależność ta wystąpiłaby nawet wtedy, gdyby współczynnik załamania samego szkła był stały.
+
+W II i III oknie składowa falowodowa jest ujemna i częściowo kompensuje materiałową. Jej wartość zależy od profilu współczynnika załamania, dzięki czemu można kształtować dyspersję włókna na etapie projektowania.
+
+#### Długość fali zerowej dyspersji
+
+W standardowym włóknie jednomodowym (G.652) obie składowe znoszą się przy **ok. 1310 nm**. Przy 1550 nm współczynnik $D$ osiąga wartość do 18 ps/(nm×km). Włókna o zmodyfikowanym profilu mają długość fali zerowej dyspersji przesuniętą w pobliże III okna (G.653, G.655).
+
+>[!tip] Dobór długości fali we włóknie G.652
+>Przy **1310 nm** dyspersja chromatyczna jest bliska zeru, a przy **1550 nm** tłumienność jest najmniejsza. Łącza 1550 nm o dużym zasięgu i dużej przepływności wymagają lasera o wąskim widmie oraz kompensacji dyspersji: odcinkiem włókna o ujemnym współczynniku $D$ (DCF) lub elektronicznej w odbiorniku.
+
+>[!example]- Dyspersja chromatyczna w liczbach
+>Poszerzenie impulsu po 1 km włókna G.652 przy 1550 nm, $D$ = 18 ps/(nm×km):
+>- źródło o szerokości widma 50 nm (typowa dioda LED): 18 · 50 · 1 = 900 ps,
+>- źródło o szerokości widma 0,5 nm (laser): 18 · 0,5 · 1 = 9 ps.
+>
+>Poszerzenie jest proporcjonalne do szerokości widma, dlatego w łączach jednomodowych stosuje się lasery.
 
 ### Dyspersja polaryzacyjna
-%%do uzupełnienia%%
 
->[!tip] 1310 czy 1550 nm
->W standardowym włóknie jednomodowym (G.652) fala **1310 nm** ma prawie zerową dyspersję chromatyczną, a **1550 nm** najmniejsze tłumienie.
- 
-%% Grafika do dodania - dwa impulsy (bity 1, 1) na wejściu, w połowie i na końcu włókna: coraz szersze i niższe, na końcu zlewają się w jeden. Obok to samo z samym tłumieniem - impulsy maleją, ale się nie rozszerzają. %%
- 
->[!example]- Dyspersja modowa w liczbach
->Włókno skokowe o długości 1 km, *n* rdzenia 1,48 i płaszcza 1,46:
->- promień biegnący wzdłuż osi dociera po ok. 4,94 µs,
->- najbardziej stromy ma drogę dłuższą 1,48 / 1,46 raza i dociera ok. **68 ns** później.
->
->Przy 100 Mb/s jeden bit trwa 10 ns, więc impuls zachodziłby na ok. 7 następnych bitów. Dlatego włókien skokowych nie używa się w szybkich sieciach.
- 
->[!info]- Dyspersja chromatyczna w liczbach
->Podaje się ją w **ps/(nm·km)**: o ile pikosekund rozciągnie się impuls na 1 km włókna, jeśli widmo nadajnika ma szerokość 1 nm. We włóknie G.652 wynosi ona zero przy ok. 1310 nm (materiałowa i falowodowa mają przeciwne znaki i się znoszą), a przy 1550 nm - do 18 ps/(nm·km).
->
->Rozciągnięcie impulsu po 1 km przy 1550 nm:
->- dioda LED o widmie 50 nm: 18 · 50 = 900 ps,
->- laser o widmie 0,5 nm: 18 · 0,5 = 9 ps.
->
->Laser daje więc 100 razy mniejsze zniekształcenie i dlatego stosuje się go w łączach jednomodowych.
->
+**Dyspersja polaryzacyjna** (PMD - *Polarization Mode Dispersion*) wynika z różnicy prędkości grupowych dwóch ortogonalnych składowych polaryzacji modu podstawowego. W idealnie symetrycznym włóknie obie rozchodzą się z tą samą prędkością. Rzeczywiste włókno wykazuje **dwójłomność**, czyli jego współczynnik załamania zależy od kierunku polaryzacji. Powodują ją:
+
+- eliptyczność rdzenia i naprężenia wewnętrzne powstałe podczas produkcji,
+- nacisk boczny, zgięcia i skręcenie włókna w kablu,
+- zmiany temperatury.
+
+Różnicę czasu propagacji obu składowych nazywa się **różnicowym opóźnieniem grupowym** (DGD - *Differential Group Delay*). Dwójłomność zmienia się losowo wzdłuż włókna i w czasie, więc DGD jest wielkością losową, a jako PMD łącza podaje się jej wartość średnią. Losowe sprzęganie obu składowych częściowo wyrównuje ich opóźnienia, dlatego na długich odcinkach PMD rośnie proporcjonalnie do **pierwiastka** z długości, a nie do długości:
+
+$$\Delta\tau = D_{PMD} \cdot \sqrt{L}$$
+
+- $\Delta\tau$ - średnie DGD w ps,
+- $D_{PMD}$ - współczynnik PMD w ps/√km; dla włókien G.652.D najwyżej 0,20 ps/√km, a we współczesnych włóknach ok. 0,04 ps/√km lub mniej.
+
+PMD ma znaczenie w długich łączach o przepływności co najmniej 10 Gb/s. Przyjmuje się, że średnie DGD nie powinno przekraczać **10% czasu trwania bitu**. Ze względu na losową zmienność nie można jej skompensować elementem o stałych parametrach, tak jak dyspersji chromatycznej. W nowoczesnych systemach robi to adaptacyjnie procesor sygnałowy (DSP) w odbiorniku koherentnym.
+
+>[!example]- Dyspersja polaryzacyjna w liczbach
+>Łącze o długości 400 km i współczynniku 0,20 ps/√km: $\Delta\tau$ = 0,20 · √400 = **4 ps**.
+>- 10 Gb/s: bit trwa 100 ps, dopuszczalne średnie DGD wynosi 10 ps - warunek jest spełniony.
+>- 40 Gb/s: bit trwa 25 ps, dopuszczalne średnie DGD wynosi 2,5 ps - warunek nie jest spełniony.
+
+## Częste pomyłki
+---
+- **„Skokowe i gradientowe to to samo co jedno- i wielomodowe”** - to dwa osobne podziały. Pierwszy dotyczy profilu współczynnika załamania, drugi liczby modów.
+- **Największy współczynnik załamania przy brzegu rdzenia gradientowego** - odwrotnie: największy jest w osi i maleje ku płaszczowi.
+- **„Włókno jednomodowe jest cieńsze”** - cieńszy jest tylko rdzeń. Płaszcz ma w obu 125 µm, więc gołym okiem ich się nie odróżni.
+- **„Domieszki zmniejszają tłumienie”** - służą do zmiany współczynnika załamania.
+- **Dyspersja modowa we włóknie jednomodowym** - nie występuje, bo jest tylko jeden mod. Zostają chromatyczna i polaryzacyjna.
+- **Dyspersja a tłumienie** - dyspersja rozciąga impuls w czasie, tłumienie zmniejsza jego moc. Absorpcja i rozpraszanie to przyczyny tłumienia, a nie dyspersji.
+- **dB a dBm** - dB to różnica dwóch poziomów (strata), dBm to moc względem 1 mW.
+- **nm a µm** - długość fali podaje się w nanometrach (1550 nm = 1,55 µm), a średnicę rdzenia w mikrometrach.
 
 ## Zobacz też
 ---
@@ -248,15 +341,23 @@ Dyspersja falowodowa jest to zależność efektywnego współczynnika załamania
 
 ## Źródła
 ---
-- Wikipedia - Światłowód: https://pl.wikipedia.org/wiki/%C5%9Awiat%C5%82ow%C3%B3d
+- Wikipedia - Światłowód (rodzaje strat, straty rozpraszania Rayleigha, rodzaje dyspersji): https://pl.wikipedia.org/wiki/%C5%9Awiat%C5%82ow%C3%B3d
 - TIM - Budowa i zastosowanie włókien światłowodowych: https://www.tim.pl/strefa-porad/budowa-i-zastosowanie-wlokien-swiatlowodowych
 - Zintegrowana Platforma Edukacyjna - Światłowody (współczynniki załamania, liczba modów, przyczyny tłumienia, dyspersja): https://zpe.gov.pl/a/swiatlowody/DvyEtfDl1
 - Zintegrowana Platforma Edukacyjna - Technika światłowodowa: https://zpe.gov.pl/a/technika-swiatlowodowa/Dy4PKUPJA
 - Uniwersytet Warmińsko-Mazurski - Optoelektronika, wykład W01 (apertury i kąty akceptacji): https://uwm.edu.pl/keie/optoelektr/W01.pdf
 - Przegląd Elektrotechniczny 2/2015 - Torbus, Dutkiewicz, Projektowanie jednomodowych światłowodów telekomunikacyjnych (wpływ domieszek na współczynnik załamania): https://michal037.github.io/tofma/src/pdf/Torbus_Dutkiewicz_PJSTDCWMZF.pdf
-- Corning - SMF-28e+ LL Product Information (włókno G.652.D: wymiary, NA, tłumienność, dyspersja, fala odcięcia): https://www.corning.com/media/worldwide/coc/documents/Fiber/SMF-28e%2BLL.pdf
+- Corning - SMF-28e+ LL Product Information (włókno G.652.D: wymiary, NA, grupowy współczynnik załamania, tłumienność, dyspersja, PMD, fala odcięcia): https://www.corning.com/media/worldwide/coc/documents/Fiber/SMF-28e%2BLL.pdf
 - ITU-T - Recommendation G.652 (zerowa dyspersja ok. 1310 nm): https://www.itu.int/dms_pubrec/itu-t/rec/g/T-REC-G.652-202408-I!!SUM-HTM-E.htm
-- Fiber Optic Association - Multimode Cable Plants (tłumienność włókien wielomodowych): https://thefoa.org/tech/OM.html
+- Fiber Optic Association - Multimode Cable Plants (tłumienność i pasmo włókien wielomodowych): https://thefoa.org/tech/OM.html
 - Fiber Optic Association - Optical Fiber Testing (przyczyny tłumienia, skąd wzięły się okna): https://www.foa.org/tech/ref/testing/test/loss.html
-- Fiber Optic Association - OSP Fiber Optic Transmission Systems (źródła, detektory, pasma O-U): https://thefoa.org/tech/ref/OSP/OSPdatalink.html
+- Fiber Optic Association - OSP Fiber Optic Transmission Systems (źródła światła, pasma O-U): https://thefoa.org/tech/ref/OSP/OSPdatalink.html
 - Universidad Politécnica de Madrid - Open Course, Subject 8: LEDs and Lasers (szerokość widma LED i lasera): https://moodle.upm.es/en-abierto/pluginfile.php/48417/mod_label/intro/subject-8.pdf
+- Corning - An Overview of Macrobending and Microbending of Optical Fibers, WP1212 (mechanizm i przyczyny mikrozgięć i makrozgięć): https://www.corning.com/media/worldwide/coc/documents/Fiber/white-paper/WP1212.pdf
+- VIAVI - Macrobend Detection Using an OTDR (wrażliwość na zgięcia przy 1310 i 1550 nm): https://www.viavisolutions.com/en-us/literature/macrobend-detection-using-otdr-white-paper-en.pdf
+- Fiber Optic Association - Connector and Splice Loss Testing (odbicie Fresnela, strata na szczelinie powietrznej): https://www.foa.org/tech/ref/testing/test/conntest.html
+- Corning - Chromatic Dispersion, AEN 19 (dyspersja materiałowa i falowodowa, wzór na poszerzenie impulsu): https://www.corning.com/catalog/coc/documents/application-engineering-notes/AEN019.pdf
+- USPTO - Patent US 4733940 (długość fali zerowej dyspersji materiałowej krzemionki): https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4733940
+- IEEE TechNav - Polarization mode dispersion (przyczyny PMD, DGD, kompensacja): https://technav.ieee.org/topic/polarization-mode-dispersion/
+- VIAVI - Testing Polarization Mode Dispersion in the Field (wzór na PMD, limit 10% czasu trwania bitu): https://www.viavisolutions.com/en-us/literature/testing-polarization-mode-dispersion-field-white-paper-en.pdf
+- Lightwave - PMD is challenged by 40 Gbits/sec (limit 0,20 ps/√km): https://lightwaveonline.com/home/article/16647788/pmd-is-challenged-by-40-gbits-sec
