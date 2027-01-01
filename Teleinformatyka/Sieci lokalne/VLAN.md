@@ -4,6 +4,7 @@ tags:
   - level/intermediate
 draft: false
 ---
+%%PVID do dodania%%
 VLAN (*Virtual Local Area Network*) to wirtualna sieć lokalna - logicznie odseparowana część sieci, działająca tak, jakby była osobną siecią fizyczną, opisana w standardzie 802.1Q. Jeden zarządzalny [[Urządzenia sieciowe#Przełącznik warstwy 3|przełącznik]] z VLAN-ami zachowuje się jak kilka niezależnych przełączników: urządzenia z różnych VLAN-ów nie widzą się nawzajem, choć są podłączone do tego samego urządzenia. VLAN-y działają w [[Modele odniesienia|warstwie 2]].
 
 ## Po co są VLAN-y
@@ -36,6 +37,7 @@ Urządzenie końcowe nie wie, że jest w VLAN-ie - wysyła zwykłe ramki, a prze
 
 >[!attention] Host nie podłączony do portu *access*
 >Standardowy host wysyła ramki Ethernet bez tagu 802.1Q. Przełącznik odbierający taką ramkę na porcie trunk przypisuje ją do natywnego VLAN-u (domyślnie VLAN 1). W rezultacie host może uzyskać dostęp do sieci, ale będzie funkcjonował w niewłaściwym VLAN-ie. Z tego powodu porty przeznaczone dla urządzeń końcowych konfiguruje się zazwyczaj jako `access`.
+
 ## Tag IEEE 802.1Q
 ---
 Standard IEEE 802.1Q określa sposób tagowania ramek. Tag ma 4 bajty (32 bity) i jest wstawiany do ramki Ethernet między źródłowy [[adres MAC|adres MAC]] a pole typu:
@@ -46,12 +48,12 @@ Ramka z tagiem:  [ MAC docelowy | MAC źródłowy | Tag 802.1Q   | Typ | Dane | 
                                                |<- 4 bajty -->|
 ```
 
-| Pole    | Rozmiar | Znaczenie                                                                       |
-| ------- | ------- | ------------------------------------------------------------------------------- |
-| **TPID** (*Tag Protocol Identifier*) | 16 bitów | wartość `0x8100` - informuje odbiorcę, że ramka ma tag 802.1Q |
-| **PCP** (*Priority Code Point*) | 3 bity | priorytet ramki od 0 do 7, wykorzystywany przez mechanizmy QoS (np. pierwszeństwo dla rozmów głosowych) |
-| **DEI** (*Drop Eligible Indicator*) | 1 bit | ramka może zostać odrzucona jako pierwsza, gdy łącze jest przeciążone (dawniej pole CFI) |
-| **VID** (*VLAN Identifier*) | 12 bitów | numer VLAN-u |
+| Pole                                 | Rozmiar  | Znaczenie                                                                                               |
+| ------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------- |
+| **TPID** (*Tag Protocol Identifier*) | 16 bitów | wartość `0x8100` - informuje odbiorcę, że ramka ma tag 802.1Q                                           |
+| **PCP** (*Priority Code Point*)      | 3 bity   | priorytet ramki od 0 do 7, wykorzystywany przez mechanizmy QoS (np. pierwszeństwo dla rozmów głosowych) |
+| **DEI** (*Drop Eligible Indicator*)  | 1 bit    | ramka może zostać odrzucona jako pierwsza, gdy łącze jest przeciążone (dawniej pole CFI)                |
+| **VID** (*VLAN Identifier*)          | 12 bitów | numer VLAN-u                                                                                            |
 
 Ostatnie trzy pola razem (16 bitów) nazywa się **TCI** (*Tag Control Information*). Po dodaniu tagu przełącznik ponownie oblicza sumę kontrolną FCS, bo zawartość ramki się zmieniła.
 
@@ -59,14 +61,15 @@ Ostatnie trzy pola razem (16 bitów) nazywa się **TCI** (*Tag Control Informati
 
 12-bitowe pole VID przyjmuje 4096 wartości (0-4095, szesnastkowo `0x000`-`0xFFF`). Wartości 0 i 4095 są zarezerwowane, więc dostępne są **4094 VLAN-y** (1-4094).
 
-| VID       | Przeznaczenie                                                                |
-| --------- | ---------------------------------------------------------------------------- |
-| 0         | zarezerwowany - ramka z samym priorytetem, bez przypisanego VLAN-u           |
-| 1         | VLAN domyślny - na nowym przełączniku należą do niego wszystkie porty        |
-| 2-1001    | zakres normalny                                                              |
+| VID       | Przeznaczenie                                                                   |
+| --------- | ------------------------------------------------------------------------------- |
+| 0         | zarezerwowany - ramka z samym priorytetem, bez przypisanego VLAN-u              |
+| 1         | VLAN domyślny - na nowym przełączniku należą do niego wszystkie porty           |
+| 2-1001    | zakres normalny                                                                 |
 | 1002-1005 | w przełącznikach Cisco zarezerwowane dla dawnych technologii (FDDI, Token Ring) |
-| 1006-4094 | zakres rozszerzony                                                           |
-| 4095      | zarezerwowany                                                                |
+| 1006-4094 | zakres rozszerzony                                                              |
+| 4095      | zarezerwowany                                                                   |
+
 ## Routing między VLAN-ami
 ---
 Ponieważ każdy VLAN jest osobną siecią, ruch między nimi wymaga [[Routing|routingu]]:

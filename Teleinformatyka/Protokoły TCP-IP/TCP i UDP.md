@@ -16,7 +16,7 @@ Dwa główne protokoły tej warstwy to UDP - prosty i szybki, oraz TCP - niezawo
 
 ## Porównanie
 ---
- 
+
 | Cecha                             | UDP (*User Datagram Protocol*)                                           | TCP (*Transmission Control Protocol*)                           |
 | --------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------- |
 | połączenie                        | **bezpołączeniowy** - wysyła dane od razu                                | **połączeniowy** - przed wysłaniem danych nawiązuje połączenie  |
@@ -33,7 +33,7 @@ Dwa główne protokoły tej warstwy to UDP - prosty i szybki, oraz TCP - niezawo
 ## UDP
 ---
 UDP przekazuje dane aplikacji bez nawiązywania połączenia i bez potwierdzeń - nadawca wysyła datagram i nie czeka na odpowiedź. Nie numeruje danych, nie wysyła ich ponownie i nie kontroluje tempa wysyłania. Dzięki temu jest szybki i ma bardzo mały narzut, a jego obsługa jest prosta.
- 
+
 Jeśli aplikacja korzystająca z UDP potrzebuje niezawodności, musi zadbać o nią sama - np. klient [[DNS]], który nie dostał odpowiedzi, po chwili wysyła zapytanie ponownie.
 
 ### Datagram UDP
@@ -46,7 +46,7 @@ Jeśli aplikacja korzystająca z UDP potrzebuje niezawodności, musi zadbać o n
 | port docelowy    | 16 bitów | port usługi u odbiorcy                                         |
 | długość          | 16 bitów | długość całego datagramu (nagłówek i dane) w bajtach           |
 | suma kontrolna   | 16 bitów | wykrywanie uszkodzeń datagramu; uszkodzony datagram jest odrzucany |
- 
+
 Cały nagłówek to tylko 4 pola i 8 bajtów.
 
 >[!example] Kiedy UDP
@@ -84,9 +84,9 @@ TCP zapewnia **niezawodny strumień danych** między dwiema aplikacjami: wszystk
 | `PSH` | przekazanie danych aplikacji od razu, bez czekania na zapełnienie bufora          |
 | `URG` | segment zawiera pilne dane                                                        |
 ### Nawiązywanie połączenia - *three-way handshake*
- 
+
 Przed przesłaniem danych TCP nawiązuje połączenie w trzech krokach. Każda strona losuje swój początkowy numer sekwencyjny i przekazuje go drugiej - od tej pory obie wiedzą, od jakiego numeru liczyć bajty.
- 
+
 ```mermaid
 sequenceDiagram
     participant K as Klient
@@ -96,7 +96,7 @@ sequenceDiagram
     K->>S: ACK (SEQ=101, ACK=301)
     Note over K,S: połączenie nawiązane - przesyłanie danych
 ```
- 
+
 1. **SYN** - klient prosi o połączenie i podaje swój początkowy numer sekwencyjny (100).
 2. **SYN-ACK** - serwer zgadza się, podaje swój numer (300) i potwierdza numer klienta: `ACK=101` oznacza „oczekuję teraz bajtu nr 101”.
 3. **ACK** - klient potwierdza numer serwera (`ACK=301`). Połączenie jest nawiązane.
@@ -104,9 +104,9 @@ sequenceDiagram
 Jeśli na porcie nie działa żadna usługa, serwer odpowiada na `SYN` segmentem `RST` - klient zgłasza wtedy błąd `Connection refused`.
 
 ### Przesyłanie danych i potwierdzenia
- 
+
 Numer sekwencyjny rośnie o liczbę wysłanych bajtów, a odbiorca w polu `ACK` podaje numer następnego oczekiwanego bajtu:
- 
+
 ```mermaid
 sequenceDiagram
     participant K as Klient
@@ -116,19 +116,19 @@ sequenceDiagram
     K->>S: SEQ=601, 500 bajtów danych (bajty 601-1100)
     S->>K: ACK=1101
 ```
- 
+
 **Retransmisja** - nadawca przechowuje wysłane dane, dopóki nie dostanie potwierdzenia. Jeśli potwierdzenie nie nadejdzie w określonym czasie, wysyła segment ponownie. Szybciej reaguje, gdy odbiorca kilka razy z rzędu potwierdza ten sam numer - oznacza to, że jeden segment zaginął, a kolejne doszły (*fast retransmit*).
 
 ### Okno - kontrola przepływu
- 
+
 Nadawca nie czeka na potwierdzenie każdego segmentu osobno - może wysłać tyle danych, ile mieści się w **oknie**, i dopiero wtedy czekać. Odbiorca w każdym segmencie podaje w polu *window*, ile bajtów jeszcze zmieści w swoim buforze. Gdy nie nadąża z przetwarzaniem, zmniejsza okno, a nadawca zwalnia. Okno przesuwa się w miarę napływania potwierdzeń, dlatego mechanizm nazywa się **oknem przesuwnym** (*sliding window*).
- 
+
 **Kontrola przeciążenia** działa podobnie, ale chroni sieć, a nie odbiorcę. Na początku połączenia nadawca wysyła mało danych i stopniowo zwiększa ich ilość (*slow start*). Gdy dane zaczynają ginąć, co oznacza przeciążenie gdzieś po drodze, zmniejsza ilość przesyłanych danych.
 
 ### Zakończenie połączenia
- 
+
 Każda strona kończy wysyłanie niezależnie, flagą `FIN`, a druga strona to potwierdza:
- 
+
 ```mermaid
 sequenceDiagram
     participant K as Klient
@@ -139,13 +139,13 @@ sequenceDiagram
     K->>S: ACK
     Note over K,S: połączenie zamknięte
 ```
- 
+
 Serwer często wysyła `ACK` i `FIN` w jednym segmencie - wtedy zakończenie ma trzy kroki. Połączenie można też zerwać natychmiast segmentem `RST`.
- 
+
 ### Stany połączenia
- 
+
 Stan połączeń TCP pokazują polecenia `ss -tan` (Linux) i `netstat -an` (Windows). Najczęściej widoczne stany:
- 
+
 | Stan                       | Znaczenie                                                                       |
 | -------------------------- | ------------------------------------------------------------------------------- |
 | `LISTEN`                   | usługa czeka na połączenia na porcie                                            |
@@ -153,10 +153,12 @@ Stan połączeń TCP pokazują polecenia `ss -tan` (Linux) i `netstat -an` (Wind
 | `ESTABLISHED`              | połączenie nawiązane, trwa wymiana danych                                       |
 | `TIME-WAIT`                | połączenie zamknięte; strona, która zamknęła je pierwsza, czeka chwilę na ewentualne spóźnione segmenty |
 | `CLOSE-WAIT`               | druga strona zamknęła połączenie, a lokalna aplikacja jeszcze nie - wiele takich połączeń może oznaczać błąd w aplikacji |
- 
+
 >[!info] Niezawodność nad UDP - QUIC
 >Protokół QUIC, używany przez HTTP/3, działa na UDP, ale sam realizuje potwierdzenia, retransmisje i szyfrowanie. Nawiązuje połączenie szybciej niż TCP z TLS, dlatego coraz więcej ruchu WWW (np. z YouTube i Google) przechodzi przez UDP 443.
- 
+
+
+%%TCP Flooding ???%%
 ## Częste pomyłki
 ---
 - **„UDP jest zawodny, więc gorszy”** - UDP nie gwarantuje dostarczenia, ale w wielu zastosowaniach (DNS, VoIP) jest lepszym wyborem niż TCP. To dwa narzędzia do różnych zadań.
@@ -164,6 +166,7 @@ Stan połączeń TCP pokazują polecenia `ss -tan` (Linux) i `netstat -an` (Wind
 - **Numer potwierdzenia jako numer odebranego segmentu** - `ACK` to numer **następnego oczekiwanego bajtu**, a nie ostatniego odebranego.
 - **Handshake przy każdym przesłaniu danych** - połączenie nawiązuje się raz, a potem w jego ramach przesyła dowolną ilość danych.
 - **SYN-ACK jako dwa segmenty** - to jeden segment z dwiema ustawionymi flagami.
+
 ## Zobacz też
 ---
 - [[Porty TCP i UDP]] - porty usług i ich sprawdzanie

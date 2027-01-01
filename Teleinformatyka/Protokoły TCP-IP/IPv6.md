@@ -92,11 +92,11 @@ W IPv6 nie liczy się hostów w podsieci - podsieć /64 ma 2⁶⁴ adresów, czy
 ---
 IPv6 ma trzy rodzaje adresów:
  
-| Rodzaj        | Odbiorca                                                                                 |
-| ------------- | ---------------------------------------------------------------------------------------- |
-| **unicast**   | jeden interfejs                                                                          |
-| **multicast** | wszystkie interfejsy w grupie                                                            |
-| **anycast**   | najbliższy (według routingu) z kilku interfejsów o tym samym adresie - np. serwery DNS   |
+| Rodzaj        | Odbiorca                                                                               | Przykład |
+| ------------- | -------------------------------------------------------------------------------------- | -------- |
+| **unicast**   | jeden interfejs                                                                        |          |
+| **multicast** | wszystkie interfejsy w grupie                                                          |          |
+| **anycast**   | najbliższy (według routingu) z kilku interfejsów o tym samym adresie - np. serwery DNS |          |
  
 **W IPv6 nie ma rozgłoszeń (broadcast).** Ich zadania przejęły adresy multicast - np. zamiast rozgłoszenia do wszystkich hostów stosuje się grupę `ff02::1`.
  
@@ -232,7 +232,7 @@ Routery IPv6 **nie fragmentują** pakietów. Gdy pakiet jest za duży dla kolejn
 
 ## IPv4 a IPv6
 ---
- 
+
 | Cecha                         | IPv4                                    | IPv6                                                 |
 | ----------------------------- | --------------------------------------- | ---------------------------------------------------- |
 | długość adresu                | 32 bity                                 | 128 bitów                                            |

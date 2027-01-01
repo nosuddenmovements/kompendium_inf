@@ -84,7 +84,7 @@ W Europie dostępne są kanały 1-13. Ich środki są oddalone tylko o **5 MHz**
 ![[2-4GHz_channels.svg]]
 
 Jeśli dwie sieci muszą dzielić pasmo, lepiej ustawić je na **tym samym** kanale niż na częściowo nakładających się (np. 1 i 3). Na wspólnym kanale urządzenia słyszą się nawzajem i nadają na zmianę, a na sąsiednich traktują obcą sieć jak szum, który uszkadza ramki.
-
+%%Kanał 14 nie używany, jest nielegalny w Polsce/EU%%
 ### Kanały w pasmach 5 i 6 GHz
 
 Kanały 20 MHz mają numery co 4 (36, 40, 44, 48...) i nie nakładają się. Część pasma 5 GHz (kanały 52-64 i 100-140) wykorzystują też radary, np. meteorologiczne. Punkt dostępowy musi tam stosować **DFS** (*Dynamic Frequency Selection*): najpierw nasłuchuje, a po wykryciu radaru zmienia kanał. Sieć na takim kanale może więc pojawić się dopiero po minucie od włączenia AP albo na chwilę zniknąć.
